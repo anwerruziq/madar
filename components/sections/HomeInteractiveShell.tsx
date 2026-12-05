@@ -111,7 +111,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
           rel="noopener noreferrer"
           aria-label={ui.contact.whatsappAction}
           onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
-          className="fixed bottom-6 end-6 z-40 inline-flex h-14 w-14 items-center justify-center border border-on-band/25 bg-ink text-bg shadow-2xl transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          className="fixed bottom-6 end-6 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
         >
           <BoxIcon name="whatsapp" className="h-7 w-7" />
         </a>

@@ -135,7 +135,7 @@ export function Footer({ locale, data }: FooterProps) {
                 data.contact.socialLinks.linkedin ||
                 data.contact.socialLinks.instagram ||
                 data.contact.socialLinks.x) && (
-                <li className="flex flex-wrap items-center gap-3 pt-4">
+                <li className="flex flex-wrap items-center gap-4 pt-4">
                   {cleanWa && (
                     <a
                       href={`https://wa.me/${cleanWa}`}
@@ -143,9 +143,9 @@ export function Footer({ locale, data }: FooterProps) {
                       rel="noopener noreferrer"
                       aria-label="WhatsApp"
                       onClick={() => trackEvent("whatsapp_click", { location: "footer_social" })}
-                      className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 bg-surface/50 text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
                     >
-                      <BoxIcon name="whatsapp" className="h-6 w-6" />
+                      <BoxIcon name="whatsapp" className="h-7 w-7" />
                     </a>
                   )}
                   {data.contact.socialLinks.linkedin && (
@@ -154,9 +154,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 bg-surface/50 text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
                     >
-                      <BoxIcon name="linkedin" className="h-6 w-6" />
+                      <BoxIcon name="linkedin" className="h-7 w-7" />
                     </a>
                   )}
                   {data.contact.socialLinks.instagram && (
@@ -165,9 +165,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 bg-surface/50 text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
                     >
-                      <BoxIcon name="instagram" className="h-6 w-6" />
+                      <BoxIcon name="instagram" className="h-7 w-7" />
                     </a>
                   )}
                   {data.contact.socialLinks.x && (
@@ -176,9 +176,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="X"
-                      className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 bg-surface/50 text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
                     >
-                      <BoxIcon name="twitter-x" className="h-6 w-6" />
+                      <BoxIcon name="twitter-x" className="h-7 w-7" />
                     </a>
                   )}
                 </li>

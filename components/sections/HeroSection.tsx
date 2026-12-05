@@ -54,6 +54,8 @@ export function HeroSection({
                 alt=""
                 fill
                 priority={idx === 0}
+                loading="eager"
+                decoding="async"
                 sizes="100vw"
                 className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isCurrent
