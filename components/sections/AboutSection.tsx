@@ -41,7 +41,7 @@ export function AboutSection({ locale, about }: AboutSectionProps) {
                     loading="eager"
                     decoding="async"
                     sizes="(min-width: 1024px) 560px, 94vw"
-                    className="object-cover transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    className="object-contain p-6 transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 </div>
               ) : (
