@@ -71,7 +71,7 @@ export function HeroProjectShowcase({
         data-gsap-image="true"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="hidden h-[460px] gap-1.5 sm:flex lg:h-[540px]"
+        className="hidden h-[320px] gap-1.5 sm:flex lg:h-[380px]"
       >
         {panels.map((project, idx) => {
           const isActive = idx === activeIndex;
