@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { HeroContent, Locale, ProjectItem } from "@/types/cms";
@@ -24,30 +22,31 @@ export function HeroSection({
   onSelectProject,
 }: HeroSectionProps) {
   const slides = showcaseProjects.slice(0, 4);
-  const [mobileSlide, setMobileSlide] = useState(0);
-  const activeSlide = slides[mobileSlide] ?? slides[0];
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [showcasePaused, setShowcasePaused] = useState(false);
+  const activeSlide = slides[activeSlideIndex] ?? slides[0];
   const leadHeroImage = activeSlide?.coverImage || slides.find((p) => Boolean(p.coverImage))?.coverImage;
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
   const LOCK_HERO_PROJECT_MODAL = true;
 
   useEffect(() => {
-    if (slides.length <= 1) return;
+    if (slides.length <= 1 || showcasePaused) return;
     const timer = setInterval(() => {
-      setMobileSlide((prev) => (prev + 1) % slides.length);
+      setActiveSlideIndex((prev) => (prev + 1) % slides.length);
     }, 4200);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, showcasePaused]);
 
   return (
     <section
       id="home"
       className="relative scroll-mt-20 overflow-hidden border-b border-on-band/15 bg-band text-on-band"
     >
-      {/* Background Architectural Photo (Crisp Full-Bleed on Mobile like SaudConsult, Subtle Backdrop on Desktop) */}
+      {/* Background Architectural Photo (Synced with active showcase project on Desktop & Mobile) */}
       {slides.length > 0 ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {slides.map((proj, idx) => {
-            const isCurrent = idx === mobileSlide;
+            const isCurrent = idx === activeSlideIndex;
             return proj.coverImage ? (
               <Image
                 key={proj.id}
@@ -56,15 +55,15 @@ export function HeroSection({
                 fill
                 priority={idx === 0}
                 sizes="100vw"
-                className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:opacity-20 sm:brightness-50 ${
+                className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isCurrent
-                    ? "scale-100 opacity-75 brightness-75 sm:scale-100"
-                    : "scale-105 opacity-0 sm:opacity-0"
+                    ? "scale-100 opacity-75 brightness-75 sm:scale-100 sm:opacity-35 sm:brightness-75"
+                    : "scale-105 opacity-0 sm:scale-105 sm:opacity-0"
                 }`}
               />
             ) : null;
           })}
-          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-scrim/80 sm:via-band/80 sm:to-band" />
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-band/85 sm:via-band/70 sm:to-band/75" />
         </div>
       ) : (
         leadHeroImage && (
@@ -151,9 +150,9 @@ export function HeroSection({
                     key={proj.id}
                     type="button"
                     aria-label={proj.title[locale]}
-                    onClick={() => setMobileSlide(idx)}
+                    onClick={() => setActiveSlideIndex(idx)}
                     className={`h-1.5 transition-all duration-300 ${
-                      idx === mobileSlide ? "w-8 bg-bg" : "w-3 bg-on-scrim/35"
+                      idx === activeSlideIndex ? "w-8 bg-bg" : "w-3 bg-on-scrim/35"
                     }`}
                   />
                 ))}
@@ -267,6 +266,9 @@ export function HeroSection({
         <HeroProjectShowcase
           locale={locale}
           projects={showcaseProjects}
+          activeIndex={activeSlideIndex}
+          onActiveIndexChange={setActiveSlideIndex}
+          onPauseChange={setShowcasePaused}
           onSelectProject={onSelectProject}
         />
       </div>

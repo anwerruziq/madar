@@ -11,29 +11,44 @@ import { BoxIcon } from "@/components/ui/BoxIcon";
 interface HeroProjectShowcaseProps {
   locale: Locale;
   projects: ProjectItem[];
+  activeIndex?: number;
+  onActiveIndexChange?: (index: number) => void;
+  onPauseChange?: (paused: boolean) => void;
   onSelectProject: (project: ProjectItem) => void;
 }
 
 export function HeroProjectShowcase({
   locale,
   projects,
+  activeIndex: controlledIndex,
+  onActiveIndexChange,
+  onPauseChange,
   onSelectProject,
 }: HeroProjectShowcaseProps) {
   const ui = getUi(locale);
   const panels = projects.slice(0, 4);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [internalIndex, setInternalIndex] = useState(0);
+  const [internalPaused, setInternalPaused] = useState(false);
+  const activeIndex = controlledIndex ?? internalIndex;
+  const setActiveIndex = (next: number) => {
+    setInternalIndex(next);
+    onActiveIndexChange?.(next);
+  };
+  const setPaused = (next: boolean) => {
+    setInternalPaused(next);
+    onPauseChange?.(next);
+  };
   const panelRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
   const LOCK_HERO_PROJECT_MODAL = true;
 
   useEffect(() => {
-    if (panels.length <= 1 || paused) return;
+    if (controlledIndex !== undefined || panels.length <= 1 || internalPaused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % panels.length);
+      setInternalIndex((prev) => (prev + 1) % panels.length);
     }, 4200);
     return () => clearInterval(timer);
-  }, [panels.length, paused]);
+  }, [controlledIndex, panels.length, internalPaused]);
 
   if (panels.length === 0) return null;
 
