@@ -57,13 +57,13 @@ export function HeroSection({
                 sizes="100vw"
                 className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isCurrent
-                    ? "scale-100 opacity-75 brightness-75 sm:scale-100 sm:opacity-35 sm:brightness-75"
+                    ? "scale-100 opacity-75 brightness-75 sm:scale-100 sm:opacity-55 sm:brightness-90"
                     : "scale-105 opacity-0 sm:scale-105 sm:opacity-0"
                 }`}
               />
             ) : null;
           })}
-          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-band/85 sm:via-band/70 sm:to-band/75" />
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-band/80 sm:via-band/50 sm:to-band/60" />
         </div>
       ) : (
         leadHeroImage && (
