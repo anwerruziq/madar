@@ -1,0 +1,275 @@
+"use client";
+
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import type { HeroContent, Locale, ProjectItem } from "@/types/cms";
+import { trackEvent } from "@/lib/analytics";
+import { Container } from "@/components/ui/Container";
+import { BoxIcon } from "@/components/ui/BoxIcon";
+import { HeroProjectShowcase } from "./HeroProjectShowcase";
+
+interface HeroSectionProps {
+  locale: Locale;
+  hero: HeroContent;
+  showcaseProjects: ProjectItem[];
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export function HeroSection({
+  locale,
+  hero,
+  showcaseProjects,
+  onSelectProject,
+}: HeroSectionProps) {
+  const slides = showcaseProjects.slice(0, 4);
+  const [mobileSlide, setMobileSlide] = useState(0);
+  const activeSlide = slides[mobileSlide] ?? slides[0];
+  const leadHeroImage = activeSlide?.coverImage || slides.find((p) => Boolean(p.coverImage))?.coverImage;
+  const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
+  const LOCK_HERO_PROJECT_MODAL = true;
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setMobileSlide((prev) => (prev + 1) % slides.length);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  return (
+    <section
+      id="home"
+      className="relative scroll-mt-20 overflow-hidden border-b border-on-band/15 bg-band text-on-band"
+    >
+      {/* Background Architectural Photo (Crisp Full-Bleed on Mobile like SaudConsult, Subtle Backdrop on Desktop) */}
+      {slides.length > 0 ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {slides.map((proj, idx) => {
+            const isCurrent = idx === mobileSlide;
+            return proj.coverImage ? (
+              <Image
+                key={proj.id}
+                src={proj.coverImage}
+                alt=""
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className={`object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:opacity-20 sm:brightness-50 ${
+                  isCurrent
+                    ? "scale-100 opacity-75 brightness-75 sm:scale-100"
+                    : "scale-105 opacity-0 sm:opacity-0"
+                }`}
+              />
+            ) : null;
+          })}
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-scrim/80 sm:via-band/80 sm:to-band" />
+        </div>
+      ) : (
+        leadHeroImage && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <Image
+              src={leadHeroImage}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-75 brightness-75 sm:opacity-20 sm:brightness-50"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-scrim/80 sm:via-band/80 sm:to-band" />
+          </div>
+        )
+      )}
+
+      {/* Mobile SaudConsult-Inspired Full-Bleed Architectural Banner (< sm) */}
+      <Container className="relative z-10 sm:hidden">
+        <div className="flex min-h-[78dvh] flex-col justify-end gap-6 pt-12 pb-10">
+          <p
+            className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-surface/85 reveal-load"
+            style={{ ["--reveal-delay" as string]: "0ms" }}
+          >
+            {hero.eyebrow[locale]} · {hero.locationTag[locale]}
+          </p>
+
+          <h1 className="t-display font-medium tracking-[-0.02em] text-on-scrim">
+            <span
+              className="block reveal-load reveal-load--line"
+              style={{ ["--reveal-delay" as string]: "60ms" }}
+            >
+              {hero.headlineLine1[locale]}
+            </span>
+            <span
+              className="block reveal-load reveal-load--line"
+              style={{ ["--reveal-delay" as string]: "140ms" }}
+            >
+              {hero.headlineLine2[locale]}
+            </span>
+            <span
+              className="block font-normal text-surface reveal-load reveal-load--line"
+              style={{ ["--reveal-delay" as string]: "220ms" }}
+            >
+              {hero.headlineLine3Accent[locale]}
+            </span>
+          </h1>
+
+          <p
+            className="max-w-md text-sm leading-relaxed text-on-scrim/85 reveal-load"
+            style={{ ["--reveal-delay" as string]: "300ms" }}
+          >
+            {hero.description[locale]}
+          </p>
+
+          <div
+            className="flex flex-wrap items-center gap-3 pt-1 reveal-load"
+            style={{ ["--reveal-delay" as string]: "380ms" }}
+          >
+            <a
+              href="#contact"
+              onClick={() => trackEvent("main_cta_click", { location: "hero_mobile_primary" })}
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-bg px-5 py-3 text-xs font-medium text-ink transition-colors hover:bg-surface"
+            >
+              <span>{hero.primaryCta[locale]}</span>
+              <BoxIcon name={arrowName} className="h-4 w-4" />
+            </a>
+
+            <a
+              href="#projects"
+              onClick={() => trackEvent("main_cta_click", { location: "hero_mobile_secondary" })}
+              className="inline-flex min-h-11 items-center justify-center gap-2 border border-on-scrim/45 px-5 py-3 text-xs font-medium text-on-scrim transition-colors hover:bg-bg hover:text-ink"
+            >
+              <span>{hero.secondaryCta[locale]}</span>
+            </a>
+          </div>
+
+          {/* Slide Indicators & Quick Active Project Link */}
+          {slides.length > 1 && (
+            <div className="mt-2 flex items-center justify-between border-t border-on-scrim/20 pt-4">
+              <div className="flex items-center gap-2">
+                {slides.map((proj, idx) => (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    aria-label={proj.title[locale]}
+                    onClick={() => setMobileSlide(idx)}
+                    className={`h-1.5 transition-all duration-300 ${
+                      idx === mobileSlide ? "w-8 bg-bg" : "w-3 bg-on-scrim/35"
+                    }`}
+                  />
+                ))}
+              </div>
+              {activeSlide && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!LOCK_HERO_PROJECT_MODAL) {
+                      onSelectProject(activeSlide);
+                    }
+                  }}
+                  className="font-mono text-[0.7rem] text-surface underline decoration-surface/40 underline-offset-4"
+                >
+                  {activeSlide.title[locale]}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </Container>
+
+      {/* Desktop / Tablet KAZE Stage (>= sm) */}
+      <Container className="relative z-10 hidden sm:block">
+        <div className="relative grid gap-y-8 pt-10 pb-10 sm:gap-y-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
+          {/* Top Eyebrow Bar */}
+          <div className="col-span-12 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-on-band/65">
+            <span className="text-surface">{hero.eyebrow[locale]}</span>
+            <span className="hidden sm:block">{hero.locationTag[locale]}</span>
+          </div>
+
+          {/* Main Display Headline & CTAs */}
+          <div className="col-span-12 lg:col-span-8">
+            <h1 className="t-display font-light tracking-[-0.03em] text-on-band">
+              <span
+                className="block reveal-load reveal-load--line"
+                style={{ ["--reveal-delay" as string]: "0ms" }}
+              >
+                {hero.headlineLine1[locale]}
+              </span>
+              <span
+                className="block reveal-load reveal-load--line"
+                style={{ ["--reveal-delay" as string]: "90ms" }}
+              >
+                {hero.headlineLine2[locale]}
+              </span>
+              <span
+                className="block font-normal text-surface/85 reveal-load reveal-load--line"
+                style={{ ["--reveal-delay" as string]: "180ms" }}
+              >
+                {hero.headlineLine3Accent[locale]}
+              </span>
+            </h1>
+
+            <p
+              className="mt-7 max-w-xl text-base leading-relaxed text-on-band/75 sm:text-lg reveal-load"
+              style={{ ["--reveal-delay" as string]: "300ms" }}
+            >
+              {hero.description[locale]}
+            </p>
+
+            <div
+              className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 reveal-load"
+              style={{ ["--reveal-delay" as string]: "400ms" }}
+            >
+              <a
+                href="#contact"
+                onClick={() => trackEvent("main_cta_click", { location: "hero_primary" })}
+                className="group inline-flex items-center justify-center gap-2.5 bg-bg px-4 py-3.5 text-center text-xs font-medium text-ink transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:px-7"
+              >
+                <span className="kaze-link-slide">
+                  <span>{hero.primaryCta[locale]}</span>
+                  <span aria-hidden="true">{hero.primaryCta[locale]}</span>
+                </span>
+              </a>
+
+              <a
+                href="#projects"
+                onClick={() => trackEvent("main_cta_click", { location: "hero_secondary" })}
+                className="inline-flex items-center justify-center gap-2.5 border border-on-band/35 px-4 py-3.5 text-center text-xs font-medium text-on-band transition-colors duration-300 hover:border-bg hover:bg-bg hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:px-7"
+              >
+                {hero.secondaryCta[locale]}
+              </a>
+            </div>
+          </div>
+
+          {/* Architectural Editorial Sidebar Column */}
+          <div className="col-span-12 lg:col-span-3 lg:col-start-10">
+            <div className="grid grid-cols-2 gap-6 border-s border-on-band/20 ps-5 sm:ps-6 lg:flex lg:h-full lg:flex-col lg:justify-between lg:gap-8 lg:ps-8">
+              <div className="font-mono text-xs leading-relaxed text-on-band/65">
+                <p className="text-surface">{hero.sidebarLocationLabel[locale]}</p>
+                <p className="mt-2 font-sans text-sm font-medium text-on-band">
+                  {hero.sidebarLocationValue[locale]}
+                </p>
+                <p className="mt-1 text-[0.7rem] text-on-band/55" dir="ltr">
+                  {hero.sidebarCoordinates}
+                </p>
+              </div>
+              <div className="font-mono text-xs leading-relaxed text-on-band/65">
+                <p className="text-surface">{hero.sidebarDisciplinesLabel[locale]}</p>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-on-band/90">
+                  {hero.sidebarDisciplinesValue[locale]}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+
+      <div className="relative z-10">
+        <HeroProjectShowcase
+          locale={locale}
+          projects={showcaseProjects}
+          onSelectProject={onSelectProject}
+        />
+      </div>
+    </section>
+  );
+}

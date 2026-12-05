@@ -1,0 +1,342 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData } from "@/types/cms";
+import { getUi } from "@/lib/i18n/ui";
+import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
+import { ModalDrawer } from "@/components/ui/ModalDrawer";
+import { GsapScrollOrchestrator } from "@/components/ui/GsapScrollOrchestrator";
+import { BoxIcon } from "@/components/ui/BoxIcon";
+import { LightboxGallery } from "@/components/ui/LightboxGallery";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { StatsSection } from "@/components/sections/StatsSection";
+import { ApproachSection } from "@/components/sections/ApproachSection";
+import { PartnersSection } from "@/components/sections/PartnersSection";
+import { InsightsSection } from "@/components/sections/InsightsSection";
+import { InquiryCtaSection } from "@/components/sections/InquiryCtaSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { trackEvent } from "@/lib/analytics";
+
+interface HomeInteractiveShellProps {
+  locale: Locale;
+  data: SiteData;
+}
+
+export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps) {
+  const ui = getUi(locale);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
+  const [preselectedService, setPreselectedService] = useState<string>("");
+
+  const visibleProjects = data.projects.filter((p) => p.visible !== false);
+  const heroProjects = visibleProjects.filter((p) => p.heroShowcase);
+  const showcaseList = heroProjects.length > 0 ? heroProjects : visibleProjects;
+
+  const handleRequestServiceConsultation = (srv: ServiceItem) => {
+    setPreselectedService(srv.title[locale]);
+    setSelectedService(null);
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  };
+
+  return (
+    <>
+      <GsapScrollOrchestrator locale={locale} />
+      <HeroSection
+        locale={locale}
+        hero={data.hero}
+        showcaseProjects={showcaseList}
+        onSelectProject={setSelectedProject}
+      />
+
+      <SelectedProjectsSection
+        locale={locale}
+        copy={data.sectionCopy}
+        projects={data.projects}
+        categories={data.projectCategories}
+        onSelectProject={setSelectedProject}
+      />
+
+      <AboutSection locale={locale} about={data.about} />
+
+      <ServicesSection
+        locale={locale}
+        copy={data.sectionCopy}
+        services={data.services}
+        onSelectService={setSelectedService}
+      />
+
+      <StatsSection locale={locale} copy={data.sectionCopy} stats={data.stats} />
+
+      <ApproachSection
+        locale={locale}
+        copy={data.sectionCopy}
+        principles={data.principles}
+      />
+
+      <PartnersSection
+        locale={locale}
+        copy={data.sectionCopy}
+        partners={data.partners}
+      />
+
+      <InsightsSection
+        locale={locale}
+        copy={data.sectionCopy}
+        articles={data.articles}
+        onSelectArticle={setSelectedArticle}
+      />
+
+      <InquiryCtaSection locale={locale} copy={data.sectionCopy} />
+
+      <ContactSection
+        locale={locale}
+        copy={data.sectionCopy}
+        contact={data.contact}
+        services={data.services}
+        preselectedService={preselectedService}
+      />
+
+      {/* Fixed Floating WhatsApp Action Button */}
+      {data.contact.whatsapp && (
+        <a
+          href={`https://wa.me/${data.contact.whatsapp.replace(/[^\d]/g, "")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={ui.contact.whatsappAction}
+          onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
+          className="fixed bottom-6 end-6 z-40 inline-flex h-14 w-14 items-center justify-center border border-on-band/25 bg-ink text-bg shadow-2xl transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        >
+          <BoxIcon name="whatsapp" className="h-7 w-7" />
+        </a>
+      )}
+
+      {/* Project Detail Modal */}
+      <ModalDrawer
+        open={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
+        title={
+          selectedProject
+            ? `${selectedProject.code} · ${selectedProject.categoryLabel[locale]}`
+            : ""
+        }
+        closeLabel={ui.projects.closeLightbox}
+      >
+        {selectedProject && (
+          <div className="space-y-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <h2 className="text-2xl font-medium text-ink sm:text-3xl">
+                  {selectedProject.title[locale]}
+                </h2>
+                <span className="font-mono text-xs text-muted" dir="ltr">
+                  {selectedProject.year}
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-xs text-olive">
+                {selectedProject.sectorLabel[locale]} · {selectedProject.location[locale]}
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-ink-body">
+                {selectedProject.summary[locale]}
+              </p>
+            </div>
+
+            <div className="grid gap-6 border-y border-hairline py-6 sm:grid-cols-2">
+              {selectedProject.clientLabel && (
+                <div>
+                  <h3 className="font-mono text-xs text-olive">{ui.projects.clientLabel}</h3>
+                  <p className="mt-2 text-sm text-ink">{selectedProject.clientLabel[locale]}</p>
+                </div>
+              )}
+              {selectedProject.area && (
+                <div>
+                  <h3 className="font-mono text-xs text-olive">{ui.projects.areaLabel}</h3>
+                  <p className="mt-2 text-sm text-ink">{selectedProject.area[locale]}</p>
+                </div>
+              )}
+              <div>
+                <h3 className="font-mono text-xs text-olive">{ui.projects.challengeLabel}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                  {selectedProject.challenge[locale]}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-mono text-xs text-olive">{ui.projects.solutionLabel}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                  {selectedProject.solution[locale]}
+                </p>
+              </div>
+            </div>
+
+            {selectedProject.disciplines.length > 0 && (
+              <div>
+                <p className="font-mono text-xs text-olive">{ui.projects.scopeLabel}</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {selectedProject.disciplines.map((d, i) => (
+                    <li
+                      key={i}
+                      className="border border-hairline bg-surface px-3 py-1 font-mono text-xs text-ink"
+                    >
+                      {d[locale]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <LightboxGallery
+              images={Array.from(
+                new Set([selectedProject.coverImage, ...selectedProject.gallery].filter(Boolean))
+              )}
+              title={selectedProject.title[locale]}
+              locale={locale}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
+              <button
+                type="button"
+                onClick={() => {
+                  const idx = visibleProjects.findIndex((p) => p.id === selectedProject.id);
+                  if (idx !== -1 && visibleProjects.length > 1) {
+                    const prev =
+                      visibleProjects[(idx - 1 + visibleProjects.length) % visibleProjects.length];
+                    setSelectedProject(prev);
+                  }
+                }}
+                className="font-mono text-xs text-muted hover:text-ink"
+              >
+                <span className="dir-flip me-1.5">←</span>
+                {ui.projects.prevProject}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const idx = visibleProjects.findIndex((p) => p.id === selectedProject.id);
+                  if (idx !== -1 && visibleProjects.length > 1) {
+                    const next = visibleProjects[(idx + 1) % visibleProjects.length];
+                    setSelectedProject(next);
+                  }
+                }}
+                className="font-mono text-xs text-ink hover:text-olive"
+              >
+                {ui.projects.nextProject}
+                <span className="dir-flip ms-1.5">→</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </ModalDrawer>
+
+      {/* Service Detail Modal */}
+      <ModalDrawer
+        open={Boolean(selectedService)}
+        onClose={() => setSelectedService(null)}
+        title={selectedService ? `${ui.nav.services} · ${selectedService.title[locale]}` : ""}
+        closeLabel={ui.projects.closeLightbox}
+      >
+        {selectedService && (
+          <div className="grid gap-8 sm:grid-cols-12">
+            <div className="sm:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+                {selectedService.imageUrl ? (
+                  <Image
+                    src={selectedService.imageUrl}
+                    alt={selectedService.title[locale]}
+                    fill
+                    sizes="(min-width: 640px) 320px, 90vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <NeutralImagePlaceholder locale={locale} label={selectedService.title[locale]} />
+                )}
+              </div>
+            </div>
+            <div className="space-y-5 sm:col-span-7">
+              <h2 className="text-2xl font-medium text-ink">{selectedService.title[locale]}</h2>
+              <p className="text-sm leading-relaxed text-ink-body">
+                {selectedService.fullDescription[locale]}
+              </p>
+
+              <div className="border-t border-hairline pt-4">
+                <p className="font-mono text-xs text-olive">{ui.services.deliverablesLabel}</p>
+                <ul className="mt-3 divide-y divide-hairline border-b border-hairline">
+                  {selectedService.deliverables.map((del, i) => (
+                    <li key={i} className="flex items-baseline gap-3 py-2.5 text-sm text-ink">
+                      <span className="font-mono text-xs text-olive">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span>{del[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleRequestServiceConsultation(selectedService)}
+                className="inline-flex items-center gap-2.5 bg-ink px-6 py-3 text-xs font-medium text-bg transition-colors hover:bg-olive"
+              >
+                <span>{ui.services.inquireService}</span>
+                <BoxIcon name={locale === "ar" ? "arrow-left" : "arrow-right"} className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </ModalDrawer>
+
+      {/* Article Detail Modal */}
+      <ModalDrawer
+        open={Boolean(selectedArticle)}
+        onClose={() => setSelectedArticle(null)}
+        title={
+          selectedArticle
+            ? `${selectedArticle.category[locale]} · ${selectedArticle.publishedAt}`
+            : ""
+        }
+        closeLabel={ui.projects.closeLightbox}
+      >
+        {selectedArticle && (
+          <article className="space-y-6">
+            <div>
+              <p className="font-mono text-xs text-olive">
+                {selectedArticle.category[locale]} · {selectedArticle.readTime[locale]}
+              </p>
+              <h2 className="mt-3 text-2xl font-medium leading-snug text-ink sm:text-3xl">
+                {selectedArticle.title[locale]}
+              </h2>
+            </div>
+
+            {selectedArticle.coverImage && (
+              <div className="relative aspect-[16/9] overflow-hidden bg-surface">
+                <Image
+                  src={selectedArticle.coverImage}
+                  alt={selectedArticle.title[locale]}
+                  fill
+                  sizes="(min-width: 768px) 760px, 92vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+
+            <div className="space-y-4 text-base leading-[1.85] text-ink-body">
+              {selectedArticle.content[locale]
+                .split(/\n\s*\n/)
+                .map((p) => p.trim())
+                .filter(Boolean)
+                .map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+            </div>
+          </article>
+        )}
+      </ModalDrawer>
+    </>
+  );
+}

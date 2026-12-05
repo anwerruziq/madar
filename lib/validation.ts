@@ -1,0 +1,58 @@
+import { z } from "zod";
+import type { LocalizedText } from "@/types/cms";
+
+export const CONTACT_SERVICE_OPTIONS: ReadonlyArray<LocalizedText> = [
+  { ar: "التصميم الهندسي", en: "Engineering Design" },
+  { ar: "الخدمات الاستشارية", en: "Consultancy Services" },
+  { ar: "الدراسات والتخطيط", en: "Studies & Planning" },
+  { ar: "التراخيص والاعتمادات", en: "Licensing & Approvals" },
+  { ar: "الخدمات المساحية", en: "Surveying Services" },
+  { ar: "إدارة المشاريع والتنفيذ", en: "Project & Construction Management" },
+  { ar: "الخدمات المالية للمشاريع", en: "Project Financial Services" },
+  { ar: "إدارة المنافسات والعقود", en: "Tendering & Contract Management" },
+  { ar: "خدمات التطوير العقاري", en: "Real Estate Development Services" },
+];
+
+const ARABIC_DIGIT_MAP: Record<string, string> = {
+  "٠": "0",
+  "١": "1",
+  "٢": "2",
+  "٣": "3",
+  "٤": "4",
+  "٥": "5",
+  "٦": "6",
+  "٧": "7",
+  "٨": "8",
+  "٩": "9",
+  "۰": "0",
+  "۱": "1",
+  "۲": "2",
+  "۳": "3",
+  "۴": "4",
+  "۵": "5",
+  "۶": "6",
+  "۷": "7",
+  "۸": "8",
+  "۹": "9",
+};
+
+/** Normalize Arabic/Persian numerals and strip formatting whitespace/dashes for Saudi mobile checks. */
+export function normalizeSaudiPhoneInput(value: string): string {
+  const ascii = value.replace(/[٠-٩۰-۹]/g, (ch) => ARABIC_DIGIT_MAP[ch] ?? ch);
+  return ascii.replace(/[\s\-().]/g, "").trim();
+}
+
+const SAUDI_MOBILE_REGEX = /^(?:(?:\+|00)?966|0)5\d{8}$/;
+
+export const contactSubmissionSchema = z.object({
+  phone: z
+    .string()
+    .trim()
+    .min(1, "phone_required")
+    .max(25, "phone_max")
+    .refine((val) => /^[+\d\s().\-٠-٩۰-۹]+$/.test(val), "phone_invalid")
+    .refine((val) => SAUDI_MOBILE_REGEX.test(normalizeSaudiPhoneInput(val)), "phone_saudi_invalid")
+    .transform((val) => normalizeSaudiPhoneInput(val)),
+});
+
+export type ContactFormValues = z.infer<typeof contactSubmissionSchema>;

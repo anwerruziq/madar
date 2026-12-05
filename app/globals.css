@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+:root {
+  --font-arabic: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-latin: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-display-latin: "Italiana", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Modern Architectural Luxury — Subtle Color System */
+  --bg: #F3F0E9;              /* Warm Ivory — 65% main background */
+  --surface: #D8D2C7;         /* Warm Stone — secondary backgrounds & dividers */
+  --surface-soft: #FFFFFF;    /* Soft White — clean cards & light spaces */
+  --ink: #292D32;             /* Charcoal — primary text, headings, dark bands */
+  --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
+  --muted: #77736D;           /* Muted Gray — secondary text */
+  --olive: #A68B68;           /* Muted Bronze — limited accent for buttons & details */
+  --border: #E5E0D7;          /* Soft Border — light borders & dividers */
+  --hairline: #E5E0D7;        /* Soft Border — architectural hairline */
+  --band: #292D32;            /* Charcoal — dark architectural bands */
+  --on-band: #F3F0E9;         /* Warm Ivory on Charcoal */
+  --scrim: #1E2125;           /* Deep Charcoal image scrim */
+  --on-scrim: #FFFFFF;        /* Soft White over photography */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-muted: var(--muted);
+  --color-olive: var(--olive);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle architectural paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Editorial Type Scales — KAZE Italiana (EN) & Architectural Arabic (AR) */
+[lang="en"] body {
+  font-family: var(--font-latin);
+}
+
+[lang="en"] .font-kaze,
+[lang="en"] .t-display,
+[lang="en"] .t-section {
+  font-family: var(--font-display-latin);
+  font-weight: 400;
+}
+
+[lang="ar"] .font-kaze,
+[lang="ar"] .t-display,
+[lang="ar"] .t-section {
+  font-family: var(--font-arabic);
+}
+
+.t-display {
+  font-size: 2.85rem;
+  line-height: 1.04;
+}
+
+@media (min-width: 640px) {
+  .t-display {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .t-display {
+    font-size: 4.35rem;
+  }
+}
+
+.t-section {
+  font-size: 2rem;
+  line-height: 1.12;
+}
+
+@media (min-width: 640px) {
+  .t-section {
+    font-size: 2.85rem;
+  }
+}
+
+[lang="ar"] .t-display {
+  font-size: 2.6rem;
+  line-height: 1.16;
+}
+
+@media (min-width: 640px) {
+  [lang="ar"] .t-display {
+    font-size: 3.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [lang="ar"] .t-display {
+    font-size: 4.45rem;
+  }
+}
+
+[lang="ar"] .t-section {
+  font-size: 2.15rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  [lang="ar"] .t-section {
+    font-size: 2.95rem;
+  }
+}
+
+[lang="ar"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .dir-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Restrained Architectural Reveal Animations */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-swap {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-load {
+  animation: reveal-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-load--line {
+  animation-name: reveal-wipe;
+  animation-duration: 0.95s;
+}
+
+/* Scroll reveal: visible by default if JS hasn't marked it hidden; never stuck invisible */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-line-ready {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-line-ready.is-visible {
+  clip-path: inset(0 0 -10% 0);
+}
+
+/* Continuous Partner Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.client-tile img {
+  filter: none;
+  opacity: 1;
+  transition: transform 0.4s ease;
+}
+
+.client-tile:hover img {
+  transform: scale(1.04);
+}
+
+/* KAZE-inspired Dual-Layer Vertical Text-Swap Hover */
+.kaze-link-slide {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.kaze-link-slide > span {
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kaze-link-slide > span:last-child {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  transform: translateY(115%);
+}
+
+@media (hover: hover) {
+  .kaze-link-slide:hover > span:first-child,
+  .group:hover .kaze-link-slide > span:first-child {
+    transform: translateY(-115%);
+  }
+
+  .kaze-link-slide:hover > span:last-child,
+  .group:hover .kaze-link-slide > span:last-child {
+    transform: translateY(0);
+  }
+}
+
+/* Respect prefers-reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-load,
+  .reveal-ready,
+  .reveal-line-ready {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
