@@ -1058,7 +1058,7 @@ export const defaultSiteData: SiteData = {
       ar: "المملكة العربية السعودية — الرياض",
       en: "Riyadh, Kingdom of Saudi Arabia",
     },
-    mapsUrl: "",
+    mapsUrl: "https://maps.app.goo.gl/YD8McGboQKufrAeR6?g_st=iwb",
     workingHours: {
       ar: "الأحد — الخميس: 8:30 صباحاً – 5:00 مساءً",
       en: "Sunday — Thursday: 8:30 AM – 5:00 PM",

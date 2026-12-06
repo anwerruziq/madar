@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import type { Locale, SiteData } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
+import { MapModal } from "@/components/ui/MapModal";
 import { MadarecMark } from "@/components/layout/Header";
 import { BoxIcon } from "@/components/ui/BoxIcon";
 
@@ -14,6 +16,7 @@ interface FooterProps {
 
 export function Footer({ locale, data }: FooterProps) {
   const ui = getUi(locale);
+  const [mapOpen, setMapOpen] = useState(false);
   const year = new Date().getFullYear().toString();
   const copyrightText = data.sectionCopy.footerCopyright[locale].replace("{year}", year);
   const cleanPhone = data.contact.phone.replace(/[^\d+]/g, "");
@@ -42,9 +45,14 @@ export function Footer({ locale, data }: FooterProps) {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-body">
               {data.sectionCopy.footerTagline[locale]}
             </p>
-            <p className="mt-5 font-mono text-xs text-muted">
-              {data.contact.address[locale]}
-            </p>
+            <button
+              type="button"
+              onClick={() => setMapOpen(true)}
+              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+            >
+              <BoxIcon name="map" className="h-4 w-4 shrink-0 text-olive" />
+              <span>{data.contact.address[locale]}</span>
+            </button>
           </div>
 
           {/* Column 2: Navigation Links to Homepage Sections */}
@@ -98,22 +106,16 @@ export function Footer({ locale, data }: FooterProps) {
                 </a>
               </li>
               <li>
-                {data.contact.mapsUrl ? (
-                  <a
-                    href={data.contact.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 transition-colors hover:text-ink"
-                  >
-                    <BoxIcon name="map" className="h-5 w-5 shrink-0 text-ink" />
-                    <span>{data.contact.address[locale]}</span>
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-3">
-                    <BoxIcon name="map" className="h-5 w-5 shrink-0 text-ink" />
-                    <span>{data.contact.address[locale]}</span>
+                <button
+                  type="button"
+                  onClick={() => setMapOpen(true)}
+                  className="inline-flex items-center gap-3 text-start transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                >
+                  <BoxIcon name="map" className="h-5 w-5 shrink-0 text-ink" />
+                  <span className="underline decoration-hairline underline-offset-4">
+                    {data.contact.address[locale]}
                   </span>
-                )}
+                </button>
               </li>
               {/* Large Boxicons Social Media Icons (only render icons with valid links) */}
               {(cleanWa ||
@@ -177,6 +179,13 @@ export function Footer({ locale, data }: FooterProps) {
           <p className="font-mono text-[0.7rem]">MADAREC · ARCHITECTURE &amp; ENGINEERING</p>
         </div>
       </Container>
+      <MapModal
+        open={mapOpen}
+        onClose={() => setMapOpen(false)}
+        locale={locale}
+        address={data.contact.address[locale]}
+        mapsUrl={data.contact.mapsUrl}
+      />
     </footer>
   );
 }

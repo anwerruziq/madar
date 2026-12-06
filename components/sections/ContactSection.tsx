@@ -9,6 +9,7 @@ import { CONTACT_SERVICE_OPTIONS, contactSubmissionSchema } from "@/lib/validati
 import { investmentAdvisoryItems } from "@/lib/data/serviceCatalog";
 import { submitContactInquiry } from "@/lib/firebase/firestore";
 import { Container } from "@/components/ui/Container";
+import { MapModal } from "@/components/ui/MapModal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface ContactSectionProps {
@@ -47,6 +48,7 @@ export function ContactSection({
   const [projectDescription, setProjectDescription] = useState("");
   const [errors, setErrors] = useState<Partial<Record<FormField, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [mapOpen, setMapOpen] = useState(false);
   const isSubmittingRef = useRef(false);
   const idempotencyKeyRef = useRef<string | null>(null);
 
@@ -260,16 +262,23 @@ export function ContactSection({
                   <span>{ui.addressLabel}</span>
                 </dt>
                 <dd className="mt-2 text-base text-ink-body">
-                  <p>{contact.address[locale]}</p>
+                  <button
+                    type="button"
+                    onClick={() => setMapOpen(true)}
+                    className="inline-flex items-center gap-2 text-start underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                  >
+                    <span>{contact.address[locale]}</span>
+                  </button>
                   {contact.mapsUrl && (
-                    <a
-                      href={contact.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block font-mono text-xs text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
-                    >
-                      {ui.openMaps}
-                    </a>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setMapOpen(true)}
+                        className="mt-2 inline-block font-mono text-xs text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
+                      >
+                        {ui.openMaps}
+                      </button>
+                    </div>
                   )}
                 </dd>
               </div>
@@ -454,6 +463,13 @@ export function ContactSection({
           </div>
         </div>
       </Container>
+      <MapModal
+        open={mapOpen}
+        onClose={() => setMapOpen(false)}
+        locale={locale}
+        address={contact.address[locale]}
+        mapsUrl={contact.mapsUrl}
+      />
     </section>
   );
 }
