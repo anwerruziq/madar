@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
@@ -16,6 +17,8 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
+import { InvestmentAdvisorySection } from "@/components/sections/InvestmentAdvisorySection";
+import { AccreditationsSection } from "@/components/sections/AccreditationsSection";
 import { InsightsSection } from "@/components/sections/InsightsSection";
 import { InquiryCtaSection } from "@/components/sections/InquiryCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -85,6 +88,16 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         copy={data.sectionCopy}
         partners={data.partners}
       />
+
+      <InvestmentAdvisorySection
+        locale={locale}
+        onSelectAdvisory={(advisoryTitle) => {
+          setPreselectedService(advisoryTitle);
+          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+
+      <AccreditationsSection locale={locale} />
 
       <InsightsSection
         locale={locale}
@@ -278,14 +291,23 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleRequestServiceConsultation(selectedService)}
-                className="inline-flex items-center gap-2.5 bg-ink px-6 py-3 text-xs font-medium text-bg transition-colors hover:bg-olive"
-              >
-                <span>{ui.services.inquireService}</span>
-                <BoxIcon name={locale === "ar" ? "arrow-left" : "arrow-right"} className="h-4 w-4" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleRequestServiceConsultation(selectedService)}
+                  className="inline-flex items-center gap-2.5 bg-ink px-6 py-3 text-xs font-medium text-bg transition-colors hover:bg-olive"
+                >
+                  <span>{ui.services.inquireService}</span>
+                  <BoxIcon name={locale === "ar" ? "arrow-left" : "arrow-right"} className="h-4 w-4" />
+                </button>
+                <Link
+                  href={`/${locale}/services/${selectedService.slug}`}
+                  onClick={() => setSelectedService(null)}
+                  className="inline-flex items-center gap-2 border border-hairline px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-olive hover:text-olive"
+                >
+                  <span>{locale === "ar" ? "تفاصيل الصفحة الكاملة" : "Full Service Page"}</span>
+                </Link>
+              </div>
             </div>
           </div>
         )}

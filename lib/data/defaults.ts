@@ -319,9 +319,12 @@ export const defaultSiteData: SiteData = {
     },
     {
       id: "srv-7",
-      slug: "project-financial-services",
+      slug: "quantity-surveying-cost-estimation",
       order: 7,
-      title: { ar: "الخدمات المالية للمشاريع", en: "Project Financial Services" },
+      title: {
+        ar: "حصر الكميات والمواصفات وتقدير التكاليف",
+        en: "Quantity Surveying, Specifications & Cost Estimation",
+      },
       shortDescription: {
         ar: "حصر الكميات، إعداد المواصفات الفنية التفصيلية، وتقدير التكاليف.",
         en: "Quantity surveying, technical specifications, and pre-construction cost estimation.",

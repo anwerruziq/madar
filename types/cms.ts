@@ -41,10 +41,61 @@ export interface AboutContent {
   highlights: AboutHighlight[];
 }
 
+export type EngineeringCategoryCode = "A" | "B" | "C" | "D" | "E";
+
+export interface EngineeringSubService {
+  slug: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  requiresAuthorizationNote?: LocalizedText;
+}
+
+export interface ServiceCategoryGroup {
+  id: string;
+  code: EngineeringCategoryCode;
+  slug: string;
+  order: number;
+  title: LocalizedText;
+  summary: LocalizedText;
+  fullDescription: LocalizedText;
+  imageUrl: string;
+  iconName: string;
+  subServices: EngineeringSubService[];
+}
+
+export interface InvestmentAdvisoryItem {
+  id: string;
+  slug: string;
+  order: number;
+  title: LocalizedText;
+  summary: LocalizedText;
+  deliverables: LocalizedText[];
+}
+
+export type AccreditationCategory =
+  | "accreditation"
+  | "qualification"
+  | "local_alliance"
+  | "international_partnership"
+  | "partner_delivery";
+
+export interface AccreditationItem {
+  id: string;
+  slug: string;
+  order: number;
+  category: AccreditationCategory;
+  title: LocalizedText;
+  description: LocalizedText;
+  verificationStatus: "verified" | "pending_client_documentation";
+  evidenceNote?: LocalizedText;
+  visible: boolean;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
   order: number;
+  categoryGroup?: EngineeringCategoryCode;
   title: LocalizedText;
   shortDescription: LocalizedText;
   fullDescription: LocalizedText;
@@ -52,6 +103,8 @@ export interface ServiceItem {
   imageUrl: string;
   iconName: string;
   active: boolean;
+  seoTitle?: LocalizedText;
+  seoDescription?: LocalizedText;
 }
 
 export interface ProjectCategory {

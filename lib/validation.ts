@@ -8,7 +8,10 @@ export const CONTACT_SERVICE_OPTIONS: ReadonlyArray<LocalizedText> = [
   { ar: "التراخيص والاعتمادات", en: "Licensing & Approvals" },
   { ar: "الخدمات المساحية", en: "Surveying Services" },
   { ar: "إدارة المشاريع والتنفيذ", en: "Project & Construction Management" },
-  { ar: "الخدمات المالية للمشاريع", en: "Project Financial Services" },
+  {
+    ar: "حصر الكميات والمواصفات وتقدير التكاليف",
+    en: "Quantity Surveying, Specifications & Cost Estimation",
+  },
   { ar: "إدارة المنافسات والعقود", en: "Tendering & Contract Management" },
   { ar: "خدمات التطوير العقاري", en: "Real Estate Development Services" },
 ];

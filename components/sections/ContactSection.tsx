@@ -6,6 +6,7 @@ import type { ContactInfo, Locale, SectionCopy, ServiceItem } from "@/types/cms"
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_SERVICE_OPTIONS, contactSubmissionSchema } from "@/lib/validation";
+import { investmentAdvisoryItems } from "@/lib/data/serviceCatalog";
 import { submitContactInquiry } from "@/lib/firebase/firestore";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -31,10 +32,13 @@ export function ContactSection({
   const cleanPhone = contact.phone.replace(/[^\d+]/g, "");
   const cleanWa = contact.whatsapp.replace(/[^\d]/g, "");
 
-  const serviceOptions =
+  const baseOptions =
     services.length > 0
       ? services.map((s) => s.title[locale])
       : CONTACT_SERVICE_OPTIONS.map((opt) => opt[locale]);
+  const serviceOptions = Array.from(
+    new Set([...baseOptions, ...investmentAdvisoryItems.map((i) => i.title[locale])])
+  );
 
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(preselectedService);

@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale, SectionCopy, ServiceItem } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
+import { engineeringCategoryGroups } from "@/lib/data/serviceCatalog";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
@@ -41,7 +43,11 @@ export function ServicesSection({
   const ui = getUi(locale).services;
   const activeServices = services.filter((s) => s.active);
   const [hoveredIdx, setHoveredIdx] = useState(0);
+  const [activeCategoryCode, setActiveCategoryCode] = useState<string>("A");
   const currentService = activeServices[hoveredIdx] ?? activeServices[0];
+  const currentCategory =
+    engineeringCategoryGroups.find((c) => c.code === activeCategoryCode) ??
+    engineeringCategoryGroups[0];
   const arrowName: BoxIconName = locale === "ar" ? "arrow-left" : "arrow-right";
 
   return (
@@ -160,6 +166,89 @@ export function ServicesSection({
                     className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
                   />
                 </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Structured Engineering Service Categories (A–E) */}
+        <div className="mt-20 border-t border-on-band/15 pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
+                {locale === "ar" ? "التصنيف الهندسي المعتمد" : "Engineering Service Categories"}
+              </p>
+              <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-on-band sm:text-3xl">
+                {locale === "ar"
+                  ? "الخدمات الهندسية حسب التخصص"
+                  : "Specialized Engineering Disciplines (A–E)"}
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label={locale === "ar" ? "فئات الخدمات الهندسية" : "Engineering service categories"}>
+              {engineeringCategoryGroups.map((cat) => {
+                const isActive = cat.code === activeCategoryCode;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategoryCode(cat.code)}
+                    className={`min-h-10 border px-4 py-2 font-mono text-xs transition-colors ${
+                      isActive
+                        ? "border-olive bg-olive text-ink"
+                        : "border-on-band/25 bg-transparent text-on-band/80 hover:border-on-band hover:text-on-band"
+                    }`}
+                  >
+                    {cat.code} · {cat.title[locale]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {currentCategory && (
+            <div className="mt-8 border border-on-band/15 bg-on-band/[0.04] p-6 sm:p-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-on-band/15 pb-5">
+                <div className="max-w-3xl">
+                  <span className="font-mono text-xs text-olive">
+                    {locale === "ar" ? `الفئة ${currentCategory.code}` : `Category ${currentCategory.code}`}
+                  </span>
+                  <h4 className="mt-1 text-xl font-medium text-on-band sm:text-2xl">
+                    {currentCategory.title[locale]}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-on-band/75">
+                    {currentCategory.fullDescription[locale]}
+                  </p>
+                </div>
+                <Link
+                  href={`/${locale}/services/${currentCategory.slug}`}
+                  className="inline-flex min-h-10 items-center gap-2 border border-on-band/30 px-4 py-2 font-mono text-xs text-on-band transition-colors hover:border-olive hover:bg-olive hover:text-ink"
+                >
+                  <span>
+                    {locale === "ar" ? "صفحة الخدمة الكاملة" : "Full Service Page"}
+                  </span>
+                  <BoxIcon name={arrowName} className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {currentCategory.subServices.map((sub) => (
+                  <div
+                    key={sub.slug}
+                    className="border border-on-band/10 bg-band/40 p-4"
+                  >
+                    <h5 className="text-sm font-medium text-on-band">{sub.title[locale]}</h5>
+                    <p className="mt-2 text-xs leading-relaxed text-on-band/70">
+                      {sub.summary[locale]}
+                    </p>
+                    {sub.requiresAuthorizationNote && (
+                      <p className="mt-2 font-mono text-[0.7rem] text-olive">
+                        {sub.requiresAuthorizationNote[locale]}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
