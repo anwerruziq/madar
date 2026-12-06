@@ -97,21 +97,6 @@ export function Footer({ locale, data }: FooterProps) {
                   <span>{data.contact.phone}</span>
                 </a>
               </li>
-              {cleanWa && (
-                <li>
-                  <a
-                    href={`https://wa.me/${cleanWa}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
-                    className="inline-flex items-center gap-3 transition-colors hover:text-ink"
-                  >
-                    <BoxIcon name="whatsapp" className="h-5 w-5 text-ink" />
-                    <span>{data.contact.whatsapp}</span>
-                  </a>
-                </li>
-              )}
               <li>
                 {data.contact.mapsUrl ? (
                   <a
