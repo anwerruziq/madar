@@ -19,7 +19,7 @@ interface ContactSectionProps {
   preselectedService?: string;
 }
 
-type FormField = "phone" | "service" | "projectLocation" | "projectDescription";
+type FormField = "fullName" | "phone" | "service" | "projectLocation" | "projectDescription";
 
 export function ContactSection({
   locale,
@@ -40,6 +40,7 @@ export function ContactSection({
     new Set([...baseOptions, ...investmentAdvisoryItems.map((i) => i.title[locale])])
   );
 
+  const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(preselectedService);
   const [projectLocation, setProjectLocation] = useState("");
@@ -47,6 +48,7 @@ export function ContactSection({
   const [errors, setErrors] = useState<Partial<Record<FormField, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const isSubmittingRef = useRef(false);
+  const idempotencyKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (preselectedService) {
@@ -63,6 +65,7 @@ export function ContactSection({
     if (isSubmittingRef.current || status === "submitting") return;
 
     const parsed = contactSubmissionSchema.safeParse({
+      fullName,
       phone,
       service,
       projectLocation,
@@ -86,16 +89,27 @@ export function ContactSection({
     setStatus("submitting");
     isSubmittingRef.current = true;
 
-    try {
-      const result = await submitContactInquiry({
-        phone: parsed.data.phone,
-        service: parsed.data.service,
-        projectLocation: parsed.data.projectLocation,
-        projectDescription: parsed.data.projectDescription,
-        locale,
-      });
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
 
-      if (!result.savedToFirestore) {
+    try {
+      const result = await submitContactInquiry(
+        {
+          fullName: parsed.data.fullName,
+          phone: parsed.data.phone,
+          service: parsed.data.service,
+          projectLocation: parsed.data.projectLocation,
+          projectDescription: parsed.data.projectDescription,
+          locale,
+        },
+        { idempotencyKey: idempotencyKeyRef.current }
+      );
+
+      if (!result.emailSent) {
         setStatus("error");
         return;
       }
@@ -105,11 +119,14 @@ export function ContactSection({
         service: parsed.data.service,
         location: parsed.data.projectLocation,
       });
+      idempotencyKeyRef.current = null;
+      setFullName("");
       setPhone("");
       setService("");
       setProjectLocation("");
       setProjectDescription("");
-    } catch {
+    } catch (err) {
+      console.error("Service request submission failed:", err);
       setStatus("error");
     } finally {
       isSubmittingRef.current = false;
@@ -199,23 +216,35 @@ export function ContactSection({
                 </dd>
               </div>
 
-              {cleanWa && (
+              {(cleanWa || contact.socialLinks.instagram) && (
                 <div className="border-t border-hairline pt-4">
-                  <dt className="flex items-center gap-2.5 font-mono text-xs text-olive">
-                    <BoxIcon name="whatsapp" className="h-6 w-6 text-ink" />
-                    <span>{ui.whatsappLabel}</span>
+                  <dt className="font-mono text-xs text-olive">
+                    {ui.whatsappLabel}
                   </dt>
-                  <dd className="mt-2.5 text-base font-medium text-ink sm:text-lg">
-                    <a
-                      href={`https://wa.me/${cleanWa}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir="ltr"
-                      onClick={() => trackEvent("whatsapp_click", { location: "contact_section" })}
-                      className="underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
-                    >
-                      {contact.whatsapp}
-                    </a>
+                  <dd className="mt-3 flex items-center gap-4">
+                    {cleanWa && (
+                      <a
+                        href={`https://wa.me/${cleanWa}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={ui.whatsappAction}
+                        onClick={() => trackEvent("whatsapp_click", { location: "contact_section" })}
+                        className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                      >
+                        <BoxIcon name="whatsapp" className="h-7 w-7" />
+                      </a>
+                    )}
+                    {contact.socialLinks.instagram && (
+                      <a
+                        href={contact.socialLinks.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                      >
+                        <BoxIcon name="instagram" className="h-7 w-7" />
+                      </a>
+                    )}
                   </dd>
                 </div>
               )}
@@ -267,6 +296,32 @@ export function ContactSection({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div>
+                    <label htmlFor="madarec-fullname" className="block font-mono text-xs text-ink">
+                      {ui.form.fullName} <span className="text-olive">*</span>
+                    </label>
+                    <input
+                      id="madarec-fullname"
+                      name="fullName"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      value={fullName}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
+                      }}
+                      placeholder={ui.form.fullNamePlaceholder}
+                      aria-invalid={Boolean(errors.fullName)}
+                      className="mt-2 w-full border border-hairline bg-surface-soft px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
+                    />
+                    {errors.fullName && (
+                      <p className="mt-1 text-xs text-red-700" role="alert">
+                        {errors.fullName}
+                      </p>
+                    )}
+                  </div>
+
                   <div>
                     <label htmlFor="madarec-phone" className="block font-mono text-xs text-ink">
                       {ui.form.phone} <span className="text-olive">*</span>

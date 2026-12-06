@@ -84,6 +84,8 @@ export const uiCopy = {
       callNow: "اتصل الآن",
       whatsappAction: "تواصل عبر واتساب",
       form: {
+        fullName: "اسم مقدم الطلب",
+        fullNamePlaceholder: "الاسم الكامل",
         phone: "رقم الجوال",
         phonePlaceholder: "05X XXX XXXX",
         phoneHint: "صيغة الجوال السعودي: 05XXXXXXXX أو +9665XXXXXXXX",
@@ -100,6 +102,8 @@ export const uiCopy = {
         sendAnother: "إرسال طلب آخر",
         errorGeneric: "تعذّر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو التواصل المباشر عبر الهاتف أو واتساب.",
         validation: {
+          name_min: "يرجى إدخال اسم مقدم الطلب (حرفان على الأقل).",
+          name_max: "الاسم طويل جداً.",
           phone_required: "يرجى إدخال رقم الجوال.",
           phone_max: "رقم الجوال طويل جداً.",
           phone_invalid: "يرجى إدخال رقم جوال صحيح يحتوي على أرقام فقط.",
@@ -205,6 +209,8 @@ export const uiCopy = {
       callNow: "Call Now",
       whatsappAction: "WhatsApp",
       form: {
+        fullName: "Applicant Name",
+        fullNamePlaceholder: "Full name",
         phone: "Phone Number",
         phonePlaceholder: "05X XXX XXXX",
         phoneHint: "Saudi mobile format: 05XXXXXXXX or +9665XXXXXXXX",
@@ -221,6 +227,8 @@ export const uiCopy = {
         sendAnother: "Submit Another Inquiry",
         errorGeneric: "Unable to submit your inquiry right now. Please try again or reach us directly via phone or WhatsApp.",
         validation: {
+          name_min: "Please enter the applicant name (at least 2 characters).",
+          name_max: "Applicant name is too long.",
           phone_required: "Please enter your mobile number.",
           phone_max: "Mobile number is too long.",
           phone_invalid: "Phone number may only contain digits and + - ( ).",

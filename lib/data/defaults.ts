@@ -865,10 +865,10 @@ export const defaultSiteData: SiteData = {
     {
       id: "stat-8",
       order: 8,
-      numericValue: 4,
+      numericValue: 3,
       suffix: "M+",
-      placeholderDisplay: { ar: "+4M", en: "4M+" },
-      label: { ar: "م² مصممة (ملاحظة: وردت 3M+ بالملف الإنجليزي)", en: "m² Designed (Profile AR lists +4M)" },
+      placeholderDisplay: { ar: "+3M", en: "3M+" },
+      label: { ar: "م² مصممة", en: "m² Designed" },
     },
   ],
   principles: [
@@ -1052,7 +1052,7 @@ export const defaultSiteData: SiteData = {
   ],
   contact: {
     email: "madar.e.c@hotmail.com",
-    phone: "+966 11 403 1888",
+    phone: "+966 50 124 3331",
     whatsapp: "+966 50 124 3331",
     address: {
       ar: "المملكة العربية السعودية — الرياض",

@@ -122,8 +122,9 @@ export async function fetchSiteData(): Promise<SiteData> {
 
 // --- Public Contact Submission ---
 export async function submitContactInquiry(
-  payload: Omit<ContactSubmission, "id" | "status" | "createdAt">
-): Promise<{ savedToFirestore: boolean; id?: string }> {
+  payload: Omit<ContactSubmission, "id" | "status" | "createdAt">,
+  options?: { idempotencyKey?: string }
+): Promise<{ savedToFirestore: boolean; emailSent: boolean; id?: string }> {
   const db = getDb();
   const record: Omit<ContactSubmission, "id"> = {
     ...payload,
@@ -131,22 +132,31 @@ export async function submitContactInquiry(
     createdAt: new Date().toISOString(),
   };
 
-  if (!db) {
-    // Do not fake success if Firebase Firestore is not configured; probe /api/contact which returns 503.
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(record),
-    });
-    if (!res.ok) {
-      throw new Error("LEAD_DELIVERY_NOT_CONFIGURED");
-    }
-    const json = (await res.json()) as { id?: string };
-    return { savedToFirestore: false, id: json.id };
+  let savedToFirestore = false;
+  let firestoreId: string | undefined;
+
+  if (db) {
+    const ref = await addDoc(collection(db, "contactSubmissions"), record);
+    savedToFirestore = true;
+    firestoreId = ref.id;
   }
 
-  const ref = await addDoc(collection(db, "contactSubmissions"), record);
-  return { savedToFirestore: true, id: ref.id };
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...record,
+      firestoreId,
+      idempotencyKey: options?.idempotencyKey,
+    }),
+  });
+
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(errBody.error || "EMAIL_DELIVERY_FAILED");
+  }
+
+  return { savedToFirestore, emailSent: true, id: firestoreId };
 }
 
 // --- Admin Write Operations (Require Authenticated Admin per Firestore Rules) ---

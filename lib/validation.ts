@@ -52,6 +52,12 @@ function sanitizeText(value: string): string {
 }
 
 export const contactSubmissionSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "name_min")
+    .max(120, "name_max")
+    .transform(sanitizeText),
   phone: z
     .string()
     .trim()

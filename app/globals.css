@@ -300,6 +300,36 @@ body::before {
   }
 }
 
+@keyframes brandSubEmergeRtl {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes brandSubEmergeLtr {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.brand-sub-emerge {
+  animation: brandSubEmergeLtr 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+[dir="rtl"] .brand-sub-emerge {
+  animation-name: brandSubEmergeRtl;
+}
+
 /* Respect prefers-reduced-motion everywhere */
 @media (prefers-reduced-motion: reduce) {
   html {

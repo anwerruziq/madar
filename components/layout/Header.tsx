@@ -18,10 +18,10 @@ export function MadarecMark({ className = "h-11 w-auto" }: { className?: string 
     <Image
       src="/images/madar-logo.webp"
       alt="المدار للاستشارات الهندسية | MADAR Engineering Consultancy"
-      width={1024}
-      height={883}
+      width={600}
+      height={248}
       priority
-      className={`object-contain mix-blend-multiply ${className}`}
+      className={`object-contain ${className}`}
     />
   );
 }
@@ -143,16 +143,18 @@ export function Header({ locale }: HeaderProps) {
                 scrollToSection("home");
               }}
               aria-label={ui.brandArabic}
-              className="flex shrink-0 items-center gap-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="flex shrink-0 items-center gap-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <MadarecMark className="h-14 w-auto sm:h-16" />
-              <span className="hidden border-s border-hairline ps-3 text-[0.7rem] text-muted sm:inline-block">
-                {ui.brandSub}
+              <span className="hidden overflow-hidden border-s border-hairline ps-2.5 sm:inline-block">
+                <span className="brand-sub-emerge inline-block text-xs font-medium text-ink-body sm:text-sm">
+                  {ui.brandSub}
+                </span>
               </span>
             </a>
 
             {/* Centered Desktop Navigation */}
-            <ul className="hidden items-center gap-6 text-xs font-medium lg:flex xl:gap-8">
+            <ul className="hidden items-center gap-6 text-sm font-medium lg:flex lg:text-[0.9375rem] xl:gap-8">
               {navItems.map((item) => {
                 const active = isNavItemActive(item.id);
                 return (
