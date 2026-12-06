@@ -132,14 +132,14 @@ export async function submitContactInquiry(
   };
 
   if (!db) {
-    // Fallback to Next.js API route if Firebase env is not configured yet
+    // Do not fake success if Firebase Firestore is not configured; probe /api/contact which returns 503.
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(record),
     });
     if (!res.ok) {
-      throw new Error("CONTACT_SUBMIT_FAILED");
+      throw new Error("LEAD_DELIVERY_NOT_CONFIGURED");
     }
     const json = (await res.json()) as { id?: string };
     return { savedToFirestore: false, id: json.id };

@@ -44,6 +44,10 @@ export function normalizeSaudiPhoneInput(value: string): string {
 
 const SAUDI_MOBILE_REGEX = /^(?:(?:\+|00)?966|0)5\d{8}$/;
 
+function sanitizeText(value: string): string {
+  return value.replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+}
+
 export const contactSubmissionSchema = z.object({
   phone: z
     .string()
@@ -53,6 +57,24 @@ export const contactSubmissionSchema = z.object({
     .refine((val) => /^[+\d\s().\-٠-٩۰-۹]+$/.test(val), "phone_invalid")
     .refine((val) => SAUDI_MOBILE_REGEX.test(normalizeSaudiPhoneInput(val)), "phone_saudi_invalid")
     .transform((val) => normalizeSaudiPhoneInput(val)),
+  service: z
+    .string()
+    .trim()
+    .min(1, "service_required")
+    .max(120, "service_required")
+    .transform(sanitizeText),
+  projectLocation: z
+    .string()
+    .trim()
+    .min(2, "location_min")
+    .max(160, "location_min")
+    .transform(sanitizeText),
+  projectDescription: z
+    .string()
+    .trim()
+    .min(10, "description_min")
+    .max(2000, "description_min")
+    .transform(sanitizeText),
 });
 
 export type ContactFormValues = z.infer<typeof contactSubmissionSchema>;

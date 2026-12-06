@@ -104,7 +104,7 @@ export function TrackingScripts({ locale }: TrackingScriptsProps) {
             <button
               type="button"
               onClick={() => handleConsent("granted")}
-              className="bg-ink px-4 py-1.5 font-mono text-xs text-bg transition-colors hover:bg-sage"
+              className="bg-ink px-4 py-1.5 font-mono text-xs text-bg transition-colors hover:bg-olive"
             >
               {ui.accept}
             </button>

@@ -13,15 +13,14 @@ export async function POST(request: Request) {
       );
     }
 
-    // When Firebase client SDK env vars are configured, ContactSection writes directly to Firestore.
-    // This endpoint handles validated submissions cleanly in environments without Firebase credentials.
+    // Server-side lead delivery (e.g. email/CRM webhook) is not configured in this environment.
+    // Never return 201 fake success when the submission is not persisted or delivered.
     return NextResponse.json(
       {
-        ok: true,
-        id: `local-${Date.now()}`,
-        receivedAt: new Date().toISOString(),
+        error: "DELIVERY_NOT_CONFIGURED",
+        message: "Lead delivery destination is not configured.",
       },
-      { status: 201 }
+      { status: 503 }
     );
   } catch {
     return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });

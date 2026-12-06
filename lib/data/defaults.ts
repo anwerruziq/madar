@@ -167,8 +167,8 @@ export const defaultSiteData: SiteData = {
     contactEyebrow: { ar: "معلومات التواصل", en: "Contact" },
     contactTitle: { ar: "لنبدأ الحوار", en: "Let’s Start the Conversation" },
     contactDescription: {
-      ar: "شاركنا تفاصيل مشروعك أو تواصل معنا لترتيب استشارة هندسية. [يرجى تحديث الهاتف والبريد والعنوان المعتمد من لوحة التحكم].",
-      en: "Share your project brief or connect with us to schedule an engineering consultation. [Update official phone, email, and address via admin dashboard].",
+      ar: "شاركنا تفاصيل مشروعك أو تواصل معنا لترتيب استشارة هندسية.",
+      en: "Share your project brief or connect with us to schedule an engineering consultation.",
     },
     footerTagline: {
       ar: "مكتب استشارات هندسية سعودي تأسس عام 2003، يقدم حلولًا هندسية ومعمارية متكاملة ومستدامة وفق أعلى المعايير المهنية.",
@@ -1055,7 +1055,7 @@ export const defaultSiteData: SiteData = {
       ar: "المملكة العربية السعودية — الرياض",
       en: "Riyadh, Kingdom of Saudi Arabia",
     },
-    mapsUrl: "https://maps.google.com/?q=Riyadh,Saudi+Arabia",
+    mapsUrl: "",
     workingHours: {
       ar: "الأحد — الخميس: 8:30 صباحاً – 5:00 مساءً",
       en: "Sunday — Thursday: 8:30 AM – 5:00 PM",

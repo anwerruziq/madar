@@ -18,6 +18,9 @@ declare global {
   }
 }
 
+const recentEvents = new Map<string, number>();
+const DUPLICATE_WINDOW_MS = 800;
+
 export function trackEvent(
   eventName: TrackingEventName,
   params?: Record<string, string | number | boolean>
@@ -25,11 +28,18 @@ export function trackEvent(
   if (typeof window === "undefined") return;
 
   try {
-    if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, params ?? {});
+    const dedupeKey = `${eventName}:${JSON.stringify(params ?? {})}`;
+    const now = Date.now();
+    const lastFired = recentEvents.get(dedupeKey) ?? 0;
+    if (now - lastFired < DUPLICATE_WINDOW_MS) {
+      return;
     }
+    recentEvents.set(dedupeKey, now);
 
-    if (Array.isArray(window.dataLayer)) {
+    if (typeof window.gtag === "function") {
+      // gtag pushes to dataLayer internally; avoid pushing a duplicate entry directly.
+      window.gtag("event", eventName, params ?? {});
+    } else if (Array.isArray(window.dataLayer)) {
       window.dataLayer.push({ event: eventName, ...(params ?? {}) });
     }
 
