@@ -118,7 +118,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
 
       {/* Fixed Floating Call & WhatsApp Action Buttons */}
       {(data.contact.phone || data.contact.whatsapp) && (
-        <div className="fixed bottom-6 end-6 z-40 flex items-center gap-3">
+        <div className="fixed bottom-6 end-6 z-40 flex flex-col items-center gap-3">
           {data.contact.phone && (
             <a
               href={`tel:${data.contact.phone.replace(/[^\d+]/g, "")}`}
