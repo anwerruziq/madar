@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { defaultSiteData } from "@/lib/data/defaults";
 import { engineeringCategoryGroups } from "@/lib/data/serviceCatalog";
+import { SITE_URL } from "@/lib/seo";
+
+const LAST_MODIFIED = new Date("2026-12-06T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://madarec.com";
-  const now = new Date();
-
   const serviceSlugs = Array.from(
     new Set([
       ...engineeringCategoryGroups.map((c) => c.slug),
@@ -16,26 +16,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.flatMap((slug) => [
     {
-      url: `${siteUrl}/ar/services/${slug}`,
-      lastModified: now,
+      url: `${SITE_URL}/ar/services/${slug}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: {
         languages: {
-          ar: `${siteUrl}/ar/services/${slug}`,
-          en: `${siteUrl}/en/services/${slug}`,
+          ar: `${SITE_URL}/ar/services/${slug}`,
+          en: `${SITE_URL}/en/services/${slug}`,
+          "x-default": `${SITE_URL}/ar/services/${slug}`,
         },
       },
     },
     {
-      url: `${siteUrl}/en/services/${slug}`,
-      lastModified: now,
+      url: `${SITE_URL}/en/services/${slug}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.75,
       alternates: {
         languages: {
-          ar: `${siteUrl}/ar/services/${slug}`,
-          en: `${siteUrl}/en/services/${slug}`,
+          ar: `${SITE_URL}/ar/services/${slug}`,
+          en: `${SITE_URL}/en/services/${slug}`,
+          "x-default": `${SITE_URL}/ar/services/${slug}`,
         },
       },
     },
@@ -43,26 +45,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: `${siteUrl}/ar`,
-      lastModified: now,
+      url: `${SITE_URL}/ar`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1,
       alternates: {
         languages: {
-          ar: `${siteUrl}/ar`,
-          en: `${siteUrl}/en`,
+          ar: `${SITE_URL}/ar`,
+          en: `${SITE_URL}/en`,
+          "x-default": `${SITE_URL}/ar`,
         },
       },
     },
     {
-      url: `${siteUrl}/en`,
-      lastModified: now,
+      url: `${SITE_URL}/en`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.9,
       alternates: {
         languages: {
-          ar: `${siteUrl}/ar`,
-          en: `${siteUrl}/en`,
+          ar: `${SITE_URL}/ar`,
+          en: `${SITE_URL}/en`,
+          "x-default": `${SITE_URL}/ar`,
         },
       },
     },

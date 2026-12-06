@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { Locale } from "@/types/cms";
 import { fetchSiteData } from "@/lib/firebase/firestore";
+import { GOOGLE_FONTS_URL, SITE_URL } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LangDirectionSync } from "@/components/layout/LangDirectionSync";
@@ -19,23 +20,35 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale: Locale = lang === "en" ? "en" : "ar";
   const data = await fetchSiteData();
+  const pageUrl = `${SITE_URL}/${locale}`;
+  const ogImageUrl = data.seo.ogImage
+    ? data.seo.ogImage.startsWith("http")
+      ? data.seo.ogImage
+      : `${SITE_URL}${data.seo.ogImage}`
+    : undefined;
+
+  const title =
+    locale === "ar"
+      ? "المدار للاستشارات الهندسية"
+      : "Al Madar Engineering Consultancy";
 
   return {
-    title: data.seo.homeTitle[locale],
-    description: data.seo.homeDescription[locale],
+    title,
     alternates: {
-      canonical: `/${locale}`,
+      canonical: pageUrl,
       languages: {
-        ar: "/ar",
-        en: "/en",
+        ar: `${SITE_URL}/ar`,
+        en: `${SITE_URL}/en`,
+        "x-default": `${SITE_URL}/ar`,
       },
     },
     openGraph: {
-      title: data.seo.homeTitle[locale],
-      description: data.seo.homeDescription[locale],
+      title,
+      url: pageUrl,
+      siteName: title,
       locale: locale === "ar" ? "ar_SA" : "en_US",
       type: "website",
-      images: data.seo.ogImage ? [{ url: data.seo.ogImage }] : undefined,
+      images: ogImageUrl ? [{ url: ogImageUrl }] : undefined,
     },
   };
 }
@@ -55,22 +68,27 @@ export default async function BilingualLayout({
   const data = await fetchSiteData();
 
   return (
-    <div
-      lang={locale}
-      dir={locale === "ar" ? "rtl" : "ltr"}
-      style={{
-        fontFamily:
-          locale === "ar"
-            ? "var(--font-arabic), var(--font-latin), system-ui, sans-serif"
-            : "var(--font-latin), var(--font-arabic), system-ui, sans-serif",
-      }}
-      className="flex min-h-screen flex-col bg-bg text-ink"
-    >
-      <LangDirectionSync locale={locale} />
-      <Header locale={locale} />
-      <main className="flex-1">{children}</main>
-      <Footer locale={locale} data={data} />
-      <TrackingScripts locale={locale} />
-    </div>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
+      <body
+        style={{
+          fontFamily:
+            locale === "ar"
+              ? "var(--font-arabic), var(--font-latin), system-ui, sans-serif"
+              : "var(--font-latin), var(--font-arabic), system-ui, sans-serif",
+        }}
+        className="flex min-h-screen flex-col bg-bg font-sans text-ink antialiased"
+      >
+        <LangDirectionSync locale={locale} />
+        <Header locale={locale} />
+        <main className="flex-1">{children}</main>
+        <Footer locale={locale} data={data} />
+        <TrackingScripts locale={locale} />
+      </body>
+    </html>
   );
 }

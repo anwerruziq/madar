@@ -247,14 +247,31 @@ body::before {
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 .marquee-track {
   display: inline-flex;
   white-space: nowrap;
   animation: marquee-scroll 48s linear infinite;
 }
 
+.marquee-track-reverse {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll-reverse 48s linear infinite;
+}
+
 .marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+.marquee:focus-within .marquee-track,
+.marquee:hover .marquee-track-reverse,
+.marquee:focus-within .marquee-track-reverse {
   animation-play-state: paused;
 }
 
@@ -354,7 +371,8 @@ body::before {
     clip-path: none !important;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-reverse {
     animation: none !important;
   }
 }

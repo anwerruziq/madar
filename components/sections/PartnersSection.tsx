@@ -16,25 +16,35 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
 
   const hasOnlyPlaceholders = visiblePartners.every((p) => p.isPlaceholder && !p.logoUrl);
 
-  // Repeat items enough times inside each half-track so marquee never shows gaps on ultra-wide screens
-  const repeatFactor = visiblePartners.length < 8 ? Math.ceil(12 / visiblePartners.length) : 1;
-  const sequence = Array.from({ length: repeatFactor }, () => visiblePartners).flat();
+  // Split partners into two distinct non-overlapping groups for the two opposite-scrolling rows
+  const mid = Math.ceil(visiblePartners.length / 2);
+  const topPartners = visiblePartners.slice(0, mid);
+  const bottomPartners =
+    visiblePartners.length > 1 ? visiblePartners.slice(mid) : visiblePartners;
+
+  const buildSequence = (list: PartnerItem[]) => {
+    const repeatFactor = list.length < 8 ? Math.ceil(10 / list.length) : 1;
+    return Array.from({ length: repeatFactor }, () => list).flat();
+  };
+
+  const topSequence = buildSequence(topPartners);
+  const bottomSequence = buildSequence(bottomPartners);
 
   const renderTile = (partner: PartnerItem, keySuffix: string, isDuplicate = false) => (
     <li
       key={`${partner.id}-${keySuffix}`}
       aria-hidden={isDuplicate ? "true" : undefined}
-      className="client-tile mx-2.5 flex h-24 w-48 shrink-0 items-center justify-center border border-hairline bg-surface-soft p-2 transition-colors hover:border-olive sm:h-28 sm:w-56"
+      className="client-tile mx-2.5 flex h-24 w-48 shrink-0 items-center justify-center border border-hairline bg-surface-soft p-3.5 transition-colors hover:border-olive sm:h-28 sm:w-56 sm:p-4"
     >
       {partner.logoUrl ? (
-        <div className="relative h-20 w-44 sm:h-24 sm:w-52">
+        <div className="relative flex h-16 w-40 items-center justify-center sm:h-20 sm:w-48">
           <Image
             src={partner.logoUrl}
             alt={isDuplicate ? "" : partner.name[locale]}
             fill
             loading="eager"
             unoptimized
-            sizes="208px"
+            sizes="192px"
             className="object-contain"
           />
         </div>
@@ -60,7 +70,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
         </div>
       </Container>
 
-      <div className="marquee relative" dir="ltr">
+      <div className="marquee relative space-y-4" dir="ltr">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent sm:w-28"
@@ -70,9 +80,18 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
           className="pointer-events-none absolute inset-y-0 end-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent sm:w-28"
         />
 
-        <ul className="marquee-track" style={{ animationDuration: "46s" }}>
-          {sequence.map((p, idx) => renderTile(p, `a-${idx}`, idx >= visiblePartners.length))}
-          {sequence.map((p, idx) => renderTile(p, `b-${idx}`, true))}
+        {/* Top Marquee Row */}
+        <ul className="marquee-track" style={{ animationDuration: "52s" }}>
+          {topSequence.map((p, idx) => renderTile(p, `top-a-${idx}`, idx >= topPartners.length))}
+          {topSequence.map((p, idx) => renderTile(p, `top-b-${idx}`, true))}
+        </ul>
+
+        {/* Bottom Marquee Row (Opposite Direction, Distinct Logos) */}
+        <ul className="marquee-track-reverse" style={{ animationDuration: "52s" }}>
+          {bottomSequence.map((p, idx) =>
+            renderTile(p, `bot-a-${idx}`, idx >= bottomPartners.length)
+          )}
+          {bottomSequence.map((p, idx) => renderTile(p, `bot-b-${idx}`, true))}
         </ul>
       </div>
     </section>

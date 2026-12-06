@@ -9,6 +9,7 @@ import {
   investmentAdvisoryItems,
 } from "@/lib/data/serviceCatalog";
 import { ServicePageView, type ServicePageData } from "@/components/sections/ServicePageView";
+import { SITE_URL } from "@/lib/seo";
 
 function getAllServicePages(): ServicePageData[] {
   const categoryPages: ServicePageData[] = engineeringCategoryGroups.map((cat) => ({
@@ -115,26 +116,28 @@ export async function generateMetadata({
   const page = getAllServicePages().find((p) => p.slug === slug);
   if (!page) return {};
 
-  const brand = locale === "ar" ? "المدار للاستشارات الهندسية | MADAREC" : "MADAREC Engineering Consultancy";
+  const brand = locale === "ar" ? "المدار للاستشارات الهندسية" : "Al Madar Engineering Consultancy";
   const title = `${page.title[locale]} — ${brand}`;
-  const description = page.description[locale];
+  const pageUrl = `${SITE_URL}/${locale}/services/${slug}`;
+  const ogImageUrl = `${SITE_URL}/images/madar-og.png`;
 
   return {
     title,
-    description,
     alternates: {
-      canonical: `/${locale}/services/${slug}`,
+      canonical: pageUrl,
       languages: {
-        ar: `/ar/services/${slug}`,
-        en: `/en/services/${slug}`,
+        ar: `${SITE_URL}/ar/services/${slug}`,
+        en: `${SITE_URL}/en/services/${slug}`,
+        "x-default": `${SITE_URL}/ar/services/${slug}`,
       },
     },
     openGraph: {
       title,
-      description,
+      url: pageUrl,
+      siteName: brand,
       locale: locale === "ar" ? "ar_SA" : "en_US",
       type: "website",
-      images: page.imageUrl ? [{ url: page.imageUrl }] : undefined,
+      images: [{ url: ogImageUrl }],
     },
   };
 }

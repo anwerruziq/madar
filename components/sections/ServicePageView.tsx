@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ContactInfo, Locale, LocalizedText } from "@/types/cms";
 import { Container } from "@/components/ui/Container";
 import { BoxIcon } from "@/components/ui/BoxIcon";
+import { SITE_URL } from "@/lib/seo";
 
 export interface ServicePageSectionItem {
   title: LocalizedText;
@@ -44,7 +45,7 @@ export function ServicePageView({ locale, page, contact }: ServicePageViewProps)
         locale === "ar"
           ? "المدار للاستشارات الهندسية (MADAREC)"
           : "Al Madar Engineering Consultancy (MADAREC)",
-      url: "https://madarec.com",
+      url: SITE_URL,
     },
     areaServed: "SA",
   };
