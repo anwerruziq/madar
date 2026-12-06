@@ -66,6 +66,13 @@ export const contactSubmissionSchema = z.object({
     .refine((val) => /^[+\d\s().\-٠-٩۰-۹]+$/.test(val), "phone_invalid")
     .refine((val) => SAUDI_MOBILE_REGEX.test(normalizeSaudiPhoneInput(val)), "phone_saudi_invalid")
     .transform((val) => normalizeSaudiPhoneInput(val)),
+  email: z
+    .string()
+    .trim()
+    .max(160, "email_invalid")
+    .refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), "email_invalid")
+    .optional()
+    .default(""),
   service: z
     .string()
     .trim()

@@ -155,17 +155,27 @@ export function ServicesSection({
                     {currentService.fullDescription[locale]}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onSelectService(currentService)}
-                  className="group mt-6 inline-flex items-center gap-2 bg-ink px-4 py-2.5 font-mono text-xs text-bg transition-colors hover:bg-ink-body"
-                >
-                  <span>{ui.exploreService}</span>
-                  <BoxIcon
-                    name={arrowName}
-                    className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                  />
-                </button>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#contact"
+                    className="group inline-flex items-center gap-2 bg-ink px-4 py-2.5 font-mono text-xs text-bg transition-colors hover:bg-olive"
+                  >
+                    <span>
+                      {locale === "ar" ? "اطلب استشارة هندسية" : "Request Consultation"}
+                    </span>
+                    <BoxIcon
+                      name={arrowName}
+                      className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                    />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onSelectService(currentService)}
+                    className="inline-flex items-center gap-2 border border-ink/25 px-4 py-2.5 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-surface"
+                  >
+                    <span>{ui.exploreService}</span>
+                  </button>
+                </div>
               </div>
             </div>
           )}

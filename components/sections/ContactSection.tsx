@@ -20,7 +20,7 @@ interface ContactSectionProps {
   preselectedService?: string;
 }
 
-type FormField = "fullName" | "phone" | "service" | "projectLocation" | "projectDescription";
+type FormField = "fullName" | "phone" | "email" | "service" | "projectLocation" | "projectDescription";
 
 export function ContactSection({
   locale,
@@ -43,6 +43,7 @@ export function ContactSection({
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [service, setService] = useState(preselectedService);
   const [projectLocation, setProjectLocation] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
@@ -69,6 +70,7 @@ export function ContactSection({
     const parsed = contactSubmissionSchema.safeParse({
       fullName,
       phone,
+      email,
       service,
       projectLocation,
       projectDescription,
@@ -103,6 +105,7 @@ export function ContactSection({
         {
           fullName: parsed.data.fullName,
           phone: parsed.data.phone,
+          ...(parsed.data.email ? { email: parsed.data.email } : {}),
           service: parsed.data.service,
           projectLocation: parsed.data.projectLocation,
           projectDescription: parsed.data.projectDescription,
@@ -124,6 +127,7 @@ export function ContactSection({
       idempotencyKeyRef.current = null;
       setFullName("");
       setPhone("");
+      setEmail("");
       setService("");
       setProjectLocation("");
       setProjectDescription("");
@@ -355,6 +359,32 @@ export function ContactSection({
                     {errors.phone && (
                       <p className="mt-1 text-xs text-red-700" role="alert">
                         {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="madarec-email" className="block font-mono text-xs text-ink">
+                      {ui.form.email}
+                    </label>
+                    <input
+                      id="madarec-email"
+                      name="email"
+                      type="email"
+                      dir="ltr"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      placeholder={ui.form.emailPlaceholder}
+                      aria-invalid={Boolean(errors.email)}
+                      className="mt-2 w-full border border-hairline bg-surface-soft px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-xs text-red-700" role="alert">
+                        {errors.email}
                       </p>
                     )}
                   </div>

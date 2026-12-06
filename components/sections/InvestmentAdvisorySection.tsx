@@ -36,6 +36,12 @@ export function InvestmentAdvisorySection({
           dark
         />
 
+        <p className="mt-6 inline-block border-s-2 border-olive ps-3 font-mono text-xs text-on-band/70">
+          {locale === "ar"
+            ? "ملاحظة: الخدمات الاستشارية الاستثمارية المتخصصة (مثل دراسات أعلى وأفضل استخدام HBU وتحليلات العائد ROI/IRR/NPV) تقدم حسب نطاق التعاقد وبعد التحقق من متطلبات المشروع."
+            : "Note: Specialized investment advisory offerings (such as HBU studies and ROI/IRR/NPV modeling) are scoped per engagement subject to project verification."}
+        </p>
+
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
             <ScrollReveal key={item.id} delayMs={(idx % 3) * 60}>

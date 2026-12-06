@@ -100,12 +100,12 @@ export function Header({ locale }: HeaderProps) {
     { id: "about", label: ui.nav.about },
     { id: "services", label: ui.nav.services },
     { id: "projects", label: ui.nav.projects },
-    { id: "insights", label: ui.nav.insights },
+    { id: "philosophy", label: ui.nav.insights },
     { id: "contact", label: ui.nav.contact },
   ];
 
   const isNavItemActive = (id: string) =>
-    activeSection === id || (id === "about" && activeSection === "philosophy");
+    activeSection === id;
 
   const scrollToSection = (id: string) => {
     setMobileOpen(false);

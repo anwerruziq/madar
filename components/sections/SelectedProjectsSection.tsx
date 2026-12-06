@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import type { Locale, ProjectCategory, ProjectItem, SectionCopy } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
@@ -24,10 +24,20 @@ export function SelectedProjectsSection({
   onSelectProject,
 }: SelectedProjectsSectionProps) {
   const ui = getUi(locale).projects;
-  const visibleProjects = useMemo(
+  const [showAllPortfolio, setShowAllPortfolio] = useState(false);
+  const allVisible = useMemo(
     () => projects.filter((p) => p.visible !== false),
     [projects]
   );
+  const hasHeroShowcase = useMemo(
+    () => allVisible.some((p) => p.heroShowcase),
+    [allVisible]
+  );
+  const visibleProjects = useMemo(() => {
+    if (showAllPortfolio || !hasHeroShowcase) return allVisible;
+    const nonHero = allVisible.filter((p) => !p.heroShowcase);
+    return nonHero.length > 0 ? nonHero : allVisible;
+  }, [allVisible, hasHeroShowcase, showAllPortfolio]);
 
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
 
@@ -47,6 +57,21 @@ export function SelectedProjectsSection({
               </p>
             </ScrollReveal>
           </div>
+          {hasHeroShowcase && allVisible.length > visibleProjects.length || showAllPortfolio ? (
+            <button
+              type="button"
+              onClick={() => setShowAllPortfolio((prev) => !prev)}
+              className="inline-flex items-center gap-2 border border-ink/25 px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
+            >
+              <span>
+                {showAllPortfolio
+                  ? locale === "ar"
+                    ? "إخفاء مشاريع الواجهة"
+                    : "Hide Featured Hero Works"
+                  : `${copy.projectsAllLabel[locale]} (${allVisible.length})`}
+              </span>
+            </button>
+          ) : null}
         </div>
 
         {/* Full-Bleed Edge-to-Edge KAZE Architectural Image Grid */}

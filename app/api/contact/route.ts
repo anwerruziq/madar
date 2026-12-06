@@ -46,6 +46,7 @@ function formatRiyadhTimestamp(isoDate: string): string {
 function buildEmailContent(params: {
   fullName: string;
   phone: string;
+  email?: string;
   service: string;
   projectLocation: string;
   projectDescription: string;
@@ -61,6 +62,7 @@ function buildEmailContent(params: {
     "====================================================",
     `اسم مقدم الطلب / Applicant Name: ${params.fullName}`,
     `رقم الهاتف / Phone Number: ${params.phone}`,
+    params.email ? `البريد الإلكتروني / Email: ${params.email}` : "",
     `الخدمة المطلوبة / Requested Service: ${params.service}`,
     `موقع المشروع / Project Location: ${params.projectLocation}`,
     `تفاصيل الطلب / Request Details: ${params.projectDescription}`,
@@ -85,6 +87,11 @@ function buildEmailContent(params: {
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">رقم الهاتف / Phone Number</td>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(params.phone)}</td>
         </tr>
+        ${
+          params.email
+            ? `<tr><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">البريد الإلكتروني / Email</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(params.email)}</td></tr>`
+            : ""
+        }
         <tr>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">الخدمة المطلوبة / Requested Service</td>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;">${escapeHtml(params.service)}</td>
@@ -178,6 +185,7 @@ export async function POST(request: Request) {
     const { subject, text, html } = buildEmailContent({
       fullName: parsed.data.fullName,
       phone: parsed.data.phone,
+      email: parsed.data.email || undefined,
       service: parsed.data.service,
       projectLocation: parsed.data.projectLocation,
       projectDescription: parsed.data.projectDescription,

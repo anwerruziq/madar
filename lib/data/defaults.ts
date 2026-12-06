@@ -11,28 +11,28 @@ export const defaultSiteData: SiteData = {
       en: "Riyadh · Est. 2003",
     },
     headlineLine1: {
-      ar: "استشارات هندسية",
-      en: "Integrated",
+      ar: "حلول هندسية متكاملة،",
+      en: "Integrated engineering",
     },
     headlineLine2: {
-      ar: "وتصميم معماري",
-      en: "engineering &",
+      ar: "من الفكرة",
+      en: "solutions, from concept",
     },
     headlineLine3Accent: {
-      ar: "متكامل.",
-      en: "architecture.",
+      ar: "إلى التنفيذ.",
+      en: "to execution.",
     },
     description: {
-      ar: "",
-      en: "",
+      ar: "المدار للاستشارات الهندسية مكتب استشاري سعودي منذ عام 2003، يقدم خدمات التصميم الهندسي والدراسات والاستشارات والإشراف وإدارة المشاريع، من خلال فريق متعدد التخصصات ومنهجية ترتكز على الجودة والدقة.",
+      en: "Al Madar Engineering Consultancy is a Saudi consultancy firm established in 2003, delivering engineering design, studies, consultancy, supervision, and project management through a multidisciplinary team focused on quality and precision.",
     },
     primaryCta: {
-      ar: "ابدأ مشروعك",
-      en: "Start Your Project",
+      ar: "اطلب استشارة هندسية",
+      en: "Request Engineering Consultation",
     },
     secondaryCta: {
-      ar: "استعرض المشاريع",
-      en: "Explore Projects",
+      ar: "استكشف مشاريعنا",
+      en: "Explore Our Projects",
     },
     sidebarLocationLabel: {
       ar: "المقر الرئيسي",
@@ -59,20 +59,20 @@ export const defaultSiteData: SiteData = {
       en: "Company Overview",
     },
     title: {
-      ar: "نوائم قدراتنا الهندسية لتطوير بيئة عمرانية مستدامة",
-      en: "Delivering Measurable Impact Across the Built Environment",
+      ar: "خبرة هندسية تصنع فرقاً في مشاريعك",
+      en: "Engineering Expertise That Makes a Difference",
     },
     leadStatement: {
-      ar: "انطلاقاً من التزامنا برؤية المملكة وتوجهاتها التنموية، نوائم قدراتنا الهندسية وهيكلنا المؤسسي مع مستهدفات التحول الوطني، لنسهم بفاعلية في تطوير بيئة عمرانية مستدامة تدعم مستقبل المملكة.",
-      en: "Through disciplined governance, integrated engineering capabilities, and strategic alignment with Saudi Arabia's development objectives, Al Madar continues to deliver measurable impact across the built environment.",
+      ar: "المدار للاستشارات الهندسية مكتب استشاري سعودي تأسس عام 2003، متخصص في تقديم خدمات الاستشارات الهندسية والتصميم المعماري.",
+      en: "Al Madar Engineering Consultancy is a Saudi consultancy firm established in 2003, specializing in engineering consultancy and architectural design.",
     },
     paragraph1: {
-      ar: "المدار للاستشارات الهندسية مكتب استشاري سعودي تأسس عام 2003، متخصص في تقديم خدمات الاستشارات الهندسية والتصميم المعماري المتكاملة وفق أعلى المعايير المهنية. على مدار أكثر من عقدين، رسّخ المكتب مكانته كأحد المكاتب الرائدة في مدينة الرياض من خلال تنفيذ مشاريع نوعية للقطاعين الحكومي والخاص، مدعومة بفريق هندسي متعدد التخصصات ومنهجية عمل قائمة على الجودة والدقة والالتزام بالجداول الزمنية.",
-      en: "Al Madar Engineering Consultancy is a leading Saudi engineering firm established in 2003, providing comprehensive engineering consultancy and architectural design services in accordance with the highest professional standards. Over two decades, the firm has positioned itself among the prominent consultancy offices in Riyadh by delivering high-quality projects for both government and private sector clients.",
+      ar: "وعلى مدار أكثر من عقدين، بنى المكتب خبرة في تنفيذ المشاريع للقطاعين الحكومي والخاص، من خلال فريق هندسي متعدد التخصصات ومنهجية عمل ترتكز على الجودة والدقة والالتزام بالجداول الزمنية.",
+      en: "Over more than two decades, the firm has built extensive experience delivering government and private sector projects through a multidisciplinary team committed to quality, precision, and schedules.",
     },
     paragraph2: {
-      ar: "نلتزم في المدار بتقديم حلول هندسية مبتكرة ومستدامة، مستفيدين من أحدث التقنيات وأفضل الممارسات العالمية، بما يضمن تحقيق قيمة مضافة حقيقية لعملائنا والمساهمة الفاعلة في تطوير البيئة العمرانية.",
-      en: "Supported by a multidisciplinary engineering team and a structured project delivery methodology focused on quality, precision, and schedule adherence, Al Madar is committed to delivering innovative and sustainable engineering solutions that ensure measurable value creation and long-term impact.",
+      ar: "نواكب مستهدفات التنمية في المملكة من خلال تقديم حلول هندسية مبتكرة ومستدامة تسهم في تطوير البيئة العمرانية.",
+      en: "We align with the Kingdom's development objectives by delivering innovative, sustainable engineering solutions that advance the built environment.",
     },
     philosophyNote: {
       ar: "الرؤية: أن نكون من المكاتب الهندسية الرائدة في تقديم الحلول الهندسية المتكاملة، والمساهمة في تطوير البيئة العمرانية في المملكة. — الرسالة: تقديم خدمات هندسية واستشارية عالية الجودة تعتمد على الابتكار والخبرة المهنية لتحقيق أفضل قيمة لعملائنا.",
@@ -162,17 +162,17 @@ export const defaultSiteData: SiteData = {
       ar: "شاركنا رؤيتك ومتطلبات مشروعك، ودعنا نبدأ بتحويل أفكارك إلى واقع.",
       en: "Share your vision and project requirements, and let us begin turning your ideas into reality.",
     },
-    ctaButton: { ar: "ابدأ مشروعك", en: "Start Your Project" },
+    ctaButton: { ar: "اطلب استشارة هندسية", en: "Request Engineering Consultation" },
     ctaBackgroundImage: "/image/32.webp",
     contactEyebrow: { ar: "معلومات التواصل", en: "Contact" },
-    contactTitle: { ar: "لنبدأ الحوار", en: "Let’s Start the Conversation" },
+    contactTitle: { ar: "لنتحدث عن مشروعك", en: "Let’s Talk About Your Project" },
     contactDescription: {
-      ar: "شاركنا تفاصيل مشروعك أو تواصل معنا لترتيب استشارة هندسية.",
-      en: "Share your project brief or connect with us to schedule an engineering consultation.",
+      ar: "شاركنا تفاصيل مشروعك ومتطلباتك، وسيتواصل معك فريق المدار لمناقشة احتياجاتك والخدمات الهندسية المناسبة.",
+      en: "Share your project details and requirements, and our team will reach out to discuss the right engineering services for you.",
     },
     footerTagline: {
-      ar: "مكتب استشارات هندسية سعودي تأسس عام 2003، يقدم حلولًا هندسية ومعمارية متكاملة ومستدامة وفق أعلى المعايير المهنية.",
-      en: "Saudi engineering consultancy established in 2003, delivering integrated, sustainable engineering and architectural solutions.",
+      ar: "المدار للاستشارات الهندسية — حلول هندسية ومعمارية متكاملة منذ عام 2003.",
+      en: "Al Madar Engineering Consultancy — Integrated engineering and architectural solutions since 2003.",
     },
     footerCopyright: {
       ar: "© {year} المدار للاستشارات الهندسية (MADAREC). جميع الحقوق محفوظة.",
@@ -186,7 +186,7 @@ export const defaultSiteData: SiteData = {
       order: 1,
       title: { ar: "التصميم الهندسي", en: "Engineering Design" },
       shortDescription: {
-        ar: "التصميم المعماري والإنشائي والكهربائي والميكانيكي وتصميم اللاندسكيب والبنية التحتية.",
+        ar: "التصميم المعماري والإنشائي والكهربائي والميكانيكي وتصميم المساحات الخارجية والبنية التحتية.",
         en: "Architectural, structural, electrical, mechanical, landscape, and infrastructure design.",
       },
       fullDescription: {
@@ -211,8 +211,8 @@ export const defaultSiteData: SiteData = {
       order: 2,
       title: { ar: "الخدمات الاستشارية", en: "Consultancy Services" },
       shortDescription: {
-        ar: "الاستشارات الهندسية وإعداد التقارير الفنية والتحكيم الهندسي.",
-        en: "Engineering consultancy, technical reports, and engineering arbitration.",
+        ar: "تقديم الاستشارات الهندسية والفنية وإعداد التقارير والتقييمات الهندسية.",
+        en: "Engineering consultancy, technical reports, and engineering assessments.",
       },
       fullDescription: {
         ar: "تقديم الاستشارات الفنية والهندسية وإعداد التقييمات والتقارير الفنية والمشاركة في التحكيم وتسوية النزاعات الفنية بين أطراف المشاريع.",
@@ -233,8 +233,8 @@ export const defaultSiteData: SiteData = {
       order: 3,
       title: { ar: "الدراسات والتخطيط", en: "Studies & Planning" },
       shortDescription: {
-        ar: "الدراسات الهندسية والفنية ودراسات الجدوى العقارية والتخطيط العمراني والدراسات المرورية.",
-        en: "Engineering and technical studies, real estate feasibility, urban planning, and traffic studies.",
+        ar: "الدراسات الهندسية والفنية ودراسات الجدوى والتخطيط العمراني والدراسات المرورية.",
+        en: "Engineering and technical studies, feasibility studies, urban planning, and traffic studies.",
       },
       fullDescription: {
         ar: "إعداد الدراسات الهندسية والاقتصادية والفنية والمخططات العمرانية وتحليل الحركة المرورية لدعم اتخاذ القرار وتحديد الحلول المناسبة.",
@@ -256,8 +256,8 @@ export const defaultSiteData: SiteData = {
       order: 4,
       title: { ar: "التراخيص والاعتمادات", en: "Licensing & Approvals" },
       shortDescription: {
-        ar: "إصدار التراخيص الهندسية واعتماد المخططات والتنسيق مع الجهات الحكومية.",
-        en: "Engineering permits, plan approvals, and regulatory government coordination.",
+        ar: "إعداد المخططات الهندسية ومتابعة اعتمادها والتنسيق مع الجهات الحكومية والتنظيمية.",
+        en: "Preparing engineering plans, follow-up for approvals, and regulatory government coordination.",
       },
       fullDescription: {
         ar: "إعداد المخططات الهندسية وتقديمها للجهات المختصة ومتابعة اعتماد المخططات والمعاملات الفنية حتى استكمال الإجراءات النظامية.",
@@ -278,7 +278,7 @@ export const defaultSiteData: SiteData = {
       order: 5,
       title: { ar: "الخدمات المساحية", en: "Surveying Services" },
       shortDescription: {
-        ar: "الرفع المساحي وتقسيم وفرز الأراضي وإعداد التقارير المساحية المعتمدة.",
+        ar: "الرفع المساحي وفرز وتقسيم الأراضي وإعداد التقارير المساحية.",
         en: "Land surveying, land subdivision plans, and certified survey reports.",
       },
       fullDescription: {
@@ -298,9 +298,9 @@ export const defaultSiteData: SiteData = {
       id: "srv-6",
       slug: "project-construction-management",
       order: 6,
-      title: { ar: "إدارة المشاريع والتنفيذ", en: "Project & Construction Management" },
+      title: { ar: "إدارة المشاريع والإشراف", en: "Project Management & Supervision" },
       shortDescription: {
-        ar: "إدارة المشاريع، الإشراف الهندسي، ضبط الجودة، وإدارة المخاطر.",
+        ar: "إدارة المشاريع والإشراف الهندسي وضبط الجودة وإدارة المخاطر.",
         en: "Project management, engineering supervision, quality control, and risk management.",
       },
       fullDescription: {
@@ -322,11 +322,11 @@ export const defaultSiteData: SiteData = {
       slug: "quantity-surveying-cost-estimation",
       order: 7,
       title: {
-        ar: "حصر الكميات والمواصفات وتقدير التكاليف",
-        en: "Quantity Surveying, Specifications & Cost Estimation",
+        ar: "الخدمات المالية للمشاريع",
+        en: "Project Financial Services",
       },
       shortDescription: {
-        ar: "حصر الكميات، إعداد المواصفات الفنية التفصيلية، وتقدير التكاليف.",
+        ar: "حصر الكميات وإعداد المواصفات الفنية وتقدير التكاليف.",
         en: "Quantity surveying, technical specifications, and pre-construction cost estimation.",
       },
       fullDescription: {
@@ -370,8 +370,8 @@ export const defaultSiteData: SiteData = {
       order: 9,
       title: { ar: "خدمات التطوير العقاري", en: "Real Estate Development Services" },
       shortDescription: {
-        ar: "الاستشارات الخاصة بتطوير المشاريع العقارية وإدارة التطوير العقاري.",
-        en: "Real estate development advisory and development management for investors.",
+        ar: "تقديم الاستشارات الخاصة بتطوير المشاريع العقارية وإدارة التطوير العقاري.",
+        en: "Real estate development advisory and development management.",
       },
       fullDescription: {
         ar: "تقديم الاستشارات الخاصة بتطوير المشاريع العقارية والمشاركة في إدارة مشاريع التطوير العقاري للمستثمرين والمطورين.",
@@ -504,7 +504,7 @@ export const defaultSiteData: SiteData = {
       sectorSlug: "commercial",
       sectorLabel: { ar: "المشاريع الطبية والتجارية", en: "Healthcare & Commercial" },
       location: { ar: "حي المنار - بريدة", en: "Al Manar, Buraidah" },
-      year: "رخصة البناء",
+      year: "تحت إجراء رخصة البناء",
       area: {
         ar: "مساحة الأرض: 3,641 م² · مساحة البناء: 8,235.8 م²",
         en: "Land: 3,641 m² · Built-up: 8,235.8 m²",
@@ -965,25 +965,25 @@ export const defaultSiteData: SiteData = {
   ],
   partners: [
     { id: "pt-2", order: 2, name: { ar: "وزارة الرياضة", en: "Ministry of Sport" }, logoUrl: "/الشركاء/تحميل شعار وزارة الرياضة السعودية PNG و SVG بجودة عالية وخلفية شفافة.webp", isPlaceholder: false, visible: true },
-    { id: "pt-3", order: 3, name: { ar: "شريك نجاح 03", en: "Partner 03" }, logoUrl: "/الشركاء/file_00000000116c81fa889e7d0f505efa1d.webp", isPlaceholder: false, visible: true },
-    { id: "pt-4", order: 4, name: { ar: "شريك نجاح 04", en: "Partner 04" }, logoUrl: "/الشركاء/file_0000000016a08211879e25463a70aa2f.webp", isPlaceholder: false, visible: true },
-    { id: "pt-5", order: 5, name: { ar: "شريك نجاح 05", en: "Partner 05" }, logoUrl: "/الشركاء/file_0000000030e48211929d88817c2cf003.webp", isPlaceholder: false, visible: true },
-    { id: "pt-6", order: 6, name: { ar: "شريك نجاح 06", en: "Partner 06" }, logoUrl: "/الشركاء/file_00000000319881fabf8e01194505b8e7.webp", isPlaceholder: false, visible: true },
-    { id: "pt-7", order: 7, name: { ar: "شريك نجاح 07", en: "Partner 07" }, logoUrl: "/الشركاء/file_00000000429881fabf5f75ba859c0dda.webp", isPlaceholder: false, visible: true },
-    { id: "pt-8", order: 8, name: { ar: "شريك نجاح 08", en: "Partner 08" }, logoUrl: "/الشركاء/file_00000000479c81faa749be75145f4e52.webp", isPlaceholder: false, visible: true },
-    { id: "pt-9", order: 9, name: { ar: "شريك نجاح 09", en: "Partner 09" }, logoUrl: "/الشركاء/file_0000000061808211aba0c59f03a21b95.webp", isPlaceholder: false, visible: true },
-    { id: "pt-10", order: 10, name: { ar: "شريك نجاح 10", en: "Partner 10" }, logoUrl: "/الشركاء/file_000000006b4481fab5abd0976ad58e4c.webp", isPlaceholder: false, visible: true },
-    { id: "pt-11", order: 11, name: { ar: "شريك نجاح 11", en: "Partner 11" }, logoUrl: "/الشركاء/file_000000006b5481fa94a28364525251f7.webp", isPlaceholder: false, visible: true },
-    { id: "pt-12", order: 12, name: { ar: "شريك نجاح 12", en: "Partner 12" }, logoUrl: "/الشركاء/file_00000000808c81faa150757a7782b4f7.webp", isPlaceholder: false, visible: true },
-    { id: "pt-13", order: 13, name: { ar: "شريك نجاح 13", en: "Partner 13" }, logoUrl: "/الشركاء/file_00000000867c81faac50f0e7758c914b.webp", isPlaceholder: false, visible: true },
-    { id: "pt-14", order: 14, name: { ar: "شريك نجاح 14", en: "Partner 14" }, logoUrl: "/الشركاء/file_00000000970081fab4046fdfff01e0d0.webp", isPlaceholder: false, visible: true },
-    { id: "pt-15", order: 15, name: { ar: "شريك نجاح 15", en: "Partner 15" }, logoUrl: "/الشركاء/file_00000000a46481fa91589d87c655cace.webp", isPlaceholder: false, visible: true },
-    { id: "pt-16", order: 16, name: { ar: "شريك نجاح 16", en: "Partner 16" }, logoUrl: "/الشركاء/file_00000000a46482119b37bf153c0720cb.webp", isPlaceholder: false, visible: true },
-    { id: "pt-17", order: 17, name: { ar: "شريك نجاح 17", en: "Partner 17" }, logoUrl: "/الشركاء/file_00000000a9c881fa9edd33a38be4d51b.webp", isPlaceholder: false, visible: true },
-    { id: "pt-18", order: 18, name: { ar: "شريك نجاح 18", en: "Partner 18" }, logoUrl: "/الشركاء/file_00000000d35881fabc501cf9275fa1e9.webp", isPlaceholder: false, visible: true },
-    { id: "pt-19", order: 19, name: { ar: "شريك نجاح 19", en: "Partner 19" }, logoUrl: "/الشركاء/file_00000000e02481fa95b096bab61c32cc.webp", isPlaceholder: false, visible: true },
-    { id: "pt-20", order: 20, name: { ar: "شريك نجاح 20", en: "Partner 20" }, logoUrl: "/الشركاء/file_00000000e33081fab6c984a87c83c918.webp", isPlaceholder: false, visible: true },
-    { id: "pt-21", order: 21, name: { ar: "شريك نجاح 21", en: "Partner 21" }, logoUrl: "/الشركاء/Selected content.webp", isPlaceholder: false, visible: true },
+    { id: "pt-3", order: 3, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000116c81fa889e7d0f505efa1d.webp", isPlaceholder: false, visible: true },
+    { id: "pt-4", order: 4, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000016a08211879e25463a70aa2f.webp", isPlaceholder: false, visible: true },
+    { id: "pt-5", order: 5, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000030e48211929d88817c2cf003.webp", isPlaceholder: false, visible: true },
+    { id: "pt-6", order: 6, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000319881fabf8e01194505b8e7.webp", isPlaceholder: false, visible: true },
+    { id: "pt-7", order: 7, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000429881fabf5f75ba859c0dda.webp", isPlaceholder: false, visible: true },
+    { id: "pt-8", order: 8, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000479c81faa749be75145f4e52.webp", isPlaceholder: false, visible: true },
+    { id: "pt-9", order: 9, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000061808211aba0c59f03a21b95.webp", isPlaceholder: false, visible: true },
+    { id: "pt-10", order: 10, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_000000006b4481fab5abd0976ad58e4c.webp", isPlaceholder: false, visible: true },
+    { id: "pt-11", order: 11, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_000000006b5481fa94a28364525251f7.webp", isPlaceholder: false, visible: true },
+    { id: "pt-12", order: 12, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000808c81faa150757a7782b4f7.webp", isPlaceholder: false, visible: true },
+    { id: "pt-13", order: 13, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000867c81faac50f0e7758c914b.webp", isPlaceholder: false, visible: true },
+    { id: "pt-14", order: 14, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000970081fab4046fdfff01e0d0.webp", isPlaceholder: false, visible: true },
+    { id: "pt-15", order: 15, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000a46481fa91589d87c655cace.webp", isPlaceholder: false, visible: true },
+    { id: "pt-16", order: 16, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000a46482119b37bf153c0720cb.webp", isPlaceholder: false, visible: true },
+    { id: "pt-17", order: 17, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000a9c881fa9edd33a38be4d51b.webp", isPlaceholder: false, visible: true },
+    { id: "pt-18", order: 18, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000d35881fabc501cf9275fa1e9.webp", isPlaceholder: false, visible: true },
+    { id: "pt-19", order: 19, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000e02481fa95b096bab61c32cc.webp", isPlaceholder: false, visible: true },
+    { id: "pt-20", order: 20, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000e33081fab6c984a87c83c918.webp", isPlaceholder: false, visible: true },
+    { id: "pt-21", order: 21, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/Selected content.webp", isPlaceholder: false, visible: true },
   ],
   articles: [
     {
@@ -997,12 +997,12 @@ export const defaultSiteData: SiteData = {
         en: "Over Twenty Years of Experience & Integrated Engineering Solutions",
       },
       excerpt: {
-        ar: "يمتلك مكتب المدار خبرة هندسية تمتد لأكثر من عشرين عاماً في تصميم وإدارة المشاريع الهندسية في مختلف مناطق المملكة.",
-        en: "Al Madar Engineering Consultants possesses over twenty years of engineering experience in the design and management of projects across the Kingdom.",
+        ar: "أربع ركائز تميز عمل المدار للاستشارات الهندسية منذ عام 2003 في خدمة القطاعين الحكومي والخاص.",
+        en: "Four core pillars defining Al Madar Engineering Consultancy since 2003.",
       },
       content: {
-        ar: "خبرة راسخة: يمتلك مكتب المدار خبرة هندسية تمتد لأكثر من عشرين عاماً في تصميم وإدارة المشاريع الهندسية في مختلف مناطق المملكة، مما مكّننا من بناء سجل مهني موثوق قائم على الجودة والكفاءة.\n\nحلول هندسية متكاملة: نقدم منظومة متكاملة من الخدمات الهندسية التي تغطي جميع مراحل المشروع، بدءاً من الدراسات والتخطيط والتصميم، وصولاً إلى الإشراف وإدارة التنفيذ.\n\nفريق متخصص متعدد التخصصات: يضم المكتب فريقاً هندسياً مؤهلاً في مختلف التخصصات الهندسية، يعمل وفق منهجية احترافية تضمن التكامل بين الجوانب المعمارية والإنشائية والخدمية للمشاريع.\n\nخبرة في المشاريع الحكومية والخاصة: ساهم المكتب في تنفيذ العديد من المشاريع للجهات الحكومية والقطاع الخاص، مما أكسبه خبرة واسعة في التعامل مع متطلبات الجهات التنظيمية والاشتراطات الفنية.\n\nالتزام بالجودة والمعايير المهنية: نلتزم بتطبيق أعلى معايير الجودة في جميع مراحل العمل، مع الحرص على الدقة والاحترافية والالتزام بالجداول الزمنية للمشاريع.\n\nفهم عميق للأنظمة والاشتراطات: خبرتنا الطويلة في التعامل مع الجهات الحكومية تساعد عملاءنا على تسريع إجراءات الاعتماد وإصدار التراخيص وتحقيق أفضل النتائج للمشاريع.",
-        en: "Over Twenty Years of Experience: Al Madar Engineering Consultants possesses over twenty years of engineering experience in the design and management of projects across various regions of the Kingdom, enabling us to build a trusted professional record founded on quality and efficiency.\n\nIntegrated Engineering Solutions: We provide an integrated system of engineering services covering all project phases, starting from studies, planning, and design, through to supervision and execution management.\n\nMultidisciplinary Specialized Team: The firm includes a qualified engineering team across various disciplines, operating through a professional methodology that ensures integration between architectural, structural, and service aspects of projects.\n\nExperience in Government & Private Projects: The firm has contributed to numerous projects for government entities and the private sector, gaining extensive experience in dealing with regulatory requirements and technical standards.\n\nCommitment to Quality & Professional Standards: We are committed to applying the highest quality standards across all stages of work, ensuring accuracy, professionalism, and adherence to project timelines.\n\nDeep Understanding of Regulations & Requirements: Our extensive experience in working with government authorities helps our clients accelerate approval procedures, obtain permits efficiently, and achieve optimal project outcomes.",
+        ar: "01 — خبرة هندسية ممتدة: منذ عام 2003، نعمل على تقديم خدمات هندسية واستشارية للمشاريع في مختلف مناطق المملكة.\n\n02 — حلول متكاملة: نغطي مراحل المشروع المختلفة، بدءاً من الدراسات والتخطيط والتصميم وصولاً إلى الإشراف وإدارة التنفيذ.\n\n03 — فريق متعدد التخصصات: يضم المكتب خبرات هندسية متنوعة تحقق التكامل بين الجوانب المعمارية والإنشائية والكهربائية والميكانيكية.\n\n04 — الجودة والالتزام: نعتمد منهجية عمل تركز على الدقة والجودة والشفافية والالتزام بالجداول الزمنية.",
+        en: "01 — Extended Engineering Experience: Since 2003, delivering engineering and consultancy services for projects across the Kingdom.\n\n02 — Integrated Solutions: Covering all project stages from studies, planning, and design through supervision and execution management.\n\n03 — Multidisciplinary Team: Combining diverse engineering expertise across architectural, structural, electrical, and mechanical disciplines.\n\n04 — Quality & Commitment: Applying a methodology centered on precision, quality, transparency, and schedule adherence.",
       },
       coverImage: "/image/9.webp",
       published: true,

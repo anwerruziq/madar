@@ -20,16 +20,17 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
   const repeatFactor = visiblePartners.length < 8 ? Math.ceil(12 / visiblePartners.length) : 1;
   const sequence = Array.from({ length: repeatFactor }, () => visiblePartners).flat();
 
-  const renderTile = (partner: PartnerItem, keySuffix: string) => (
+  const renderTile = (partner: PartnerItem, keySuffix: string, isDuplicate = false) => (
     <li
       key={`${partner.id}-${keySuffix}`}
+      aria-hidden={isDuplicate ? "true" : undefined}
       className="client-tile mx-2.5 flex h-24 w-48 shrink-0 items-center justify-center border border-hairline bg-surface-soft p-2 transition-colors hover:border-olive sm:h-28 sm:w-56"
     >
       {partner.logoUrl ? (
         <div className="relative h-20 w-44 sm:h-24 sm:w-52">
           <Image
             src={partner.logoUrl}
-            alt={partner.name[locale]}
+            alt={isDuplicate ? "" : partner.name[locale]}
             fill
             loading="eager"
             unoptimized
@@ -70,8 +71,8 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
         />
 
         <ul className="marquee-track" style={{ animationDuration: "46s" }}>
-          {sequence.map((p, idx) => renderTile(p, `a-${idx}`))}
-          {sequence.map((p, idx) => renderTile(p, `b-${idx}`))}
+          {sequence.map((p, idx) => renderTile(p, `a-${idx}`, idx >= visiblePartners.length))}
+          {sequence.map((p, idx) => renderTile(p, `b-${idx}`, true))}
         </ul>
       </div>
     </section>
