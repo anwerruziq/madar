@@ -63,12 +63,12 @@ export const defaultSiteData: SiteData = {
       en: "Engineering Expertise That Makes a Difference",
     },
     leadStatement: {
-      ar: "المدار للاستشارات الهندسية مكتب استشاري سعودي تأسس عام 2003، متخصص في تقديم خدمات الاستشارات الهندسية والتصميم المعماري.",
-      en: "Al Madar Engineering Consultancy is a Saudi consultancy firm established in 2003, specializing in engineering consultancy and architectural design.",
+      ar: "على مدار أكثر من عقدين في الرياض، بنى المكتب سجلاً مهنياً في تنفيذ المشاريع للقطاعين الحكومي والخاص.",
+      en: "Over two decades in Riyadh, the firm has built a proven track record delivering government and private sector projects.",
     },
     paragraph1: {
-      ar: "وعلى مدار أكثر من عقدين، بنى المكتب خبرة في تنفيذ المشاريع للقطاعين الحكومي والخاص، من خلال فريق هندسي متعدد التخصصات ومنهجية عمل ترتكز على الجودة والدقة والالتزام بالجداول الزمنية.",
-      en: "Over more than two decades, the firm has built extensive experience delivering government and private sector projects through a multidisciplinary team committed to quality, precision, and schedules.",
+      ar: "نركز في عملنا على التكامل بين التخصصات المعمارية والإنشائية والخدمية، والالتزام بالأنظمة والاشتراطات الفنية والجداول الزمنية.",
+      en: "Our practice focuses on seamless coordination across architectural, structural, and building services, with strict adherence to regulatory standards and schedules.",
     },
     paragraph2: {
       ar: "نواكب مستهدفات التنمية في المملكة من خلال تقديم حلول هندسية مبتكرة ومستدامة تسهم في تطوير البيئة العمرانية.",
@@ -171,8 +171,8 @@ export const defaultSiteData: SiteData = {
       en: "Share your project details and requirements, and our team will reach out to discuss the right engineering services for you.",
     },
     footerTagline: {
-      ar: "المدار للاستشارات الهندسية — حلول هندسية ومعمارية متكاملة منذ عام 2003.",
-      en: "Al Madar Engineering Consultancy — Integrated engineering and architectural solutions since 2003.",
+      ar: "شريكك الهندسي في الرياض لتصميم وإدارة وتنفيذ المشاريع العمرانية.",
+      en: "Your engineering partner in Riyadh for architectural design, supervision, and project delivery.",
     },
     footerCopyright: {
       ar: "© {year} المدار للاستشارات الهندسية (MADAREC). جميع الحقوق محفوظة.",
