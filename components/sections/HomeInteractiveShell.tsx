@@ -19,7 +19,6 @@ import { ApproachSection } from "@/components/sections/ApproachSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { InvestmentAdvisorySection } from "@/components/sections/InvestmentAdvisorySection";
 import { AccreditationsSection } from "@/components/sections/AccreditationsSection";
-import { InsightsSection } from "@/components/sections/InsightsSection";
 import { InquiryCtaSection } from "@/components/sections/InquiryCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { trackEvent } from "@/lib/analytics";
@@ -81,6 +80,8 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         locale={locale}
         copy={data.sectionCopy}
         principles={data.principles}
+        articles={data.articles}
+        onSelectArticle={setSelectedArticle}
       />
 
       <PartnersSection
@@ -98,13 +99,6 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
       />
 
       <AccreditationsSection locale={locale} />
-
-      <InsightsSection
-        locale={locale}
-        copy={data.sectionCopy}
-        articles={data.articles}
-        onSelectArticle={setSelectedArticle}
-      />
 
       <InquiryCtaSection locale={locale} copy={data.sectionCopy} />
 

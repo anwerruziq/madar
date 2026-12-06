@@ -817,10 +817,10 @@ export const defaultSiteData: SiteData = {
     {
       id: "stat-2",
       order: 2,
-      numericValue: 5,
+      numericValue: 3,
       suffix: "K+",
-      placeholderDisplay: { ar: "+5K", en: "+5K" },
-      label: { ar: "عميل", en: "Clients" },
+      placeholderDisplay: { ar: "+3K", en: "3K+" },
+      label: { ar: "عميل تقريباً", en: "Clients (Approx.)" },
     },
     {
       id: "stat-3",

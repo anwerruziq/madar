@@ -86,13 +86,6 @@ export function HeroSection({
       {/* Mobile SaudConsult-Inspired Full-Bleed Architectural Banner (< sm) */}
       <Container className="relative z-10 sm:hidden">
         <div className="flex min-h-[78dvh] flex-col justify-end gap-6 pt-12 pb-10">
-          <p
-            className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-surface/85 reveal-load"
-            style={{ ["--reveal-delay" as string]: "0ms" }}
-          >
-            {hero.eyebrow[locale]} · {hero.locationTag[locale]}
-          </p>
-
           <h1 className="t-display font-medium tracking-[-0.02em] text-on-scrim">
             <span
               className="block reveal-load reveal-load--line"
@@ -180,12 +173,6 @@ export function HeroSection({
       {/* Desktop / Tablet KAZE Stage (>= sm) */}
       <Container className="relative z-10 hidden sm:block">
         <div className="relative grid gap-y-8 pt-10 pb-10 sm:gap-y-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
-          {/* Top Eyebrow Bar */}
-          <div className="col-span-12 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-on-band/65">
-            <span className="text-surface">{hero.eyebrow[locale]}</span>
-            <span className="hidden sm:block">{hero.locationTag[locale]}</span>
-          </div>
-
           {/* Main Display Headline & CTAs */}
           <div className="col-span-12 lg:col-span-8">
             <h1 className="t-display font-light tracking-[-0.03em] text-on-band">
@@ -248,9 +235,6 @@ export function HeroSection({
                 <p className="text-surface">{hero.sidebarLocationLabel[locale]}</p>
                 <p className="mt-2 font-sans text-sm font-medium text-on-band">
                   {hero.sidebarLocationValue[locale]}
-                </p>
-                <p className="mt-1 text-[0.7rem] text-on-band/55" dir="ltr">
-                  {hero.sidebarCoordinates}
                 </p>
               </div>
               <div className="font-mono text-xs leading-relaxed text-on-band/65">
