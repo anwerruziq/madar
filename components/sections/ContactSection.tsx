@@ -114,7 +114,7 @@ export function ContactSection({
         { idempotencyKey: idempotencyKeyRef.current }
       );
 
-      if (!result.savedToFirestore && !result.emailSent) {
+      if (!result.savedToFirestore) {
         setStatus("error");
         return;
       }
