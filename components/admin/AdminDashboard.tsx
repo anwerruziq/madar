@@ -7,21 +7,27 @@ import {
   FileText,
   Briefcase,
   FolderKanban,
-  BarChart3,
-  Compass,
+  TrendingUp,
+  Tags,
   Users,
   Building2,
   Newspaper,
   PhoneCall,
-  Search,
+  Settings,
   LogOut,
   Plus,
   Trash2,
   Save,
-  Database,
   ExternalLink,
   CheckCircle2,
   AlertCircle,
+  Bell,
+  Menu,
+  X,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Globe,
+  ChevronDown,
 } from "lucide-react";
 import type {
   ArticleItem,
@@ -46,19 +52,12 @@ import {
 import { BilingualField } from "./BilingualField";
 import { ImageUploadField } from "./ImageUploadField";
 import { MadarecLogo } from "@/components/layout/Header";
+import { adminCopy, type AdminLocale, type AdminTabId } from "./adminI18n";
+import { AdminOverviewView } from "./AdminOverviewView";
+import { AdminAnalyticsView } from "./AdminAnalyticsView";
+import { AdminSubmissionsTable } from "./AdminSubmissionsTable";
 
-type TabId =
-  | "overview"
-  | "content"
-  | "services"
-  | "projects"
-  | "stats"
-  | "team"
-  | "partners"
-  | "articles"
-  | "contact"
-  | "submissions"
-  | "seo";
+type SettingsSubTab = "contact" | "stats" | "seo";
 
 interface AdminDashboardProps {
   userEmail: string;
@@ -66,7 +65,12 @@ interface AdminDashboardProps {
 }
 
 export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [adminLocale, setAdminLocale] = useState<AdminLocale>("ar");
+  const [activeTab, setActiveTab] = useState<AdminTabId>("overview");
+  const [settingsTab, setSettingsTab] = useState<SettingsSubTab>("contact");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [data, setData] = useState<SiteData>(defaultSiteData);
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
   const [loading, setLoading] = useState(true);
@@ -111,18 +115,26 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
     }
   };
 
-  const tabs: Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-    { id: "overview", label: "نظرة عامة", icon: LayoutDashboard },
-    { id: "content", label: "محتوى الموقع (AR/EN)", icon: FileText },
-    { id: "services", label: "الخدمات", icon: Briefcase },
-    { id: "projects", label: "المشاريع والتصنيفات", icon: FolderKanban },
-    { id: "stats", label: "الأرقام والمنهجية", icon: BarChart3 },
-    { id: "team", label: "فريق العمل", icon: Users },
-    { id: "partners", label: "العملاء والشركاء", icon: Building2 },
-    { id: "articles", label: "الرؤى والمقالات", icon: Newspaper },
-    { id: "contact", label: "بيانات التواصل", icon: Compass },
-    { id: "submissions", label: `الرسائل (${submissions.filter((s) => s.status === "new").length})`, icon: PhoneCall },
-    { id: "seo", label: "إعدادات SEO", icon: Search },
+  const t = adminCopy[adminLocale];
+  const newSubmissionsCount = submissions.filter((s) => s.status === "new").length;
+
+  const tabs: Array<{
+    id: AdminTabId;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: number;
+  }> = [
+    { id: "overview", label: t.nav.overview, icon: LayoutDashboard },
+    { id: "analytics", label: t.nav.analytics, icon: TrendingUp },
+    { id: "submissions", label: t.nav.submissions, icon: PhoneCall, badge: newSubmissionsCount },
+    { id: "services", label: t.nav.services, icon: Briefcase },
+    { id: "projects", label: t.nav.projects, icon: FolderKanban },
+    { id: "categories", label: t.nav.categories, icon: Tags },
+    { id: "team", label: t.nav.team, icon: Users },
+    { id: "partners", label: t.nav.partners, icon: Building2 },
+    { id: "articles", label: t.nav.articles, icon: Newspaper },
+    { id: "content", label: t.nav.content, icon: FileText },
+    { id: "settings", label: t.nav.settings, icon: Settings },
   ];
 
   // Creators for new items
@@ -218,140 +230,290 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
     setData((d) => ({ ...d, articles: [item, ...d.articles] }));
   };
 
+  const headerMeta = t.headers[activeTab];
+
+  const handleSelectTab = (id: AdminTabId) => {
+    setActiveTab(id);
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-bg text-ink">
-      {/* Top Admin Header */}
-      <header className="sticky top-0 z-40 border-b border-hairline bg-bg/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <MadarecLogo className="h-8 w-8" />
-            <div>
-              <span className="font-mono text-xs font-semibold tracking-[0.14em]">MADAREC ADMIN</span>
-              <p className="text-[0.7rem] text-muted">{userEmail}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/ar"
-              target="_blank"
-              className="inline-flex items-center gap-1.5 border border-hairline px-3 py-1.5 text-xs text-ink transition-colors hover:border-ink"
-            >
-              <span>معاينة الموقع</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="inline-flex items-center gap-1.5 bg-ink px-3.5 py-1.5 text-xs text-bg transition-colors hover:bg-sage"
-            >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>خروج</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Feedback Toast */}
-      {toast && (
+    <div
+      dir={adminLocale === "ar" ? "rtl" : "ltr"}
+      lang={adminLocale}
+      className="flex min-h-screen bg-bg text-ink"
+    >
+      {/* Mobile Sidebar Backdrop */}
+      {mobileMenuOpen && (
         <div
-          role="status"
-          className={`fixed bottom-5 end-5 z-50 flex items-center gap-2.5 border px-4 py-3 text-xs shadow-sm ${
-            toast.type === "ok"
-              ? "border-sage bg-ink text-bg"
-              : "border-red-700 bg-red-50 text-red-900"
-          }`}
-        >
-          {toast.type === "ok" ? (
-            <CheckCircle2 className="h-4 w-4 text-sage" />
-          ) : (
-            <AlertCircle className="h-4 w-4" />
-          )}
-          <span>{toast.text}</span>
-        </div>
+          className="fixed inset-0 z-40 bg-scrim/50 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
       )}
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12">
-        {/* Sidebar Tabs */}
-        <aside className="lg:col-span-3">
-          <nav className="flex gap-1 overflow-x-auto border border-hairline bg-surface p-2 lg:flex-col">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex shrink-0 items-center gap-2.5 px-3 py-2.5 text-xs font-medium transition-colors ${
-                    active ? "bg-ink text-bg" : "text-ink-body hover:bg-bg hover:text-ink"
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
+      {/* Fixed/Collapsible Sidebar */}
+      <aside
+        className={`fixed inset-y-0 start-0 z-50 flex flex-col border-e border-hairline bg-surface-soft transition-all duration-300 lg:sticky lg:top-0 lg:h-screen ${
+          sidebarCollapsed ? "lg:w-20" : "lg:w-64"
+        } ${
+          mobileMenuOpen
+            ? "w-64 translate-x-0"
+            : "w-64 -translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0"
+        }`}
+      >
+        {/* Brand Top */}
+        <div className="flex h-16 items-center justify-between border-b border-hairline px-4">
+          <button
+            type="button"
+            onClick={() => handleSelectTab("overview")}
+            className="flex min-w-0 items-center gap-2.5 text-start focus-visible:outline-none"
+          >
+            <MadarecLogo className="h-9 w-auto shrink-0" />
+            {!sidebarCollapsed && (
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-ink">{t.brandTitle}</p>
+                <p className="truncate font-mono text-[0.65rem] text-muted">{t.brandSub}</p>
+              </div>
+            )}
+          </button>
 
-        {/* Main Content Workspace */}
-        <main className="min-w-0 lg:col-span-9">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label={t.closeMenu}
+            className="inline-flex h-8 w-8 items-center justify-center text-muted hover:text-ink lg:hidden"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((c) => !c)}
+            aria-label={sidebarCollapsed ? t.expandSidebar : t.collapseSidebar}
+            title={sidebarCollapsed ? t.expandSidebar : t.collapseSidebar}
+            className="hidden h-8 w-8 items-center justify-center border border-hairline bg-bg text-muted transition-colors hover:border-ink hover:text-ink lg:inline-flex"
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="h-4 w-4" />
+            ) : (
+              <PanelLeftClose className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSelectTab(tab.id)}
+                title={sidebarCollapsed ? tab.label : undefined}
+                className={`flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-xs font-medium transition-colors duration-200 ${
+                  active
+                    ? "bg-ink text-bg"
+                    : "text-ink-body hover:bg-bg hover:text-ink"
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {!sidebarCollapsed && <span className="truncate">{tab.label}</span>}
+                </span>
+                {!sidebarCollapsed && typeof tab.badge === "number" && tab.badge > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 font-mono text-[0.65rem] ${
+                      active ? "bg-olive text-bg" : "bg-olive/15 text-ink"
+                    }`}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar Footer: Logout */}
+        <div className="border-t border-hairline p-3">
+          <button
+            type="button"
+            onClick={onLogout}
+            title={sidebarCollapsed ? t.signOut : undefined}
+            className="flex w-full items-center gap-2.5 border border-hairline bg-bg px-3 py-2.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
+          >
+            <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {!sidebarCollapsed && <span>{t.signOut}</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top Admin Header */}
+        <header className="sticky top-0 z-30 border-b border-hairline bg-surface-soft/95 backdrop-blur-md">
+          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label={t.openMenu}
+                className="inline-flex h-9 w-9 items-center justify-center border border-hairline bg-bg text-ink lg:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="truncate text-base font-semibold text-ink sm:text-lg">
+                  {headerMeta.title}
+                </h1>
+                <p className="hidden truncate text-xs text-muted sm:block">{headerMeta.desc}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/* Language Switcher AR / EN */}
+              <button
+                type="button"
+                onClick={() => setAdminLocale((l) => (l === "ar" ? "en" : "ar"))}
+                className="inline-flex h-9 items-center gap-1.5 border border-hairline bg-bg px-2.5 font-mono text-xs text-ink transition-colors hover:border-ink"
+              >
+                <Globe className="h-3.5 w-3.5 text-olive" aria-hidden="true" />
+                <span>{adminLocale === "ar" ? "EN" : "عربي"}</span>
+              </button>
+
+              {/* Notifications (Only functional when new Firestore submissions exist) */}
+              <button
+                type="button"
+                onClick={() => handleSelectTab("submissions")}
+                title={
+                  newSubmissionsCount > 0
+                    ? `${newSubmissionsCount} ${t.notificationsTitle}`
+                    : t.noNewNotifications
+                }
+                aria-label={
+                  newSubmissionsCount > 0
+                    ? `${newSubmissionsCount} ${t.notificationsTitle}`
+                    : t.noNewNotifications
+                }
+                className="relative inline-flex h-9 w-9 items-center justify-center border border-hairline bg-bg text-ink transition-colors hover:border-ink"
+              >
+                <Bell className="h-4 w-4" aria-hidden="true" />
+                {newSubmissionsCount > 0 && (
+                  <span className="absolute -end-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center bg-olive px-1 font-mono text-[0.6rem] text-bg">
+                    {newSubmissionsCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Account Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setAccountMenuOpen((o) => !o)}
+                  className="inline-flex h-9 items-center gap-2 border border-hairline bg-bg px-3 text-xs text-ink transition-colors hover:border-ink"
+                >
+                  <span className="hidden max-w-[150px] truncate font-mono sm:inline" dir="ltr">
+                    {userEmail}
+                  </span>
+                  <span className="font-mono sm:hidden">Admin</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                </button>
+
+                {accountMenuOpen && (
+                  <div className="absolute end-0 mt-1.5 w-56 border border-hairline bg-surface-soft p-2 shadow-lg">
+                    <p className="truncate border-b border-hairline px-2.5 py-2 font-mono text-[0.7rem] text-muted" dir="ltr">
+                      {userEmail}
+                    </p>
+                    <Link
+                      href={`/${adminLocale}`}
+                      target="_blank"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="mt-1 flex items-center justify-between px-2.5 py-2 text-xs text-ink transition-colors hover:bg-bg"
+                    >
+                      <span>{t.previewSite}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        onLogout();
+                      }}
+                      className="flex w-full items-center justify-between px-2.5 py-2 text-xs text-red-800 transition-colors hover:bg-red-50"
+                    >
+                      <span>{t.signOut}</span>
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Feedback Toast */}
+        {toast && (
+          <div
+            role="status"
+            className={`fixed bottom-5 end-5 z-50 flex items-center gap-2.5 border px-4 py-3 text-xs shadow-sm ${
+              toast.type === "ok"
+                ? "border-olive bg-ink text-bg"
+                : "border-red-700 bg-red-50 text-red-900"
+            }`}
+          >
+            {toast.type === "ok" ? (
+              <CheckCircle2 className="h-4 w-4 text-olive" />
+            ) : (
+              <AlertCircle className="h-4 w-4" />
+            )}
+            <span>{toast.text}</span>
+          </div>
+        )}
+
+        {/* Main Workspace */}
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="border border-hairline bg-surface p-10 text-center text-sm text-muted">
-              جاري تحميل بيانات لوحة التحكم...
+            <div className="border border-hairline bg-surface-soft p-12 text-center text-sm text-muted">
+              {t.loading}
             </div>
           ) : (
             <div className="space-y-6">
               {/* 1. OVERVIEW */}
               {activeTab === "overview" && (
-                <section className="space-y-6">
-                  <div className="border border-hairline bg-surface p-6">
-                    <h1 className="text-xl font-medium text-ink">نظرة عامة على الموقع</h1>
-                    <p className="mt-2 text-sm text-ink-body">
-                      أدر محتوى موقع MADAREC باللغتين العربية والإنجليزية، وارفع الصور إلى Firebase Storage،
-                      وتابع طلبات المشاريع الواردة بأمان.
-                    </p>
+                <AdminOverviewView
+                  locale={adminLocale}
+                  data={data}
+                  submissions={submissions}
+                  saving={saving}
+                  onSyncFirestore={() =>
+                    runAction(() => seedInitialContentToFirestore(data), t.syncSuccess)
+                  }
+                  onOpenSubmissions={() => handleSelectTab("submissions")}
+                  onOpenAnalytics={() => handleSelectTab("analytics")}
+                />
+              )}
 
-                    <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                      <div className="border border-hairline bg-bg p-4">
-                        <p className="font-mono text-xs text-sage">المشاريع</p>
-                        <p className="mt-2 font-mono text-2xl text-ink">{data.projects.length}</p>
-                      </div>
-                      <div className="border border-hairline bg-bg p-4">
-                        <p className="font-mono text-xs text-sage">الخدمات</p>
-                        <p className="mt-2 font-mono text-2xl text-ink">{data.services.length}</p>
-                      </div>
-                      <div className="border border-hairline bg-bg p-4">
-                        <p className="font-mono text-xs text-sage">المقالات</p>
-                        <p className="mt-2 font-mono text-2xl text-ink">{data.articles.length}</p>
-                      </div>
-                      <div className="border border-hairline bg-bg p-4">
-                        <p className="font-mono text-xs text-sage">طلبات جديدة</p>
-                        <p className="mt-2 font-mono text-2xl text-ink">
-                          {submissions.filter((s) => s.status === "new").length}
-                        </p>
-                      </div>
-                    </div>
+              {/* 2. ANALYTICS */}
+              {activeTab === "analytics" && (
+                <AdminAnalyticsView locale={adminLocale} submissions={submissions} />
+              )}
 
-                    <div className="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-6">
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() =>
-                          runAction(
-                            () => seedInitialContentToFirestore(data),
-                            "تمت مزامنة وحفظ كافة البيانات الحالية إلى Firestore بنجاح."
-                          )
-                        }
-                        className="inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-sage disabled:opacity-50"
-                      >
-                        <Database className="h-4 w-4" aria-hidden="true" />
-                        <span>مزامنة / تهيئة البيانات في Firestore</span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
+              {/* 3. SUBMISSIONS */}
+              {activeTab === "submissions" && (
+                <AdminSubmissionsTable
+                  locale={adminLocale}
+                  submissions={submissions}
+                  onChangeStatus={async (id, nextStatus) => {
+                    await updateSubmissionStatus(id, nextStatus);
+                    setSubmissions((list) =>
+                      list.map((x) => (x.id === id ? { ...x, status: nextStatus } : x))
+                    );
+                    notify("ok", t.submissions.updatedToast);
+                  }}
+                />
               )}
 
               {/* 2. SITE CONTENT AR/EN */}
@@ -674,117 +836,119 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                 </section>
               )}
 
-              {/* 4. PROJECTS & CATEGORIES */}
+              {/* 4. CATEGORIES (Dedicated Tab) */}
+              {activeTab === "categories" && (
+                <section className="space-y-4 border border-hairline bg-surface-soft p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-lg font-medium">{t.nav.categories}</h2>
+                    <button
+                      type="button"
+                      onClick={addNewCategory}
+                      className="inline-flex items-center gap-1.5 border border-ink px-3 py-1.5 text-xs text-ink hover:bg-ink hover:text-bg"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>تصنيف جديد</span>
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {data.projectCategories.map((cat) => (
+                      <div
+                        key={cat.id}
+                        className="grid gap-3 border border-hairline bg-bg p-3 sm:grid-cols-[1fr_1fr_1fr_auto]"
+                      >
+                        <input
+                          type="text"
+                          dir="ltr"
+                          value={cat.slug}
+                          placeholder="slug"
+                          onChange={(e) =>
+                            setData((d) => ({
+                              ...d,
+                              projectCategories: d.projectCategories.map((c) =>
+                                c.id === cat.id ? { ...c, slug: e.target.value } : c
+                              ),
+                            }))
+                          }
+                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
+                        />
+                        <input
+                          type="text"
+                          dir="rtl"
+                          value={cat.name.ar}
+                          placeholder="الاسم بالعربية"
+                          onChange={(e) =>
+                            setData((d) => ({
+                              ...d,
+                              projectCategories: d.projectCategories.map((c) =>
+                                c.id === cat.id
+                                  ? { ...c, name: { ...c.name, ar: e.target.value } }
+                                  : c
+                              ),
+                            }))
+                          }
+                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
+                        />
+                        <input
+                          type="text"
+                          dir="ltr"
+                          value={cat.name.en}
+                          placeholder="English Name"
+                          onChange={(e) =>
+                            setData((d) => ({
+                              ...d,
+                              projectCategories: d.projectCategories.map((c) =>
+                                c.id === cat.id
+                                  ? { ...c, name: { ...c.name, en: e.target.value } }
+                                  : c
+                              ),
+                            }))
+                          }
+                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
+                        />
+                        <div className="flex gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              runAction(
+                                () => upsertCollectionItem("projectCategories", cat),
+                                "تم حفظ التصنيف."
+                              )
+                            }
+                            className="bg-ink px-3 py-1.5 text-xs text-bg hover:bg-olive"
+                          >
+                            حفظ
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmDelete({
+                                title: `حذف التصنيف "${cat.name.ar}"؟`,
+                                onConfirm: async () => {
+                                  await deleteCollectionItem("projectCategories", cat.id);
+                                  setData((d) => ({
+                                    ...d,
+                                    projectCategories: d.projectCategories.filter(
+                                      (x) => x.id !== cat.id
+                                    ),
+                                  }));
+                                  notify("ok", "تم حذف التصنيف.");
+                                },
+                              })
+                            }
+                            className="border border-red-700/40 px-2.5 py-1.5 text-xs text-red-800"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* 5. PROJECTS */}
               {activeTab === "projects" && (
                 <section className="space-y-6">
-                  {/* Categories Management */}
-                  <div className="space-y-4 border border-hairline bg-surface p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h2 className="text-lg font-medium">تصنيفات المشاريع</h2>
-                      <button
-                        type="button"
-                        onClick={addNewCategory}
-                        className="inline-flex items-center gap-1.5 border border-ink px-3 py-1.5 text-xs text-ink hover:bg-ink hover:text-bg"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>تصنيف جديد</span>
-                      </button>
-                    </div>
-                    <div className="space-y-3">
-                      {data.projectCategories.map((cat) => (
-                        <div
-                          key={cat.id}
-                          className="grid gap-3 border border-hairline bg-bg p-3 sm:grid-cols-[1fr_1fr_1fr_auto]"
-                        >
-                          <input
-                            type="text"
-                            dir="ltr"
-                            value={cat.slug}
-                            placeholder="slug"
-                            onChange={(e) =>
-                              setData((d) => ({
-                                ...d,
-                                projectCategories: d.projectCategories.map((c) =>
-                                  c.id === cat.id ? { ...c, slug: e.target.value } : c
-                                ),
-                              }))
-                            }
-                            className="border border-hairline bg-surface px-3 py-1.5 text-xs"
-                          />
-                          <input
-                            type="text"
-                            dir="rtl"
-                            value={cat.name.ar}
-                            placeholder="الاسم بالعربية"
-                            onChange={(e) =>
-                              setData((d) => ({
-                                ...d,
-                                projectCategories: d.projectCategories.map((c) =>
-                                  c.id === cat.id
-                                    ? { ...c, name: { ...c.name, ar: e.target.value } }
-                                    : c
-                                ),
-                              }))
-                            }
-                            className="border border-hairline bg-surface px-3 py-1.5 text-xs"
-                          />
-                          <input
-                            type="text"
-                            dir="ltr"
-                            value={cat.name.en}
-                            placeholder="English Name"
-                            onChange={(e) =>
-                              setData((d) => ({
-                                ...d,
-                                projectCategories: d.projectCategories.map((c) =>
-                                  c.id === cat.id
-                                    ? { ...c, name: { ...c.name, en: e.target.value } }
-                                    : c
-                                ),
-                              }))
-                            }
-                            className="border border-hairline bg-surface px-3 py-1.5 text-xs"
-                          />
-                          <div className="flex gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                runAction(
-                                  () => upsertCollectionItem("projectCategories", cat),
-                                  "تم حفظ التصنيف."
-                                )
-                              }
-                              className="bg-ink px-3 py-1.5 text-xs text-bg hover:bg-sage"
-                            >
-                              حفظ
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setConfirmDelete({
-                                  title: `حذف التصنيف "${cat.name.ar}"؟`,
-                                  onConfirm: async () => {
-                                    await deleteCollectionItem("projectCategories", cat.id);
-                                    setData((d) => ({
-                                      ...d,
-                                      projectCategories: d.projectCategories.filter(
-                                        (x) => x.id !== cat.id
-                                      ),
-                                    }));
-                                    notify("ok", "تم حذف التصنيف.");
-                                  },
-                                })
-                              }
-                              className="border border-red-700/40 px-2.5 py-1.5 text-xs text-red-800"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
                   {/* Projects List */}
                   <div className="flex flex-wrap items-center justify-between gap-4 border border-hairline bg-surface p-5">
                     <h2 className="text-lg font-medium">إدارة المشاريع</h2>
@@ -1044,8 +1208,34 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                 </section>
               )}
 
+              {/* SETTINGS SUB-TABS WRAPPER */}
+              {activeTab === "settings" && (
+                <div className="flex flex-wrap gap-2 border border-hairline bg-surface-soft p-2">
+                  {(
+                    [
+                      { id: "contact", label: t.settingsTabs.contact },
+                      { id: "stats", label: t.settingsTabs.stats },
+                      { id: "seo", label: t.settingsTabs.seo },
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setSettingsTab(st.id)}
+                      className={`px-4 py-2 text-xs font-medium transition-colors ${
+                        settingsTab === st.id
+                          ? "bg-ink text-bg"
+                          : "text-ink-body hover:bg-bg hover:text-ink"
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* 5. STATS & PRINCIPLES */}
-              {activeTab === "stats" && (
+              {activeTab === "settings" && settingsTab === "stats" && (
                 <section className="space-y-6 border border-hairline bg-surface p-6">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <h2 className="text-lg font-medium">الإحصائيات ومبادئ المنهجية</h2>
@@ -1585,7 +1775,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
               )}
 
               {/* 9. CONTACT INFO */}
-              {activeTab === "contact" && (
+              {activeTab === "settings" && settingsTab === "contact" && (
                 <section className="space-y-4 border border-hairline bg-surface p-6">
                   <div className="flex items-center justify-between">
                     <h2 className="text-lg font-medium">تعديل بيانات التواصل</h2>
@@ -1742,74 +1932,8 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                 </section>
               )}
 
-              {/* 10. SUBMISSIONS */}
-              {activeTab === "submissions" && (
-                <section className="space-y-4">
-                  <div className="border border-hairline bg-surface p-5">
-                    <h2 className="text-lg font-medium">رسائل وطلبات المشاريع الواردة</h2>
-                  </div>
-
-                  {submissions.length === 0 ? (
-                    <div className="border border-hairline bg-surface p-8 text-center text-sm text-muted">
-                      لا توجد طلبات مسجلة في Firestore حتى الآن.
-                    </div>
-                  ) : (
-                    submissions.map((sub) => (
-                      <div key={sub.id} className="space-y-3 border border-hairline bg-surface p-5">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div>
-                            <h3 className="text-base font-medium text-ink" dir="ltr">
-                              {sub.phone}
-                            </h3>
-                            <p className="font-mono text-xs text-muted" dir="ltr">
-                              {[sub.fullName, sub.email, sub.createdAt.slice(0, 10)]
-                                .filter(Boolean)
-                                .join(" · ")}
-                            </p>
-                          </div>
-                          <select
-                            value={sub.status}
-                            onChange={async (e) => {
-                              const nextStatus = e.target.value as ContactSubmission["status"];
-                              if (!sub.id) return;
-                              await updateSubmissionStatus(sub.id, nextStatus);
-                              setSubmissions((list) =>
-                                list.map((x) =>
-                                  x.id === sub.id ? { ...x, status: nextStatus } : x
-                                )
-                              );
-                              notify("ok", "تم تحديث حالة الطلب.");
-                            }}
-                            className="border border-hairline bg-bg px-3 py-1.5 text-xs"
-                          >
-                            <option value="new">جديد</option>
-                            <option value="reviewed">تمت المراجعة</option>
-                            <option value="archived">مؤرشف</option>
-                          </select>
-                        </div>
-                        {(sub.service || sub.projectLocation) && (
-                          <p className="text-xs text-sage">
-                            {[
-                              sub.service ? `الخدمة: ${sub.service}` : "",
-                              sub.projectLocation ? `الموقع: ${sub.projectLocation}` : "",
-                            ]
-                              .filter(Boolean)
-                              .join(" | ")}
-                          </p>
-                        )}
-                        {sub.projectDescription && (
-                          <p className="border-t border-hairline pt-3 text-sm leading-relaxed text-ink-body">
-                            {sub.projectDescription}
-                          </p>
-                        )}
-                      </div>
-                    ))
-                  )}
-                </section>
-              )}
-
               {/* 11. SEO */}
-              {activeTab === "seo" && (
+              {activeTab === "settings" && settingsTab === "seo" && (
                 <section className="space-y-4 border border-hairline bg-surface p-6">
                   <div className="flex items-center justify-between">
                     <h2 className="text-lg font-medium">إعدادات SEO والبيانات الوصفية</h2>

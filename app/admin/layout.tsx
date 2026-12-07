@@ -4,6 +4,10 @@ import { GOOGLE_FONTS_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "لوحة التحكم | MADAREC",
   robots: { index: false, follow: false },
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
