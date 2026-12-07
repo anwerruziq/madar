@@ -109,7 +109,14 @@ function parseServiceAccountCredentials(rawJson: string): {
   private_key: string;
 } | null {
   try {
-    const parsed = JSON.parse(rawJson) as {
+    let cleaned = rawJson.trim();
+    if (
+      (cleaned.startsWith("'") && cleaned.endsWith("'")) ||
+      (cleaned.startsWith('"') && cleaned.endsWith('"'))
+    ) {
+      cleaned = cleaned.slice(1, -1).trim();
+    }
+    const parsed = JSON.parse(cleaned) as {
       client_email?: string;
       private_key?: string;
     };

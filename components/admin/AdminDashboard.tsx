@@ -77,6 +77,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
   const [data, setData] = useState<SiteData>(defaultSiteData);
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
   const [ga4Report, setGa4Report] = useState<Ga4DashboardReport | null>(null);
+  const [ga4Error, setGa4Error] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(null);
@@ -96,6 +97,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
       const [site, subs] = await Promise.all([fetchSiteData(), fetchContactSubmissions()]);
       setData(site);
       setSubmissions(subs);
+      setGa4Error(null);
       try {
         const app = getFirebaseApp();
         const user = app ? getAuth(app).currentUser : null;
@@ -106,10 +108,15 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
           });
           if (gaRes.ok) {
             setGa4Report((await gaRes.json()) as Ga4DashboardReport);
+          } else {
+            const errBody = (await gaRes.json().catch(() => ({}))) as { error?: string };
+            setGa4Error(errBody.error || `HTTP_${gaRes.status}`);
           }
+        } else {
+          setGa4Error("UNAUTHORIZED");
         }
       } catch {
-        // Overview degrades gracefully when GA4 is not configured
+        setGa4Error("NETWORK_ERROR");
       }
     } catch {
       notify("err", "تعذر تحميل بعض البيانات من Firestore.");
@@ -507,6 +514,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                   data={data}
                   submissions={submissions}
                   ga4Report={ga4Report}
+                  ga4Error={ga4Error}
                   saving={saving}
                   onSyncFirestore={() =>
                     runAction(() => seedInitialContentToFirestore(data), t.syncSuccess)

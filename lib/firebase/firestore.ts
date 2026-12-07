@@ -152,6 +152,9 @@ export async function submitContactInquiry(
   });
 
   if (!res.ok) {
+    if (savedToFirestore) {
+      return { savedToFirestore: true, emailSent: false, id: firestoreId };
+    }
     const errBody = (await res.json().catch(() => ({}))) as { error?: string };
     throw new Error(errBody.error || "EMAIL_DELIVERY_FAILED");
   }

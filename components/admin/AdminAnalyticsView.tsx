@@ -180,6 +180,13 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
       {/* Main Analytics Dashboard Grid (Matching Reference Layout with MADAREC Palette) */}
       {!loading && report && (
         <>
+          {report.summary.sessions === 0 && report.summary.activeUsers === 0 && (
+            <div className="rounded-xl border border-olive/35 bg-surface-soft px-5 py-4 text-xs text-ink">
+              {isAr
+                ? "تم الاتصال بـ Google Analytics 4 بنجاح، ولا توجد بيانات زيارات مسجلة لهذه الفترة حتى الآن."
+                : "Connected to Google Analytics 4 successfully. No traffic data recorded for this period yet."}
+            </div>
+          )}
           {/* Row 1: 4 Summary KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[

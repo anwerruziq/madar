@@ -64,12 +64,53 @@ service cloud.firestore {
     // Contact form submissions: validated public create, admin-only read/update/delete
     match /contactSubmissions/{submissionId} {
       allow create: if request.resource.data.keys().hasAll([
-          'phone', 'locale', 'status', 'createdAt'
+          'fullName',
+          'phone',
+          'service',
+          'projectLocation',
+          'projectDescription',
+          'locale',
+          'status',
+          'createdAt'
         ])
+        && request.resource.data.keys().hasOnly([
+          'fullName',
+          'phone',
+          'email',
+          'service',
+          'projectLocation',
+          'projectDescription',
+          'locale',
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 120
         && request.resource.data.phone is string
         && request.resource.data.phone.size() >= 9
         && request.resource.data.phone.size() <= 25
-        && request.resource.data.status == 'new';
+        && (
+          !('email' in request.resource.data) ||
+          (
+            request.resource.data.email is string &&
+            request.resource.data.email.size() <= 160
+          )
+        )
+        && request.resource.data['service'] is string
+        && request.resource.data['service'].size() >= 1
+        && request.resource.data['service'].size() <= 120
+        && request.resource.data.projectLocation is string
+        && request.resource.data.projectLocation.size() >= 2
+        && request.resource.data.projectLocation.size() <= 160
+        && request.resource.data.projectDescription is string
+        && request.resource.data.projectDescription.size() >= 10
+        && request.resource.data.projectDescription.size() <= 2000
+        && request.resource.data.locale in ['ar', 'en']
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt is string
+        && request.resource.data.createdAt.size() >= 20
+        && request.resource.data.createdAt.size() <= 40;
       allow read, update, delete: if isAdmin();
     }
   }
