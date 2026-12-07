@@ -49,6 +49,9 @@ import {
   updateSubmissionStatus,
   upsertCollectionItem,
 } from "@/lib/firebase/firestore";
+import { getAuth } from "firebase/auth";
+import { getFirebaseApp } from "@/lib/firebase/config";
+import type { Ga4DashboardReport } from "@/lib/analyticsTypes";
 import { BilingualField } from "./BilingualField";
 import { ImageUploadField } from "./ImageUploadField";
 import { MadarecLogo } from "@/components/layout/Header";
@@ -73,6 +76,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [data, setData] = useState<SiteData>(defaultSiteData);
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
+  const [ga4Report, setGa4Report] = useState<Ga4DashboardReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(null);
@@ -92,6 +96,21 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
       const [site, subs] = await Promise.all([fetchSiteData(), fetchContactSubmissions()]);
       setData(site);
       setSubmissions(subs);
+      try {
+        const app = getFirebaseApp();
+        const user = app ? getAuth(app).currentUser : null;
+        const token = user ? await user.getIdToken() : "";
+        if (token) {
+          const gaRes = await fetch("/api/admin/analytics?range=30d", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (gaRes.ok) {
+            setGa4Report((await gaRes.json()) as Ga4DashboardReport);
+          }
+        }
+      } catch {
+        // Overview degrades gracefully when GA4 is not configured
+      }
     } catch {
       notify("err", "تعذر تحميل بعض البيانات من Firestore.");
     } finally {
@@ -487,6 +506,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                   locale={adminLocale}
                   data={data}
                   submissions={submissions}
+                  ga4Report={ga4Report}
                   saving={saving}
                   onSyncFirestore={() =>
                     runAction(() => seedInitialContentToFirestore(data), t.syncSuccess)

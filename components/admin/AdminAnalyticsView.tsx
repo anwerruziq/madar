@@ -1,85 +1,136 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { BarChart3, Globe, Monitor, PhoneCall, MessageSquare, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getAuth } from "firebase/auth";
+import {
+  Activity,
+  AlertCircle,
+  Eye,
+  Globe,
+  Loader2,
+  MapPin,
+  Monitor,
+  MousePointerClick,
+  RefreshCw,
+  Users,
+} from "lucide-react";
+import { getFirebaseApp } from "@/lib/firebase/config";
+import type { AnalyticsRange, Ga4DashboardReport } from "@/lib/analyticsTypes";
 import type { ContactSubmission } from "@/types/cms";
 import { adminCopy, type AdminLocale } from "./adminI18n";
-import { AnimatedBarChart, AnimatedLineChart, CountUpNumber, FadeRise } from "./AdminMotion";
-
-type TimeRange = "today" | "7d" | "30d" | "90d";
+import { AnimatedLineChart, CountUpNumber, FadeRise } from "./AdminMotion";
 
 interface AdminAnalyticsViewProps {
   locale: AdminLocale;
   submissions: ContactSubmission[];
 }
 
+const DONUT_COLORS = ["#A68B68", "#F3F0E9", "#77736D", "#D8D2C7", "#5A554E"];
+
 export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewProps) {
   const t = adminCopy[locale].analytics;
-  const [range, setRange] = useState<TimeRange>("30d");
-  const hasGa4Id = Boolean(process.env.NEXT_PUBLIC_GA4_ID);
+  const isAr = locale === "ar";
+  const [range, setRange] = useState<AnalyticsRange>("30d");
+  const [report, setReport] = useState<Ga4DashboardReport | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
-  const filteredSubmissions = useMemo(() => {
-    const now = Date.now();
-    const daysMap: Record<TimeRange, number> = { today: 1, "7d": 7, "30d": 30, "90d": 90 };
-    const cutoff = now - daysMap[range] * 24 * 60 * 60 * 1000;
-    return submissions.filter((s) => {
-      const ts = new Date(s.createdAt).getTime();
-      return Number.isNaN(ts) ? true : ts >= cutoff;
-    });
-  }, [submissions, range]);
+  const fetchReport = async (selectedRange: AnalyticsRange) => {
+    setLoading(true);
+    setErrorCode(null);
+    try {
+      const app = getFirebaseApp();
+      const user = app ? getAuth(app).currentUser : null;
+      const token = user ? await user.getIdToken() : "";
+      if (!token) {
+        setErrorCode("UNAUTHORIZED");
+        setReport(null);
+        return;
+      }
 
-  const submissionsByDay = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of filteredSubmissions) {
-      const day = s.createdAt.slice(0, 10);
-      if (day) counts.set(day, (counts.get(day) ?? 0) + 1);
+      const res = await fetch(`/api/admin/analytics?range=${selectedRange}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        setErrorCode(body.error || `HTTP_${res.status}`);
+        setReport(null);
+        return;
+      }
+
+      const json = (await res.json()) as Ga4DashboardReport;
+      setReport(json);
+    } catch {
+      setErrorCode("NETWORK_ERROR");
+      setReport(null);
+    } finally {
+      setLoading(false);
     }
-    return Array.from(counts.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .slice(-10)
-      .map(([label, value]) => ({ label: label.slice(5), value }));
-  }, [filteredSubmissions]);
+  };
 
-  const emptySources = t.sourcesList.map((label) => ({ label, value: 0 }));
+  useEffect(() => {
+    fetchReport(range);
+  }, [range]);
+
+  const statusMessage = () => {
+    if (errorCode === "ANALYTICS_NOT_CONFIGURED") {
+      return isAr
+        ? "متغيرات GA4_SERVICE_ACCOUNT_JSON أو GA4_PROPERTY_ID غير مهيأة في هذه البيئة."
+        : "GA4_SERVICE_ACCOUNT_JSON or GA4_PROPERTY_ID is not configured in this environment.";
+    }
+    if (errorCode === "UNAUTHORIZED" || errorCode === "INVALID_TOKEN" || errorCode === "FORBIDDEN") {
+      return isAr
+        ? "يلزم تسجيل الدخول بحساب مسؤول مخوّل لعرض بيانات Google Analytics 4."
+        : "Authorized admin sign-in is required to load Google Analytics 4 data.";
+    }
+    if (errorCode) {
+      return isAr
+        ? "تعذّر جلب تقارير Google Analytics 4 حاليًا. يرجى المحاولة مرة أخرى."
+        : "Unable to fetch Google Analytics 4 reports right now. Please try again.";
+    }
+    return null;
+  };
+
+  const errText = statusMessage();
+  const maxPageViews = Math.max(1, ...(report?.topPages.map((p) => p.pageViews) ?? [1]));
+
+  // Build SVG Donut segments
+  const channels = report?.channels ?? [];
+  const totalSessions = channels.reduce((sum, c) => sum + c.sessions, 0);
+  let cumulativePct = 0;
 
   return (
     <div className="space-y-6">
-      {/* Header Controls & Honest Connection Banner */}
+      {/* Top Controls & Range Selector */}
       <FadeRise>
-        <div className="border border-hairline bg-surface-soft p-6 shadow-[0_1px_2px_rgba(41,45,50,0.03)]">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 border border-olive/40 bg-olive/10 px-2.5 py-1 font-mono text-[0.7rem] text-ink">
-                  <BarChart3 className="h-3.5 w-3.5 text-olive" aria-hidden="true" />
-                  <span>{t.connectionTitle}</span>
-                </span>
-                <span className="border border-hairline bg-bg px-2.5 py-1 font-mono text-[0.68rem] text-muted">
-                  {hasGa4Id ? t.ga4ConfiguredBadge : t.ga4MissingBadge}
-                </span>
-              </div>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-body">
-                {t.connectionDesc}
-              </p>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-hairline bg-band p-5 text-on-band">
+          <div>
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-olive">
+              Google Analytics 4 · Data API
+            </p>
+            <h2 className="mt-1 text-base font-medium text-on-band">
+              {isAr ? "تحليلات الأداء المباشرة" : "Live Performance Analytics"}
+            </h2>
+          </div>
 
-            {/* Time Range Selector */}
+          <div className="flex flex-wrap items-center gap-2">
             <div
-              className="flex flex-wrap gap-1 border border-hairline bg-bg p-1"
+              className="flex flex-wrap gap-1 rounded-lg border border-on-band/15 bg-scrim p-1"
               role="group"
               aria-label="Time range"
             >
-              {(["today", "7d", "30d", "90d"] as TimeRange[]).map((key) => {
+              {(["today", "7d", "30d", "90d"] as AnalyticsRange[]).map((key) => {
                 const active = range === key;
                 return (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setRange(key)}
-                    className={`px-3 py-1.5 font-mono text-xs transition-colors ${
+                    className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
                       active
-                        ? "bg-ink text-bg"
-                        : "text-ink-body hover:bg-surface-soft hover:text-ink"
+                        ? "bg-olive text-ink font-medium"
+                        : "text-on-band/75 hover:bg-on-band/10 hover:text-on-band"
                     }`}
                   >
                     {t.ranges[key]}
@@ -87,121 +138,269 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
                 );
               })}
             </div>
+
+            <button
+              type="button"
+              onClick={() => fetchReport(range)}
+              disabled={loading}
+              aria-label={isAr ? "تحديث البيانات" : "Refresh"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-on-band/20 bg-scrim text-on-band transition-colors hover:border-olive hover:text-olive disabled:opacity-50"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            </button>
           </div>
         </div>
       </FadeRise>
 
-      {/* Conversion Events Strip */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <FadeRise delayMs={50}>
-          <div className="border border-hairline bg-surface-soft p-5">
-            <div className="flex items-center justify-between text-xs text-muted">
-              <span>{t.whatsappClicks}</span>
-              <MessageSquare className="h-4 w-4 text-olive" aria-hidden="true" />
-            </div>
-            <p className="mt-3 font-mono text-2xl font-medium text-ink">—</p>
-            <p className="mt-1 font-mono text-[0.68rem] text-muted">{t.awaitingShort}</p>
-          </div>
-        </FadeRise>
+      {/* Loading / Error State */}
+      {loading && (
+        <div className="flex items-center justify-center gap-3 rounded-xl border border-hairline bg-surface-soft p-10 text-sm text-muted">
+          <Loader2 className="h-5 w-5 animate-spin text-olive" />
+          <span>{isAr ? "جاري جلب تقارير Google Analytics 4..." : "Loading GA4 reports..."}</span>
+        </div>
+      )}
 
-        <FadeRise delayMs={100}>
-          <div className="border border-hairline bg-surface-soft p-5">
-            <div className="flex items-center justify-between text-xs text-muted">
-              <span>{t.callClicks}</span>
-              <PhoneCall className="h-4 w-4 text-olive" aria-hidden="true" />
-            </div>
-            <p className="mt-3 font-mono text-2xl font-medium text-ink">—</p>
-            <p className="mt-1 font-mono text-[0.68rem] text-muted">{t.awaitingShort}</p>
-          </div>
-        </FadeRise>
-
-        <FadeRise delayMs={150}>
-          <div className="border border-hairline bg-surface-soft p-5">
-            <div className="flex items-center justify-between text-xs text-muted">
-              <span>{t.formSubmits}</span>
-              <Send className="h-4 w-4 text-olive" aria-hidden="true" />
-            </div>
-            <p className="mt-3 font-mono text-2xl font-medium text-ink">
-              <CountUpNumber value={filteredSubmissions.length} />
+      {!loading && errText && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-xl border border-olive/40 bg-surface-soft p-5 text-sm text-ink"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-olive" />
+          <div>
+            <p className="font-medium">{errText}</p>
+            <p className="mt-1 font-mono text-xs text-muted">
+              {isAr
+                ? `إجمالي الطلبات المسجلة في Firestore: ${submissions.length}`
+                : `Total Firestore submissions: ${submissions.length}`}
             </p>
-            <p className="mt-1 font-mono text-[0.68rem] text-olive">{t.ranges[range]}</p>
-          </div>
-        </FadeRise>
-      </div>
-
-      {/* Charts Grid */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <FadeRise delayMs={180}>
-          <div className="border border-hairline bg-surface-soft p-6">
-            <h3 className="text-sm font-medium text-ink">{t.visitsTrend}</h3>
-            <div className="mt-4">
-              <AnimatedLineChart data={[]} emptyLabel={t.connectionTitle} />
-            </div>
-          </div>
-        </FadeRise>
-
-        <FadeRise delayMs={220}>
-          <div className="border border-hairline bg-surface-soft p-6">
-            <h3 className="text-sm font-medium text-ink">{t.submissionsTrend}</h3>
-            <div className="mt-4">
-              <AnimatedBarChart data={submissionsByDay} emptyLabel={t.awaitingShort} />
-            </div>
-          </div>
-        </FadeRise>
-      </div>
-
-      {/* Traffic Sources + Top Pages + Devices + Geo */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <FadeRise delayMs={250}>
-          <div className="border border-hairline bg-surface-soft p-6">
-            <h3 className="text-sm font-medium text-ink">{t.trafficSources}</h3>
-            <div className="mt-4 divide-y divide-hairline">
-              {emptySources.map((src) => (
-                <div key={src.label} className="flex items-center justify-between py-2.5 text-xs">
-                  <span className="font-medium text-ink" dir="ltr">
-                    {src.label}
-                  </span>
-                  <span className="font-mono text-muted">{t.awaitingShort}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </FadeRise>
-
-        <div className="space-y-6">
-          <FadeRise delayMs={280}>
-            <div className="border border-hairline bg-surface-soft p-6">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium text-ink">{t.topPages}</h3>
-                <Globe className="h-4 w-4 text-muted" aria-hidden="true" />
-              </div>
-              <p className="mt-4 font-mono text-xs text-muted">{t.connectionTitle}</p>
-            </div>
-          </FadeRise>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FadeRise delayMs={310}>
-              <div className="border border-hairline bg-surface-soft p-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-medium text-ink">{t.devices}</h3>
-                  <Monitor className="h-4 w-4 text-muted" aria-hidden="true" />
-                </div>
-                <p className="mt-3 font-mono text-xs text-muted">{t.awaitingShort}</p>
-              </div>
-            </FadeRise>
-
-            <FadeRise delayMs={340}>
-              <div className="border border-hairline bg-surface-soft p-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-medium text-ink">{t.geo}</h3>
-                  <Globe className="h-4 w-4 text-muted" aria-hidden="true" />
-                </div>
-                <p className="mt-3 font-mono text-xs text-muted">{t.awaitingShort}</p>
-              </div>
-            </FadeRise>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* Main Analytics Dashboard Grid (Matching Reference Layout with MADAREC Palette) */}
+      {!loading && report && (
+        <>
+          {/* Row 1: 4 Summary KPI Cards */}
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                label: isAr ? "المستخدمون النشطون" : "Active Users",
+                val: report.summary.activeUsers,
+                icon: Users,
+              },
+              {
+                label: isAr ? "المستخدمون الجدد" : "New Users",
+                val: report.summary.newUsers,
+                icon: Users,
+              },
+              {
+                label: isAr ? "الجلسات" : "Sessions",
+                val: report.summary.sessions,
+                icon: Activity,
+              },
+              {
+                label: isAr ? "مشاهدات الصفحات" : "Page Views",
+                val: report.summary.pageViews,
+                icon: Eye,
+              },
+            ].map((kpi, idx) => {
+              const Icon = kpi.icon;
+              return (
+                <FadeRise key={kpi.label} delayMs={idx * 50}>
+                  <div className="rounded-xl border border-on-band/10 bg-band p-5 text-on-band transition-colors hover:border-olive/50">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-on-band/70">{kpi.label}</span>
+                      <Icon className="h-4 w-4 text-olive" />
+                    </div>
+                    <p className="mt-3 font-mono text-3xl font-medium text-on-band">
+                      <CountUpNumber value={kpi.val} />
+                    </p>
+                  </div>
+                </FadeRise>
+              );
+            })}
+          </div>
+
+          {/* Row 2: Main Trend Curve (8 cols) + Top Sources Donut (4 cols) */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <FadeRise delayMs={120} className="lg:col-span-8">
+              <div className="h-full rounded-xl border border-on-band/10 bg-band p-6 text-on-band">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-medium text-on-band">{t.visitsTrend}</h3>
+                  <span className="font-mono text-xs text-olive">{t.ranges[range]}</span>
+                </div>
+                <div className="mt-5">
+                  <AnimatedLineChart
+                    data={report.dailyTrend.map((d) => ({
+                      label: d.label,
+                      value: d.sessions,
+                    }))}
+                    emptyLabel={isAr ? "لا توجد زيارات مسجلة في هذه الفترة" : "No sessions in this range"}
+                  />
+                </div>
+              </div>
+            </FadeRise>
+
+            <FadeRise delayMs={160} className="lg:col-span-4">
+              <div className="h-full rounded-xl border border-on-band/10 bg-band p-6 text-on-band">
+                <h3 className="text-sm font-medium text-on-band">{t.trafficSources}</h3>
+                {channels.length === 0 ? (
+                  <p className="mt-8 text-center font-mono text-xs text-on-band/60">
+                    {isAr ? "لا توجد بيانات مصادر بعد" : "No channel data yet"}
+                  </p>
+                ) : (
+                  <div className="mt-5 flex flex-col items-center gap-5">
+                    <svg viewBox="0 0 120 120" className="h-36 w-36 -rotate-90">
+                      {channels.slice(0, 5).map((ch, idx) => {
+                        const pct = totalSessions > 0 ? (ch.sessions / totalSessions) * 100 : 0;
+                        const radius = 44;
+                        const circ = 2 * Math.PI * radius;
+                        const dash = (pct / 100) * circ;
+                        const offset = -((cumulativePct / 100) * circ);
+                        cumulativePct += pct;
+                        return (
+                          <circle
+                            key={ch.channel}
+                            cx="60"
+                            cy="60"
+                            r={radius}
+                            fill="transparent"
+                            stroke={DONUT_COLORS[idx % DONUT_COLORS.length]}
+                            strokeWidth="14"
+                            strokeDasharray={`${dash} ${circ - dash}`}
+                            strokeDashoffset={offset}
+                          />
+                        );
+                      })}
+                    </svg>
+                    <div className="w-full space-y-2 text-xs">
+                      {channels.slice(0, 5).map((ch, idx) => (
+                        <div key={ch.channel} className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2 truncate text-on-band/85">
+                            <span
+                              className="h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: DONUT_COLORS[idx % DONUT_COLORS.length] }}
+                            />
+                            <span className="truncate">{ch.channel}</span>
+                          </span>
+                          <span className="font-mono text-olive">{ch.sharePct}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </FadeRise>
+          </div>
+
+          {/* Row 3: Top Pages + Tracked Events + Devices & Locations */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <FadeRise delayMs={200} className="lg:col-span-5">
+              <div className="h-full rounded-xl border border-hairline bg-surface-soft p-6">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-medium text-ink">{t.topPages}</h3>
+                  <Globe className="h-4 w-4 text-olive" />
+                </div>
+                {report.topPages.length === 0 ? (
+                  <p className="mt-6 text-xs text-muted">
+                    {isAr ? "لا توجد مشاهدات مسجلة" : "No page views recorded"}
+                  </p>
+                ) : (
+                  <div className="mt-4 space-y-3">
+                    {report.topPages.map((pg) => (
+                      <div key={pg.path} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="truncate font-mono text-ink" dir="ltr">
+                            {pg.path}
+                          </span>
+                          <span className="font-mono text-muted">{pg.pageViews}</span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg">
+                          <div
+                            className="h-full bg-olive transition-all duration-700"
+                            style={{ width: `${Math.max(6, Math.round((pg.pageViews / maxPageViews) * 100))}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </FadeRise>
+
+            <FadeRise delayMs={240} className="lg:col-span-4">
+              <div className="h-full rounded-xl border border-hairline bg-surface-soft p-6">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-medium text-ink">{t.conversions}</h3>
+                  <MousePointerClick className="h-4 w-4 text-olive" />
+                </div>
+                <div className="mt-4 divide-y divide-hairline text-xs">
+                  {(
+                    [
+                      { key: "whatsapp_click", label: t.whatsappClicks },
+                      { key: "phone_click", label: t.callClicks },
+                      { key: "email_click", label: isAr ? "نقرات البريد" : "Email Clicks" },
+                      { key: "contact_form_submit", label: t.formSubmits },
+                      { key: "main_cta_click", label: isAr ? "نقرات CTA الرئيسية" : "Main CTA Clicks" },
+                    ] as const
+                  ).map((ev) => (
+                    <div key={ev.key} className="flex items-center justify-between py-2.5">
+                      <span className="text-ink-body">{ev.label}</span>
+                      <span className="font-mono font-medium text-ink">
+                        <CountUpNumber value={report.events[ev.key]} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </FadeRise>
+
+            <FadeRise delayMs={280} className="lg:col-span-3">
+              <div className="flex h-full flex-col gap-4">
+                <div className="rounded-xl border border-hairline bg-surface-soft p-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-medium text-ink">{t.devices}</h3>
+                    <Monitor className="h-4 w-4 text-olive" />
+                  </div>
+                  <div className="mt-3 space-y-2 text-xs">
+                    {report.devices.length === 0 ? (
+                      <p className="text-muted">—</p>
+                    ) : (
+                      report.devices.map((d) => (
+                        <div key={d.device} className="flex items-center justify-between">
+                          <span className="capitalize text-ink-body">{d.device}</span>
+                          <span className="font-mono text-ink">{d.activeUsers}</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex-1 rounded-xl border border-hairline bg-surface-soft p-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-medium text-ink">{t.geo}</h3>
+                    <MapPin className="h-4 w-4 text-olive" />
+                  </div>
+                  <div className="mt-3 space-y-2 text-xs">
+                    {report.locations.length === 0 ? (
+                      <p className="text-muted">—</p>
+                    ) : (
+                      report.locations.slice(0, 5).map((loc, idx) => (
+                        <div key={`${loc.country}-${loc.city}-${idx}`} className="flex items-center justify-between gap-2">
+                          <span className="truncate text-ink-body">
+                            {loc.city !== "(not set)" ? `${loc.city}, ${loc.country}` : loc.country}
+                          </span>
+                          <span className="font-mono text-ink">{loc.activeUsers}</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </FadeRise>
+          </div>
+        </>
+      )}
     </div>
   );
 }

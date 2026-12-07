@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import type { ContactSubmission, SiteData } from "@/types/cms";
+import type { Ga4DashboardReport } from "@/lib/analyticsTypes";
 import { adminCopy, type AdminLocale } from "./adminI18n";
 import { CountUpNumber, FadeRise } from "./AdminMotion";
 
@@ -18,6 +19,7 @@ interface AdminOverviewViewProps {
   locale: AdminLocale;
   data: SiteData;
   submissions: ContactSubmission[];
+  ga4Report?: Ga4DashboardReport | null;
   saving: boolean;
   onSyncFirestore: () => void;
   onOpenSubmissions: () => void;
@@ -28,6 +30,7 @@ export function AdminOverviewView({
   locale,
   data,
   submissions,
+  ga4Report,
   saving,
   onSyncFirestore,
   onOpenSubmissions,
@@ -35,39 +38,43 @@ export function AdminOverviewView({
 }: AdminOverviewViewProps) {
   const t = adminCopy[locale].overview;
   const newCount = submissions.filter((s) => s.status === "new").length;
+  const hasGa4 = Boolean(ga4Report);
+  const clicksTotal = ga4Report
+    ? ga4Report.events.whatsapp_click + ga4Report.events.phone_click
+    : null;
 
   const kpiCards = [
     {
       id: "visits",
       label: t.totalVisits,
-      value: null as number | null,
-      badge: t.awaitingGa4,
+      value: ga4Report ? ga4Report.summary.sessions : null,
+      badge: hasGa4 ? "GA4 · 30d" : t.awaitingGa4,
       icon: Globe,
-      isLive: false,
+      isLive: hasGa4,
     },
     {
       id: "visitors",
       label: t.visitors,
-      value: null as number | null,
-      badge: t.awaitingGa4,
+      value: ga4Report ? ga4Report.summary.activeUsers : null,
+      badge: hasGa4 ? "GA4 · 30d" : t.awaitingGa4,
       icon: Users,
-      isLive: false,
+      isLive: hasGa4,
     },
     {
       id: "sessions",
       label: t.sessions,
-      value: null as number | null,
-      badge: t.awaitingGa4,
+      value: ga4Report ? ga4Report.summary.sessions : null,
+      badge: hasGa4 ? "GA4 · 30d" : t.awaitingGa4,
       icon: Activity,
-      isLive: false,
+      isLive: hasGa4,
     },
     {
       id: "pageviews",
       label: t.pageViews,
-      value: null as number | null,
-      badge: t.awaitingGa4,
+      value: ga4Report ? ga4Report.summary.pageViews : null,
+      badge: hasGa4 ? "GA4 · 30d" : t.awaitingGa4,
       icon: Eye,
-      isLive: false,
+      isLive: hasGa4,
     },
     {
       id: "requests",
@@ -80,10 +87,10 @@ export function AdminOverviewView({
     {
       id: "clicks",
       label: t.whatsappAndCalls,
-      value: null as number | null,
-      badge: t.awaitingGa4,
+      value: clicksTotal,
+      badge: hasGa4 ? "GA4 · 30d" : t.awaitingGa4,
       icon: PhoneCall,
-      isLive: false,
+      isLive: hasGa4,
     },
   ];
 

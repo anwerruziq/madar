@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@google-analytics/data": "^7.3.0",
     "@types/nodemailer": "^8.0.2",
     "firebase": "^11.10.0",
     "gsap": "^3.15.1",
