@@ -1,27 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import type { Locale } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
+import { captureUtmParams, trackEvent } from "@/lib/analytics";
 
 const CONSENT_KEY = "madarec_cookie_consent";
+const DEFAULT_GTM_ID = "GTM-P8LBMVT4";
+const DEFAULT_GA4_ID = "G-KFXFPNE6C8";
 
 interface TrackingScriptsProps {
   locale: Locale;
 }
 
-export function TrackingScripts({ locale }: TrackingScriptsProps) {
-  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  const tiktokPixelId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
-  const snapPixelId = process.env.NEXT_PUBLIC_SNAPCHAT_PIXEL_ID;
+function RouteAnalyticsWatcher({
+  locale,
+  consentGranted,
+  gtmActive,
+}: {
+  locale: Locale;
+  consentGranted: boolean;
+  gtmActive: boolean;
+}) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const lastTrackedRef = useRef<string>("");
 
-  const hasAnyTracker = Boolean(ga4Id || gtmId || metaPixelId || tiktokPixelId || snapPixelId);
+  useEffect(() => {
+    captureUtmParams();
+  }, [pathname, searchParams]);
+
+  useEffect(() => {
+    if (!consentGranted || typeof window === "undefined") return;
+    window.__madarecGtmActive = gtmActive;
+
+    const searchStr = searchParams?.toString() ?? "";
+    const routeKey = `${pathname}?${searchStr}`;
+    if (lastTrackedRef.current === routeKey) return;
+    lastTrackedRef.current = routeKey;
+
+    trackEvent("page_view", {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+      locale,
+    });
+  }, [consentGranted, gtmActive, pathname, searchParams, locale]);
+
+  return null;
+}
+
+export function TrackingScripts({ locale }: TrackingScriptsProps) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID;
+  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim() || DEFAULT_GA4_ID;
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+  const tiktokPixelId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID?.trim();
+  const snapPixelId = process.env.NEXT_PUBLIC_SNAPCHAT_PIXEL_ID?.trim();
+
+  // Manage GA4 inside GTM when GTM is configured to prevent double-loading GA4.
+  const useDirectGa4Fallback = !gtmId && Boolean(ga4Id);
+  const hasAnyTracker = Boolean(gtmId || ga4Id || metaPixelId || tiktokPixelId || snapPixelId);
   const [consent, setConsent] = useState<"unknown" | "granted" | "denied">("unknown");
 
   useEffect(() => {
+    captureUtmParams();
     if (!hasAnyTracker || typeof window === "undefined") return;
     const saved = window.localStorage.getItem(CONSENT_KEY);
     if (saved === "granted" || saved === "denied") {
@@ -46,22 +90,30 @@ export function TrackingScripts({ locale }: TrackingScriptsProps) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <RouteAnalyticsWatcher
+          locale={locale}
+          consentGranted={consent === "granted"}
+          gtmActive={Boolean(gtmId)}
+        />
+      </Suspense>
+
       {consent === "granted" && (
         <>
           {gtmId && (
             <Script id="madarec-gtm" strategy="afterInteractive">
-              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+              {`window.__madarecGtmActive=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});(function(w,d,s,l,i){var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
             </Script>
           )}
 
-          {ga4Id && (
+          {useDirectGa4Fallback && ga4Id && (
             <>
               <Script
                 src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
                 strategy="afterInteractive"
               />
               <Script id="madarec-ga4" strategy="afterInteractive">
-                {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`}
+                {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}',{send_page_view:false});`}
               </Script>
             </>
           )}
