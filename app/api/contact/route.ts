@@ -4,7 +4,7 @@ import { contactSubmissionSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-const DEFAULT_OFFICIAL_RECIPIENT = "madar.e.c@hotmail.com";
+const DEFAULT_OFFICIAL_RECIPIENT = "anwerruziq69@gmail.com";
 const IDEMPOTENCY_TTL_MS = 5 * 60 * 1000;
 const recentSubmissions = new Map<string, number>();
 
