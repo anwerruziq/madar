@@ -168,7 +168,26 @@ export async function POST(request: Request) {
     const smtpPass = process.env.SMTP_PASS?.trim();
     const smtpFrom = process.env.SMTP_FROM?.trim() || smtpUser;
 
+    const firestoreId =
+      typeof body.firestoreId === "string" && body.firestoreId.trim().length > 0
+        ? body.firestoreId.trim()
+        : undefined;
+
     if (!resendApiKey && !(smtpHost && smtpUser && smtpPass)) {
+      console.warn(
+        "Email service credentials are not configured (set SMTP_HOST/SMTP_USER/SMTP_PASS or RESEND_API_KEY)."
+      );
+      if (firestoreId) {
+        return NextResponse.json(
+          {
+            ok: true,
+            emailSent: false,
+            reason: "EMAIL_SERVICE_NOT_CONFIGURED",
+            firestoreId,
+          },
+          { status: 200 }
+        );
+      }
       return NextResponse.json(
         {
           error: "EMAIL_SERVICE_NOT_CONFIGURED",
@@ -184,10 +203,6 @@ export async function POST(request: Request) {
       typeof body.createdAt === "string" && body.createdAt.trim().length > 0
         ? body.createdAt.trim()
         : new Date().toISOString();
-    const firestoreId =
-      typeof body.firestoreId === "string" && body.firestoreId.trim().length > 0
-        ? body.firestoreId.trim()
-        : undefined;
 
     const { subject, text, html } = buildEmailContent({
       fullName: parsed.data.fullName,
