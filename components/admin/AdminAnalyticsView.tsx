@@ -407,6 +407,68 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
             </FadeRise>
           </div>
 
+          <FadeRise delayMs={300}>
+            <div className="rounded-xl border border-hairline bg-surface-soft p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+                <h3 className="text-sm font-medium text-ink">
+                  {isAr ? "إحصائيات المنصات (GA4 + Firestore)" : "Platform Breakdown (GA4 + Firestore)"}
+                </h3>
+                <span className="font-mono text-xs text-muted">
+                  {isAr ? "المستخدمون · الجلسات · الطلبات · التحويل" : "Users · Sessions · Leads · Conv."}
+                </span>
+              </div>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full border-collapse text-start text-xs">
+                  <thead>
+                    <tr className="border-b border-hairline font-mono text-[0.7rem] text-muted">
+                      <th className="px-3 py-2 text-start">{isAr ? "المنصة" : "Platform"}</th>
+                      <th className="px-3 py-2 text-start">{isAr ? "المستخدمون" : "Users"}</th>
+                      <th className="px-3 py-2 text-start">{isAr ? "الجلسات" : "Sessions"}</th>
+                      <th className="px-3 py-2 text-start">{isAr ? "الطلبات" : "Leads"}</th>
+                      <th className="px-3 py-2 text-start">{isAr ? "معدل التحويل" : "Conv. Rate"}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-hairline">
+                    {[
+                      "Facebook",
+                      "Instagram",
+                      "WhatsApp",
+                      "TikTok",
+                      "Snapchat",
+                      "LinkedIn",
+                      "YouTube",
+                      "Telegram",
+                      "X",
+                      "Google Search",
+                      "Google Ads",
+                      "Direct",
+                      "Referral",
+                    ].map((platform) => {
+                      const matching = (report.campaigns ?? []).filter(
+                        (c) => c.platform.toLowerCase() === platform.toLowerCase()
+                      );
+                      const users = matching.reduce((sum, c) => sum + c.activeUsers, 0);
+                      const sessions = matching.reduce((sum, c) => sum + c.sessions, 0);
+                      const leads = submissions.filter(
+                        (s) => s.attribution?.platform?.toLowerCase() === platform.toLowerCase()
+                      ).length;
+                      const convRate = sessions > 0 ? ((leads / sessions) * 100).toFixed(1) : "0.0";
+                      return (
+                        <tr key={platform} className="hover:bg-bg/40">
+                          <td className="px-3 py-2 font-medium text-ink">{platform}</td>
+                          <td className="px-3 py-2 font-mono text-ink">{users}</td>
+                          <td className="px-3 py-2 font-mono text-ink">{sessions}</td>
+                          <td className="px-3 py-2 font-mono font-medium text-olive">{leads}</td>
+                          <td className="px-3 py-2 font-mono text-muted">{convRate}%</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </FadeRise>
+
           <FadeRise delayMs={320}>
             <div className="rounded-xl border border-hairline bg-surface-soft p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">

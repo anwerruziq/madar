@@ -14,6 +14,7 @@ import type { ContactSubmission, SiteData } from "@/types/cms";
 import type { Ga4DashboardReport } from "@/lib/analyticsTypes";
 import { adminCopy, type AdminLocale } from "./adminI18n";
 import { CountUpNumber, FadeRise } from "./AdminMotion";
+import { AdminAnalyticsView } from "./AdminAnalyticsView";
 
 interface AdminOverviewViewProps {
   locale: AdminLocale;
@@ -259,6 +260,8 @@ export function AdminOverviewView({
           )}
         </div>
       </FadeRise>
+
+      <AdminAnalyticsView locale={locale} submissions={submissions} />
     </div>
   );
 }
