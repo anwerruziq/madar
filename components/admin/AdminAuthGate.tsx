@@ -173,13 +173,13 @@ export function AdminAuthGate() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full border border-hairline bg-bg py-2.5 pe-10 ps-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+                  className="w-full border border-hairline bg-bg py-2.5 pl-3.5 pr-10 text-sm text-ink focus:border-ink focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                  className="absolute inset-y-0 end-0 flex items-center px-3 text-muted transition-colors hover:text-ink"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-muted transition-colors hover:text-ink"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
