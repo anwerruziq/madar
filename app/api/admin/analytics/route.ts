@@ -8,7 +8,7 @@ import type {
 
 export const runtime = "nodejs";
 
-const VALID_RANGES = new Set<AnalyticsRange>(["today", "7d", "30d", "90d"]);
+const VALID_RANGES = new Set<AnalyticsRange>(["today", "7d", "30d", "90d", "custom"]);
 const TRACKED_EVENTS = [
   "whatsapp_click",
   "phone_click",
@@ -164,7 +164,17 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const rawRange = (searchParams.get("range") || "30d") as AnalyticsRange;
   const range: AnalyticsRange = VALID_RANGES.has(rawRange) ? rawRange : "30d";
-  const dateRange = getDateRange(range);
+  const startDateParam = searchParams.get("startDate")?.trim();
+  const endDateParam = searchParams.get("endDate")?.trim();
+  const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+  const dateRange =
+    range === "custom" &&
+    startDateParam &&
+    endDateParam &&
+    dateRegex.test(startDateParam) &&
+    dateRegex.test(endDateParam)
+      ? { startDate: startDateParam, endDate: endDateParam }
+      : getDateRange(range === "custom" ? "30d" : range);
   const property = propertyId.startsWith("properties/")
     ? propertyId
     : `properties/${propertyId}`;
@@ -180,6 +190,7 @@ export async function GET(request: Request) {
       [devicesRes],
       [geoRes],
       [eventsRes],
+      [campaignRes],
     ] = await Promise.all([
       client.runReport({
         property,
@@ -244,6 +255,18 @@ export async function GET(request: Request) {
             inListFilter: { values: [...TRACKED_EVENTS] },
           },
         },
+      }),
+      client.runReport({
+        property,
+        dateRanges: [dateRange],
+        dimensions: [
+          { name: "sessionCampaignName" },
+          { name: "sessionSource" },
+          { name: "sessionMedium" },
+        ],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+        limit: 15,
       }),
     ]);
 
@@ -319,6 +342,38 @@ export async function GET(request: Request) {
       }
     }
 
+    const campaigns = (campaignRes.rows ?? [])
+      .map((row) => {
+        const campaign = row.dimensionValues?.[0]?.value ?? "(not set)";
+        const source = row.dimensionValues?.[1]?.value ?? "(direct)";
+        const medium = row.dimensionValues?.[2]?.value ?? "(none)";
+        const s = source.toLowerCase();
+        const m = medium.toLowerCase();
+        let platform = source;
+        if (s.includes("facebook") || s === "fb") platform = "Facebook";
+        else if (s.includes("instagram") || s === "ig") platform = "Instagram";
+        else if (s.includes("whatsapp")) platform = "WhatsApp";
+        else if (s.includes("tiktok")) platform = "TikTok";
+        else if (s.includes("snapchat")) platform = "Snapchat";
+        else if (s.includes("linkedin")) platform = "LinkedIn";
+        else if (s.includes("youtube")) platform = "YouTube";
+        else if (s.includes("telegram")) platform = "Telegram";
+        else if (s === "x" || s.includes("twitter") || s === "t.co") platform = "X";
+        else if (s.includes("google") && (m.includes("cpc") || m.includes("ppc"))) platform = "Google Ads";
+        else if (s.includes("google")) platform = "Google Search";
+        else if (s.includes("bing")) platform = "Bing";
+        else if (s === "(direct)") platform = "Direct";
+        return {
+          campaign,
+          source,
+          medium,
+          platform,
+          activeUsers: numVal(row.metricValues?.[0]?.value),
+          sessions: numVal(row.metricValues?.[1]?.value),
+        };
+      })
+      .filter((c) => c.sessions > 0 || c.activeUsers > 0);
+
     const report: Ga4DashboardReport = {
       range,
       generatedAt: new Date().toISOString(),
@@ -328,6 +383,7 @@ export async function GET(request: Request) {
       topPages,
       devices,
       locations,
+      campaigns,
       events,
     };
 

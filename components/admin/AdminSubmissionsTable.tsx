@@ -127,6 +127,10 @@ export function AdminSubmissionsTable({
                                 {sub.email}
                               </div>
                             )}
+                            <div className="mt-1 inline-flex items-center gap-1 border border-hairline bg-bg px-1.5 py-0.5 font-mono text-[0.65rem] text-olive">
+                              <span>{sub.attribution?.platform || (locale === "ar" ? "غير معروف" : "Unknown")}</span>
+                              {sub.attribution?.campaign && <span>· {sub.attribution.campaign}</span>}
+                            </div>
                           </td>
                           <td className="px-4 py-3.5 font-mono text-ink" dir="ltr">
                             {sub.phone}

@@ -256,6 +256,24 @@ export interface SiteData {
   seo: SeoSettings;
 }
 
+export interface SubmissionAttribution {
+  platform?: string;
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  content?: string;
+  term?: string;
+  landingPage?: string;
+  submissionPage?: string;
+  referrer?: string;
+  gclid?: string;
+  fbclid?: string;
+  ttclid?: string;
+  scCid?: string;
+  firstTouchSource?: string;
+  firstTouchCampaign?: string;
+}
+
 export interface ContactSubmission {
   id?: string;
   phone: string;
@@ -268,4 +286,5 @@ export interface ContactSubmission {
   projectDescription?: string;
   fullName?: string;
   email?: string;
+  attribution?: SubmissionAttribution;
 }

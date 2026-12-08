@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { BoxIcon } from "@/components/ui/BoxIcon";
 import type { ContactInfo, Locale, SectionCopy, ServiceItem } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, getAttributionForSubmission } from "@/lib/analytics";
 import { CONTACT_SERVICE_OPTIONS, contactSubmissionSchema } from "@/lib/validation";
 import { investmentAdvisoryItems } from "@/lib/data/serviceCatalog";
 import { submitContactInquiry } from "@/lib/firebase/firestore";
@@ -101,6 +101,7 @@ export function ContactSection({
     }
 
     try {
+      const attribution = getAttributionForSubmission();
       const result = await submitContactInquiry(
         {
           fullName: parsed.data.fullName,
@@ -110,6 +111,7 @@ export function ContactSection({
           projectLocation: parsed.data.projectLocation,
           projectDescription: parsed.data.projectDescription,
           locale,
+          ...(Object.keys(attribution).length > 0 ? { attribution } : {}),
         },
         { idempotencyKey: idempotencyKeyRef.current }
       );
@@ -123,6 +125,9 @@ export function ContactSection({
       trackEvent("contact_form_submit", {
         service: parsed.data.service,
         location: parsed.data.projectLocation,
+      });
+      trackEvent("contact_complete", {
+        service: parsed.data.service,
       });
       idempotencyKeyRef.current = null;
       setFullName("");

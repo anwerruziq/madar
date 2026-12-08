@@ -406,6 +406,61 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
               </div>
             </FadeRise>
           </div>
+
+          <FadeRise delayMs={320}>
+            <div className="rounded-xl border border-hairline bg-surface-soft p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+                <h3 className="text-sm font-medium text-ink">
+                  {isAr ? "أداء الحملات ومصادر الزيارات (GA4 + Firestore)" : "Campaign & Source Attribution (GA4 + Firestore)"}
+                </h3>
+                <span className="font-mono text-xs text-muted">
+                  {isAr ? `إجمالي الطلبات: ${submissions.length}` : `Total Leads: ${submissions.length}`}
+                </span>
+              </div>
+              {(!report.campaigns || report.campaigns.length === 0) ? (
+                <p className="py-6 text-center text-xs text-muted">
+                  {isAr ? "لا توجد بيانات حملات مسجلة في GA4 لهذه الفترة." : "No GA4 campaign data recorded for this period."}
+                </p>
+              ) : (
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full border-collapse text-start text-xs">
+                    <thead>
+                      <tr className="border-b border-hairline font-mono text-[0.7rem] text-muted">
+                        <th className="px-3 py-2 text-start">{isAr ? "الحملة" : "Campaign"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "المنصة" : "Platform"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "المصدر" : "Source"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "المستخدمون" : "Users"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "الجلسات" : "Sessions"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "الطلبات" : "Leads"}</th>
+                        <th className="px-3 py-2 text-start">{isAr ? "معدل التحويل" : "Conv. Rate"}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-hairline">
+                      {report.campaigns.map((c, idx) => {
+                        const leads = submissions.filter(
+                          (s) =>
+                            (c.campaign !== "(not set)" && s.attribution?.campaign === c.campaign) ||
+                            (s.attribution?.platform && s.attribution.platform.toLowerCase() === c.platform.toLowerCase())
+                        ).length;
+                        const convRate = c.sessions > 0 ? ((leads / c.sessions) * 100).toFixed(1) : "0.0";
+                        return (
+                          <tr key={`${c.campaign}-${c.source}-${idx}`} className="hover:bg-bg/40">
+                            <td className="px-3 py-2.5 font-medium text-ink">{c.campaign}</td>
+                            <td className="px-3 py-2.5 text-olive">{c.platform}</td>
+                            <td className="px-3 py-2.5 font-mono text-muted" dir="ltr">{c.source} / {c.medium}</td>
+                            <td className="px-3 py-2.5 font-mono text-ink">{c.activeUsers}</td>
+                            <td className="px-3 py-2.5 font-mono text-ink">{c.sessions}</td>
+                            <td className="px-3 py-2.5 font-mono font-medium text-ink">{leads}</td>
+                            <td className="px-3 py-2.5 font-mono text-olive">{convRate}%</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </FadeRise>
         </>
       )}
     </div>

@@ -120,6 +120,7 @@ export const adminCopy = {
         "7d": "آخر 7 أيام",
         "30d": "آخر 30 يومًا",
         "90d": "آخر 90 يومًا",
+        custom: "مخصص",
       },
       connectionTitle: "بانتظار ربط بيانات التحليلات (GA4 Data API)",
       connectionDesc:
@@ -277,6 +278,7 @@ export const adminCopy = {
         "7d": "Last 7 Days",
         "30d": "Last 30 Days",
         "90d": "Last 90 Days",
+        custom: "Custom",
       },
       connectionTitle: "Awaiting Analytics Data Connection (GA4 Data API)",
       connectionDesc:
