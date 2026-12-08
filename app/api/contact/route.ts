@@ -55,6 +55,7 @@ function buildEmailContent(params: {
   firestoreId?: string;
 }) {
   const formattedTime = formatRiyadhTimestamp(params.submittedAt);
+  const adminUrl = "https://admin.madarec.com";
   const subject = `MADAREC — طلب خدمة جديد | New Service Request (${params.service})`;
 
   const text = [
@@ -69,6 +70,7 @@ function buildEmailContent(params: {
     `تاريخ ووقت الإرسال / Submission Date & Time: ${formattedTime}`,
     `اللغة / Language: ${params.locale === "ar" ? "العربية (ar)" : "English (en)"}`,
     params.firestoreId ? `Firestore ID: ${params.firestoreId}` : "",
+    `مراجعة الطلب في لوحة التحكم / Review in Admin Dashboard: ${adminUrl}`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -118,6 +120,11 @@ function buildEmailContent(params: {
             : ""
         }
       </table>
+      <div style="margin-top: 20px; text-align: center;">
+        <a href="${adminUrl}" style="display: inline-block; background: #1f2421; color: #faf9f6; text-decoration: none; padding: 10px 20px; font-size: 13px; font-weight: bold;">
+          مراجعة الطلب في لوحة التحكم / Review in Admin Dashboard
+        </a>
+      </div>
     </div>
   `;
 

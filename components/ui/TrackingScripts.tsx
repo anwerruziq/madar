@@ -77,17 +77,19 @@ export function TrackingScripts({ locale }: TrackingScriptsProps) {
     if (typeof window === "undefined") return;
     if (consent === "granted" || consent === "denied") {
       window.dataLayer = window.dataLayer || [];
+      window.gtag =
+        window.gtag ||
+        function gtag() {
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer?.push(arguments as unknown as Record<string, unknown>);
+        };
       const state = consent === "granted" ? "granted" : "denied";
-      window.dataLayer.push([
-        "consent",
-        "update",
-        {
-          analytics_storage: state,
-          ad_storage: state,
-          ad_user_data: state,
-          ad_personalization: state,
-        },
-      ] as unknown as Record<string, unknown>);
+      window.gtag("consent", "update", {
+        analytics_storage: state,
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+      });
     }
   }, [consent]);
 
