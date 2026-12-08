@@ -453,15 +453,16 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                     <p className="truncate border-b border-hairline px-2.5 py-2 font-mono text-[0.7rem] text-muted" dir="ltr">
                       {userEmail}
                     </p>
-                    <Link
-                      href={`/${adminLocale}`}
+                    <a
+                      href="https://www.madarec.com"
                       target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setAccountMenuOpen(false)}
                       className="mt-1 flex items-center justify-between px-2.5 py-2 text-xs text-ink transition-colors hover:bg-bg"
                     >
                       <span>{t.previewSite}</span>
                       <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-                    </Link>
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
