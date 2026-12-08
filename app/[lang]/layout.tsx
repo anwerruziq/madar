@@ -75,6 +75,7 @@ export default async function BilingualLayout({
         <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
       </head>
       <body
+        suppressHydrationWarning
         style={{
           fontFamily:
             locale === "ar"

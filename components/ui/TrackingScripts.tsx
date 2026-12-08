@@ -162,7 +162,7 @@ export function TrackingScripts({ locale }: TrackingScriptsProps) {
         <aside
           role="dialog"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-col items-start justify-between gap-4 border border-hairline bg-bg/95 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center"
+          className="fixed inset-x-4 bottom-4 z-[100] mx-auto flex max-w-2xl flex-col items-start justify-between gap-4 border border-hairline bg-bg/95 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center"
         >
           <p className="text-xs leading-relaxed text-ink-body">{ui.message}</p>
           <div className="flex shrink-0 items-center gap-2">
