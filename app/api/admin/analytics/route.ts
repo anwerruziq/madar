@@ -333,7 +333,13 @@ export async function GET(request: Request) {
 
     return NextResponse.json(report, { status: 200 });
   } catch (err) {
-    console.error("GA4 Data API query failed:", err instanceof Error ? err.message : "Unknown error");
+    const gaErr = err as { message?: unknown; code?: unknown; status?: unknown; details?: unknown };
+    console.error("GA4 Data API query failed:", {
+      message: typeof gaErr?.message === "string" ? gaErr.message : "Unknown error",
+      code: gaErr?.code ?? null,
+      status: gaErr?.status ?? null,
+      details: typeof gaErr?.details === "string" ? gaErr.details : null,
+    });
     return NextResponse.json(
       { error: "GA4_QUERY_FAILED" },
       { status: 502 }
