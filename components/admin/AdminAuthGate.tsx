@@ -44,7 +44,7 @@ export function AdminAuthGate() {
     const existing = Number(window.localStorage.getItem(STORAGE_KEY) || "0");
     if (existing > 0 && Date.now() - existing >= SESSION_TIMEOUT_MS) {
       window.localStorage.removeItem(STORAGE_KEY);
-      setError("انتهت الجلسة بعد 5 دقائق من عدم النشاط. يرجى تسجيل الدخول مرة أخرى.");
+      setError("انتهت صلاحية الجلسة");
       void logoutAdmin();
       return;
     }
@@ -67,7 +67,7 @@ export function AdminAuthGate() {
       const last = Number(window.localStorage.getItem(STORAGE_KEY) || "0");
       if (last > 0 && Date.now() - last >= SESSION_TIMEOUT_MS) {
         window.localStorage.removeItem(STORAGE_KEY);
-        setError("انتهت الجلسة بعد 5 دقائق من عدم النشاط. يرجى تسجيل الدخول مرة أخرى.");
+        setError("انتهت صلاحية الجلسة");
         void logoutAdmin();
       }
     }, 15_000);
