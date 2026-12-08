@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Activity,
@@ -48,15 +48,15 @@ export function AdminOverviewView({
     : null;
 
   const ga4StatusBadge = () => {
-    if (hasGa4) return "GA4 · 30d";
+    if (hasGa4) return "GA4 آ· 30d";
     if (ga4Error === "ANALYTICS_NOT_CONFIGURED") {
-      return isAr ? "إعدادات الربط ناقصة" : "Config Missing";
+      return isAr ? "ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط±ط¨ط· ظ†ط§ظ‚طµط©" : "Config Missing";
     }
     if (ga4Error === "UNAUTHORIZED" || ga4Error === "INVALID_TOKEN" || ga4Error === "FORBIDDEN") {
-      return isAr ? "خطأ صلاحيات" : "Auth Error";
+      return isAr ? "ط®ط·ط£ طµظ„ط§ط­ظٹط§طھ" : "Auth Error";
     }
     if (ga4Error) {
-      return isAr ? "فشل الاتصال بـ GA4" : "GA4 Error";
+      return isAr ? "ظپط´ظ„ ط§ظ„ط§طھطµط§ظ„ ط¨ظ€ GA4" : "GA4 Error";
     }
     return t.awaitingGa4;
   };
@@ -119,39 +119,6 @@ export function AdminOverviewView({
     <div className="space-y-6">
       <AdminAnalyticsView locale={locale} submissions={submissions} />
 
-      {/* KPI Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {kpiCards.map((card, idx) => {
-          const Icon = card.icon;
-          return (
-            <FadeRise key={card.id} delayMs={idx * 55}>
-              <div className="group flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface-soft p-4 shadow-[0_1px_2px_rgba(41,45,50,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-olive/60 sm:p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-xs font-medium text-muted">{card.label}</span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-hairline bg-bg text-ink transition-colors group-hover:border-olive/40 group-hover:text-olive">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-baseline justify-between gap-3">
-                  <p className="font-mono text-3xl font-medium tracking-tight text-ink">
-                    {card.value !== null ? <CountUpNumber value={card.value} /> : "—"}
-                  </p>
-                  <span
-                    className={`inline-flex items-center border px-2 py-0.5 font-mono text-[0.68rem] ${
-                      card.isLive
-                        ? "border-olive/40 bg-olive/10 text-ink"
-                        : "border-hairline bg-bg text-muted"
-                    }`}
-                  >
-                    {card.badge}
-                  </span>
-                </div>
-              </div>
-            </FadeRise>
-          );
-        })}
-      </div>
 
       {/* CMS Summary & Firestore Sync */}
       <FadeRise delayMs={160}>
@@ -239,7 +206,7 @@ export function AdminOverviewView({
                       {sub.fullName || sub.phone}
                     </p>
                     <p className="mt-0.5 text-xs text-muted">
-                      {[sub.service, sub.projectLocation].filter(Boolean).join(" · ")}
+                      {[sub.service, sub.projectLocation].filter(Boolean).join(" آ· ")}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
