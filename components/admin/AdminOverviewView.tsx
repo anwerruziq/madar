@@ -117,13 +117,15 @@ export function AdminOverviewView({
 
   return (
     <div className="space-y-6">
+      <AdminAnalyticsView locale={locale} submissions={submissions} />
+
       {/* KPI Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {kpiCards.map((card, idx) => {
           const Icon = card.icon;
           return (
             <FadeRise key={card.id} delayMs={idx * 55}>
-              <div className="group flex h-full flex-col justify-between border border-hairline bg-surface-soft p-5 shadow-[0_1px_2px_rgba(41,45,50,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-olive/60">
+              <div className="group flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface-soft p-4 shadow-[0_1px_2px_rgba(41,45,50,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-olive/60 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-xs font-medium text-muted">{card.label}</span>
                   <span className="inline-flex h-9 w-9 items-center justify-center border border-hairline bg-bg text-ink transition-colors group-hover:border-olive/40 group-hover:text-olive">
@@ -260,8 +262,6 @@ export function AdminOverviewView({
           )}
         </div>
       </FadeRise>
-
-      <AdminAnalyticsView locale={locale} submissions={submissions} />
     </div>
   );
 }
