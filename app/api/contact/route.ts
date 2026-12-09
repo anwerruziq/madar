@@ -4,7 +4,7 @@ import { contactSubmissionSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-const DEFAULT_OFFICIAL_RECIPIENT = "anwerruziq69@gmail.com";
+const DEFAULT_OFFICIAL_RECIPIENT = "madar.e.c@hotmail.com";
 const IDEMPOTENCY_TTL_MS = 5 * 60 * 1000;
 const recentSubmissions = new Map<string, number>();
 
@@ -166,6 +166,13 @@ export async function POST(request: Request) {
     const smtpSecure = process.env.SMTP_SECURE !== "false";
     const smtpUser = process.env.SMTP_USER?.trim();
     const smtpPass = process.env.SMTP_PASS?.trim();
+    const smtpOAuthClientId = process.env.SMTP_OAUTH_CLIENT_ID?.trim();
+    const smtpOAuthClientSecret = process.env.SMTP_OAUTH_CLIENT_SECRET?.trim();
+    const smtpOAuthRefreshToken = process.env.SMTP_OAUTH_REFRESH_TOKEN?.trim();
+    const hasSmtpOAuth = Boolean(
+      smtpUser && smtpOAuthClientId && smtpOAuthClientSecret && smtpOAuthRefreshToken
+    );
+    const hasSmtpBasic = Boolean(smtpHost && smtpUser && smtpPass);
     const smtpFrom = process.env.SMTP_FROM?.trim() || smtpUser;
 
     const firestoreId =
@@ -173,7 +180,7 @@ export async function POST(request: Request) {
         ? body.firestoreId.trim()
         : undefined;
 
-    if (!resendApiKey && !(smtpHost && smtpUser && smtpPass)) {
+    if (!resendApiKey && !hasSmtpOAuth && !hasSmtpBasic) {
       console.warn(
         "Email service credentials are not configured (set SMTP_HOST/SMTP_USER/SMTP_PASS or RESEND_API_KEY)."
       );
@@ -242,7 +249,32 @@ export async function POST(request: Request) {
           { status: 502 }
         );
       }
-    } else if (smtpHost && smtpUser && smtpPass) {
+    } else if (hasSmtpOAuth && smtpUser) {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost || "smtp-mail.outlook.com",
+        port: Number.isFinite(smtpPort) && process.env.SMTP_PORT ? smtpPort : 587,
+        secure: false,
+        requireTLS: true,
+        auth: {
+          type: "OAuth2",
+          user: smtpUser,
+          clientId: smtpOAuthClientId,
+          clientSecret: smtpOAuthClientSecret,
+          refreshToken: smtpOAuthRefreshToken,
+          accessUrl:
+            process.env.SMTP_OAUTH_ACCESS_URL?.trim() ||
+            "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+        },
+      });
+
+      await transporter.sendMail({
+        from: smtpFrom || smtpUser,
+        to: toEmail,
+        subject,
+        text,
+        html,
+      });
+    } else if (hasSmtpBasic && smtpHost && smtpUser && smtpPass) {
       const transporter = nodemailer.createTransport({
         host: smtpHost,
         port: Number.isFinite(smtpPort) ? smtpPort : 465,
