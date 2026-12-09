@@ -139,6 +139,8 @@ export async function submitContactInquiry(
     const ref = await addDoc(collection(db, "contactSubmissions"), record);
     savedToFirestore = true;
     firestoreId = ref.id;
+  } else {
+    throw new Error("FIREBASE_NOT_CONFIGURED");
   }
 
   const res = await fetch("/api/contact", {
@@ -159,7 +161,9 @@ export async function submitContactInquiry(
     throw new Error(errBody.error || "EMAIL_DELIVERY_FAILED");
   }
 
-  return { savedToFirestore, emailSent: true, id: firestoreId };
+  const apiBody = (await res.json().catch(() => ({}))) as { emailSent?: boolean };
+
+  return { savedToFirestore, emailSent: apiBody.emailSent === true, id: firestoreId };
 }
 
 // --- Admin Write Operations (Require Authenticated Admin per Firestore Rules) ---

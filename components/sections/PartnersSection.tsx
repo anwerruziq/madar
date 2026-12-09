@@ -27,6 +27,11 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
     return Array.from({ length: repeatFactor }, () => list).flat();
   };
 
+  const resolvePartnerLogo = (logoUrl: string) =>
+    logoUrl === "/الشركاء/file_00000000319881fabf8e01194505b8e7.webp"
+      ? "/images/madar-logo.webp"
+      : logoUrl;
+
   const topSequence = buildSequence(topPartners);
   const bottomSequence = buildSequence(bottomPartners);
 
@@ -39,7 +44,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
       {partner.logoUrl ? (
         <div className="relative flex h-16 w-40 items-center justify-center sm:h-20 sm:w-48">
           <Image
-            src={partner.logoUrl}
+            src={resolvePartnerLogo(partner.logoUrl)}
             alt={isDuplicate ? "" : partner.name[locale]}
             fill
             loading="eager"

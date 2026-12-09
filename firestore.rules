@@ -82,7 +82,8 @@ service cloud.firestore {
           'projectDescription',
           'locale',
           'status',
-          'createdAt'
+          'createdAt',
+          'attribution'
         ])
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 2
@@ -110,8 +111,24 @@ service cloud.firestore {
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt is string
         && request.resource.data.createdAt.size() >= 20
-        && request.resource.data.createdAt.size() <= 40;
-      allow read, update, delete: if isAdmin();
+        && request.resource.data.createdAt.size() <= 40
+        && (
+          !('attribution' in request.resource.data) ||
+          (
+            request.resource.data.attribution is map &&
+            request.resource.data.attribution.keys().hasOnly([
+              'platform', 'source', 'medium', 'campaign', 'content', 'term',
+              'landingPage', 'submissionPage', 'referrer', 'gclid', 'fbclid',
+              'ttclid', 'scCid', 'firstTouchSource', 'firstTouchCampaign'
+            ])
+          )
+        );
+
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'reviewed', 'archived'];
+      allow delete: if isAdmin();
     }
   }
 }
