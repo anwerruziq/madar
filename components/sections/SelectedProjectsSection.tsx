@@ -105,7 +105,7 @@ export function SelectedProjectsSection({
                             src={project.coverImage}
                             alt={project.title[locale]}
                             fill
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             sizes="(min-width: 1200px) 660px, (min-width: 640px) 48vw, 94vw"
                             className="object-cover transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"

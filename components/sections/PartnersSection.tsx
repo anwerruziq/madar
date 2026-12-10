@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import type { Locale, PartnerItem, SectionCopy } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
@@ -7,6 +10,39 @@ interface PartnersSectionProps {
   locale: Locale;
   copy: SectionCopy;
   partners: PartnerItem[];
+}
+
+const FALLBACK_PARTNER_LOGO = "/images/madar-logo.webp";
+
+/**
+ * Renders a partner logo and falls back to the MADAREC mark if the stored
+ * image is missing or fails to load, so a single broken path can never show
+ * a broken image on the public site.
+ */
+function PartnerLogo({ src, alt }: { src: string; alt: string }) {
+  const [current, setCurrent] = useState(src);
+  const [prevSrc, setPrevSrc] = useState(src);
+
+  // Reset the resolved source when the underlying logo changes.
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setCurrent(src);
+  }
+
+  return (
+    <Image
+      src={current}
+      alt={alt}
+      fill
+      loading="lazy"
+      unoptimized
+      sizes="192px"
+      className="object-contain"
+      onError={() => {
+        if (current !== FALLBACK_PARTNER_LOGO) setCurrent(FALLBACK_PARTNER_LOGO);
+      }}
+    />
+  );
 }
 
 export function PartnersSection({ locale, copy, partners }: PartnersSectionProps) {
@@ -27,11 +63,6 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
     return Array.from({ length: repeatFactor }, () => list).flat();
   };
 
-  const resolvePartnerLogo = (logoUrl: string) =>
-    logoUrl === "/الشركاء/file_00000000319881fabf8e01194505b8e7.webp"
-      ? "/images/madar-logo.webp"
-      : logoUrl;
-
   const topSequence = buildSequence(topPartners);
   const bottomSequence = buildSequence(bottomPartners);
 
@@ -43,15 +74,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
     >
       {partner.logoUrl ? (
         <div className="relative flex h-16 w-40 items-center justify-center sm:h-20 sm:w-48">
-          <Image
-            src={resolvePartnerLogo(partner.logoUrl)}
-            alt={isDuplicate ? "" : partner.name[locale]}
-            fill
-            loading="eager"
-            unoptimized
-            sizes="192px"
-            className="object-contain"
-          />
+          <PartnerLogo src={partner.logoUrl} alt={isDuplicate ? "" : partner.name[locale]} />
         </div>
       ) : (
         <span className="font-mono text-sm font-medium text-muted">{partner.name[locale]}</span>

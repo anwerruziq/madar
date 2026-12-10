@@ -8,6 +8,7 @@ export default function NotFound() {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" as="style" href={GOOGLE_FONTS_URL} />
         <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
       </head>
       <body className="min-h-screen bg-bg font-sans text-ink antialiased">

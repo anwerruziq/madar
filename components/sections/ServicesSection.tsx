@@ -133,7 +133,7 @@ export function ServicesSection({
                         src={currentService.imageUrl}
                         alt={currentService.title[locale]}
                         fill
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         sizes="360px"
                         className="object-cover transition-opacity duration-500"

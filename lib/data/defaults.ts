@@ -968,7 +968,7 @@ export const defaultSiteData: SiteData = {
     { id: "pt-3", order: 3, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000116c81fa889e7d0f505efa1d.webp", isPlaceholder: false, visible: true },
     { id: "pt-4", order: 4, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000016a08211879e25463a70aa2f.webp", isPlaceholder: false, visible: true },
     { id: "pt-5", order: 5, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000030e48211929d88817c2cf003.webp", isPlaceholder: false, visible: true },
-    { id: "pt-6", order: 6, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/شعار-شركة-المدار-للاستشارات-الهندسية.webp", isPlaceholder: false, visible: false },
+    { id: "pt-6", order: 6, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000319881fabf8e01194505b8e7.webp", isPlaceholder: false, visible: true },
     { id: "pt-7", order: 7, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000429881fabf5f75ba859c0dda.webp", isPlaceholder: false, visible: true },
     { id: "pt-8", order: 8, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_00000000479c81faa749be75145f4e52.webp", isPlaceholder: false, visible: true },
     { id: "pt-9", order: 9, name: { ar: "شريك وعميل للمدار", en: "MADAREC Client & Partner" }, logoUrl: "/الشركاء/file_0000000061808211aba0c59f03a21b95.webp", isPlaceholder: false, visible: true },

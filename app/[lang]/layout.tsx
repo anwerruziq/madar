@@ -72,6 +72,7 @@ export default async function BilingualLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" as="style" href={GOOGLE_FONTS_URL} />
         <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
       </head>
       <body

@@ -20,6 +20,14 @@ export function ImageUploadField({
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [previewFailed, setPreviewFailed] = useState(false);
+  const [prevValue, setPrevValue] = useState(value);
+
+  // Reset the broken-image flag whenever the stored URL changes.
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setPreviewFailed(false);
+  }
 
   const handleFile = async (file?: File) => {
     if (!file) return;
@@ -45,10 +53,15 @@ export function ImageUploadField({
       <label className="block text-xs font-medium text-ink">{label}</label>
 
       <div className="flex flex-col gap-3 border border-hairline bg-bg p-3 sm:flex-row sm:items-center">
-        {value ? (
+        {value && !previewFailed ? (
           <div className="relative h-20 w-28 shrink-0 overflow-hidden border border-hairline bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={value} alt={label} className="h-full w-full object-cover" />
+            <img
+              src={value}
+              alt={label}
+              className="h-full w-full object-cover"
+              onError={() => setPreviewFailed(true)}
+            />
             <button
               type="button"
               onClick={() => onChange("")}
@@ -59,8 +72,8 @@ export function ImageUploadField({
             </button>
           </div>
         ) : (
-          <div className="flex h-20 w-28 shrink-0 items-center justify-center border border-dashed border-hairline bg-surface text-[0.7rem] text-muted">
-            لا توجد صورة
+          <div className="flex h-20 w-28 shrink-0 items-center justify-center border border-dashed border-hairline bg-surface px-1 text-center text-[0.7rem] text-muted">
+            {value ? "تعذر تحميل الصورة" : "لا توجد صورة"}
           </div>
         )}
 
