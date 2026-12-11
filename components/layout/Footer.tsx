@@ -7,7 +7,6 @@ import { getUi } from "@/lib/i18n/ui";
 import { trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { MapModal } from "@/components/ui/MapModal";
-import { MadarecMark } from "@/components/layout/Header";
 import { BoxIcon } from "@/components/ui/BoxIcon";
 
 interface FooterProps {
@@ -28,58 +27,54 @@ export function Footer({ locale, data }: FooterProps) {
     { id: "about", label: ui.nav.about },
     { id: "services", label: ui.nav.services },
     { id: "projects", label: ui.nav.projects },
-    { id: "philosophy", label: data.sectionCopy.approachEyebrow[locale] },
-    { id: "insights", label: ui.nav.insights },
+    { id: "philosophy", label: ui.nav.insights },
     { id: "contact", label: ui.nav.contact },
   ];
 
   return (
-    <footer className="border-t border-on-band/20 text-on-band relative overflow-hidden">
-      {/* Architectural Background Image with Dark Overlay */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/image/31.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[58%_center] sm:object-[52%_center] lg:object-center"
-          priority
-        />
-        <div className="absolute inset-0 bg-[#343A3C]/20" />
-      </div>
+    <footer
+      className="relative overflow-hidden border-t border-on-band/20 bg-cover bg-center text-on-band"
+      style={{ backgroundImage: "url('/image/2.webp')" }}
+    >
+      {/* Charcoal Semi-Transparent Overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[#343A3C]/80 backdrop-blur-[1.5px]"
+      />
 
       <Container className="relative z-10">
-        {/* Minimal Three-Column Footer */}
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
-          {/* Column 1: Logo, Short Description, Office Location */}
-          <div data-gsap-reveal="true">
-            <a href="#home" className="inline-flex items-center gap-3 text-on-band">
-              <MadarecMark className="h-14 w-auto" />
+        {/* Compact Three-Column Footer */}
+        <div className="grid gap-10 py-12 md:grid-cols-12 md:gap-8 lg:gap-12 lg:py-14">
+          {/* Brand */}
+          <div data-gsap-reveal="true" className="md:col-span-5 lg:col-span-5">
+            <a href="#home" className="inline-flex items-center" aria-label="MADAREC">
+              <Image
+                src="/images/footer-logo.png"
+                alt="MADAREC Engineering Consultancy"
+                width={300}
+                height={126}
+                priority
+                className="h-14 w-auto max-w-[280px] object-contain sm:h-16 sm:max-w-[300px]"
+              />
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-on-band/80">
+            <p className="mt-4 max-w-md text-sm leading-[1.8] text-on-band/75">
               {data.sectionCopy.footerTagline[locale]}
             </p>
-            <button
-              type="button"
-              onClick={() => setMapOpen(true)}
-              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-on-band/60 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
-            >
-              <BoxIcon name="map" className="h-4 w-4 shrink-0 text-olive" />
-              <span>{data.contact.address[locale]}</span>
-            </button>
           </div>
 
-          {/* Column 2: Navigation Links to Homepage Sections */}
-          <div data-gsap-reveal="true" data-gsap-delay="70">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
-              {ui.footer.browse}
-            </p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-1">
+          {/* Navigation */}
+          <div
+            data-gsap-reveal="true"
+            data-gsap-delay="70"
+            className="md:col-span-3 lg:col-span-3 md:border-s md:border-on-band/15 md:ps-8"
+          >
+            <p className="font-mono text-xs text-olive">{ui.footer.browse}</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:grid-cols-1">
               {navLinks.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="group inline-flex text-on-band/80 transition-colors hover:text-on-band"
+                    className="group inline-flex text-on-band/75 transition-colors hover:text-on-band"
                   >
                     <span className="kaze-link-slide">
                       <span>{item.label}</span>
@@ -91,12 +86,14 @@ export function Footer({ locale, data }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 3: Email, Phone, WhatsApp, Office Location */}
-          <div data-gsap-reveal="true" data-gsap-delay="140">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
-              {ui.footer.contact}
-            </p>
-            <ul className="mt-5 space-y-3.5 text-base text-on-band/80">
+          {/* Contact */}
+          <div
+            data-gsap-reveal="true"
+            data-gsap-delay="140"
+            className="md:col-span-4 lg:col-span-4 md:border-s md:border-on-band/15 md:ps-8"
+          >
+            <p className="font-mono text-xs text-olive">{ui.footer.contact}</p>
+            <ul className="mt-4 space-y-3 text-sm text-on-band/80">
               <li>
                 <a
                   href={`mailto:${data.contact.email}`}
@@ -104,8 +101,8 @@ export function Footer({ locale, data }: FooterProps) {
                   onClick={() => trackEvent("email_click", { location: "footer" })}
                   className="inline-flex items-center gap-3 transition-colors hover:text-on-band"
                 >
-                  <BoxIcon name="envelope" className="h-5 w-5 text-on-band" />
-                  <span>{data.contact.email}</span>
+                  <BoxIcon name="envelope" className="h-4 w-4 shrink-0 text-on-band/65" />
+                  <span className="break-all">{data.contact.email}</span>
                 </a>
               </li>
               <li>
@@ -115,7 +112,7 @@ export function Footer({ locale, data }: FooterProps) {
                   onClick={() => trackEvent("phone_click", { location: "footer" })}
                   className="inline-flex items-center gap-3 transition-colors hover:text-on-band"
                 >
-                  <BoxIcon name="phone" className="h-5 w-5 text-on-band" />
+                  <BoxIcon name="phone" className="h-4 w-4 shrink-0 text-on-band/65" />
                   <span>{data.contact.phone}</span>
                 </a>
               </li>
@@ -123,18 +120,18 @@ export function Footer({ locale, data }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => setMapOpen(true)}
-                  className="inline-flex items-center gap-3 text-start transition-colors hover:text-on-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                  className="inline-flex items-start gap-3 text-start transition-colors hover:text-on-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                 >
-                  <BoxIcon name="map" className="h-5 w-5 shrink-0 text-on-band" />
-                  <span>{data.contact.address[locale]}</span>
+                  <BoxIcon name="map" className="mt-0.5 h-4 w-4 shrink-0 text-on-band/65" />
+                  <span className="leading-[1.7]">{data.contact.address[locale]}</span>
                 </button>
               </li>
-              {/* Large Boxicons Social Media Icons (only render icons with valid links) */}
+              {/* Compact Social Media Icons */}
               {(cleanWa ||
                 data.contact.socialLinks.linkedin ||
                 data.contact.socialLinks.instagram ||
                 data.contact.socialLinks.x) && (
-                <li className="flex flex-wrap items-center gap-4 pt-4">
+                <li className="flex flex-wrap items-center gap-3 pt-2">
                   {cleanWa && (
                     <a
                       href={`https://wa.me/${cleanWa}`}
@@ -142,9 +139,9 @@ export function Footer({ locale, data }: FooterProps) {
                       rel="noopener noreferrer"
                       aria-label="WhatsApp"
                       onClick={() => trackEvent("whatsapp_click", { location: "footer_social" })}
-                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
+                      className="inline-flex h-9 w-9 items-center justify-center border border-on-band/20 text-on-band transition-colors hover:border-olive hover:text-olive"
                     >
-                      <BoxIcon name="whatsapp" className="h-7 w-7" />
+                      <BoxIcon name="whatsapp" className="h-5 w-5" />
                     </a>
                   )}
                   {data.contact.socialLinks.linkedin && (
@@ -153,9 +150,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
+                      className="inline-flex h-9 w-9 items-center justify-center border border-on-band/20 text-on-band transition-colors hover:border-olive hover:text-olive"
                     >
-                      <BoxIcon name="linkedin" className="h-7 w-7" />
+                      <BoxIcon name="linkedin" className="h-5 w-5" />
                     </a>
                   )}
                   {data.contact.socialLinks.instagram && (
@@ -164,9 +161,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
+                      className="inline-flex h-9 w-9 items-center justify-center border border-on-band/20 text-on-band transition-colors hover:border-olive hover:text-olive"
                     >
-                      <BoxIcon name="instagram" className="h-7 w-7" />
+                      <BoxIcon name="instagram" className="h-5 w-5" />
                     </a>
                   )}
                   {data.contact.socialLinks.x && (
@@ -175,9 +172,9 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="X"
-                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
+                      className="inline-flex h-9 w-9 items-center justify-center border border-on-band/20 text-on-band transition-colors hover:border-olive hover:text-olive"
                     >
-                      <BoxIcon name="twitter-x" className="h-7 w-7" />
+                      <BoxIcon name="twitter-x" className="h-5 w-5" />
                     </a>
                   )}
                 </li>
@@ -186,7 +183,7 @@ export function Footer({ locale, data }: FooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-on-band/20 py-6 text-xs text-on-band/60 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-on-band/20 py-5 text-xs text-on-band/60 sm:flex-row sm:items-center">
           <p>{copyrightText}</p>
           <p className="font-mono text-[0.7rem]">MADAREC · ARCHITECTURE &amp; ENGINEERING</p>
         </div>

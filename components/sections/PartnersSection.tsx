@@ -85,7 +85,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
   return (
     <section
       id="partners"
-      className="scroll-mt-20 overflow-hidden border-y border-hairline bg-section-hero-bg py-14 sm:py-16"
+      className="scroll-mt-20 overflow-hidden border-y border-hairline bg-[#F7F4ED] py-14 sm:py-16"
     >
       <Container>
         <div className="mb-8 flex flex-col items-center justify-center gap-2 text-center">
