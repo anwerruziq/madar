@@ -128,7 +128,7 @@ export function ServicesSection({
           </div>
 
           {activeQuickServices.length > 0 && (
-            <div className="grid grid-cols-1 gap-2 border-t border-hairline">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {activeQuickServices.map((qs, index) => {
                 const iconName =
                   QUICK_SERVICE_ICON_MAP[qs.title.ar] ??
@@ -141,24 +141,20 @@ export function ServicesSection({
                     data-gsap-reveal="true"
                     data-gsap-delay={index * 35}
                     onClick={() => onQuickServiceSelect(qs.title[locale])}
-                    className="group grid min-h-[124px] w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_1.5rem] items-center gap-3.5 border-b border-hairline bg-surface-soft px-4 py-5 text-start transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:min-h-[140px] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_2rem] sm:gap-6 sm:px-7 sm:py-6"
+                    className="group flex h-full flex-col items-start justify-between gap-4 border border-hairline bg-surface-soft p-6 text-start transition-all duration-300 hover:border-olive/50 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                   >
-                    <span className="flex min-w-0 items-center gap-3.5 sm:gap-5">
-                      <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-hairline bg-bg text-ink/75 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive sm:h-16 sm:w-16">
-                        <BoxIcon name={iconName} className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
-                      </span>
-                      <span className="text-sm font-medium leading-[1.35] text-ink sm:text-lg">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-lg border border-hairline bg-bg text-ink/80 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive">
+                      <BoxIcon name={iconName} className="h-7 w-7" aria-hidden="true" />
+                    </span>
+
+                    <div className="space-y-2">
+                      <h4 className="text-base font-medium leading-[1.35] text-ink sm:text-lg">
                         {qs.title[locale]}
-                      </span>
-                    </span>
-
-                    <span className="min-w-0 text-[0.68rem] leading-[1.65] text-ink-body sm:text-sm sm:leading-[1.75]">
-                      {qs.description[locale]}
-                    </span>
-
-                    <span className="inline-flex justify-end text-ink/45 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                      <BoxIcon name={arrowName} className="h-4 w-4" />
-                    </span>
+                      </h4>
+                      <p className="text-xs leading-[1.7] text-ink-body sm:text-sm">
+                        {qs.description[locale]}
+                      </p>
+                    </div>
                   </button>
                 );
               })}
