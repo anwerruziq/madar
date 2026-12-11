@@ -229,7 +229,7 @@ export function ServicesSection({
                     key={currentService.id}
                     className="motion-safe:animate-[panel-swap_0.38s_cubic-bezier(0.16,1,0.3,1)_both]"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft min-h-[420px] sm:min-h-[520px]">
                       {currentService.imageUrl ? (
                         <Image
                           src={currentService.imageUrl}
@@ -237,8 +237,8 @@ export function ServicesSection({
                           fill
                           loading="lazy"
                           decoding="async"
-                          sizes="360px"
-                          className="object-cover transition-opacity duration-500"
+                          sizes="720px"
+                          className="object-contain transition-opacity duration-500"
                         />
                       ) : (
                         <NeutralImagePlaceholder

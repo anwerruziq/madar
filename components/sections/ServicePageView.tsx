@@ -120,14 +120,14 @@ export function ServicePageView({ locale, page, contact }: ServicePageViewProps)
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden border border-on-band/15 bg-scrim">
+              <div className="relative aspect-[4/3] overflow-hidden border border-on-band/15 bg-scrim min-h-[420px] sm:min-h-[520px]">
                 <Image
                   src={page.imageUrl}
                   alt={page.title[locale]}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 480px, 94vw"
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 960px, 94vw"
+                  className="object-contain"
                 />
               </div>
             </div>

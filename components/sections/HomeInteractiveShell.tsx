@@ -275,14 +275,14 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         {selectedService && (
           <div className="grid gap-8 sm:grid-cols-12">
             <div className="sm:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface min-h-[420px] sm:min-h-[520px]">
                 {selectedService.imageUrl ? (
                   <Image
                     src={selectedService.imageUrl}
                     alt={selectedService.title[locale]}
                     fill
-                    sizes="(min-width: 640px) 320px, 90vw"
-                    className="object-cover"
+                    sizes="(min-width: 640px) 640px, 92vw"
+                    className="object-contain"
                   />
                 ) : (
                   <NeutralImagePlaceholder locale={locale} label={selectedService.title[locale]} />

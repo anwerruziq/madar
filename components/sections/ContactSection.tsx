@@ -488,20 +488,26 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                    className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-bronze px-8 py-4 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze shadow-sm hover:shadow-md"
                   >
                     {status === "submitting" ? (
                       <>
-                        <span className="relative flex h-3.5 w-3.5 shrink-0">
+                        <span className="relative flex h-4 w-4 shrink-0">
                           <span
                             className="animate-spin block h-full w-full rounded-full border-2 border-current border-t-transparent"
                             aria-hidden="true"
                           />
                         </span>
-                        <span className="ml-2">{ui.form.submitting}</span>
+                        <span className="ml-2.5">{ui.form.submitting}</span>
                       </>
                     ) : (
-                      ui.form.submit
+                      <>
+                        {locale === "ar" ? "إرسال الطلب" : "Submit Request"}
+                        <BoxIcon
+                          name={locale === "ar" ? "arrow-left" : "arrow-right"}
+                          className="h-4 w-4 text-ink transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                        />
+                      </>
                     )}
                   </button>
                 </form>
