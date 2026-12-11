@@ -1,10 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import type { InvestmentAdvisoryItem, Locale } from "@/types/cms";
 import { investmentAdvisoryCopy, investmentAdvisoryItems } from "@/lib/data/serviceCatalog";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { BoxIcon } from "@/components/ui/BoxIcon";
 
 interface InvestmentAdvisorySectionProps {
@@ -18,9 +18,11 @@ export function InvestmentAdvisorySection({
   items = investmentAdvisoryItems,
   onSelectAdvisory,
 }: InvestmentAdvisorySectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeItems = items.filter((item) => item);
+  const currentItem = activeItems[activeIndex] ?? activeItems[0];
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
-  const ctaLabel =
-    locale === "ar" ? "اطلب استشارة استثمارية" : "Request Investment Advisory";
+  const ctaLabel = locale === "ar" ? "اطلب استشارة استثمارية" : "Request Investment Advisory";
 
   return (
     <section
@@ -37,49 +39,73 @@ export function InvestmentAdvisorySection({
 
         <p className="mt-6 inline-block border-s-2 border-olive ps-3 font-mono text-xs text-ink/70">
           {locale === "ar"
-            ? "ملاحظة: الخدمات الاستشارية الاستثمارية المتخصصة (مثل دراسات أعلى وأفضل استخدام HBU وتحليلات العائد ROI/IRR/NPV) تقدم حسب نطاق التعاقد وبعد التحقق من متطلبات المشروع."
-            : "Note: Specialized investment advisory offerings (such as HBU studies and ROI/IRR/NPV modeling) are scoped per engagement subject to project verification."}
+            ? "الخدمات الاستشارية المتخصصة تقدم حسب نطاق التعاقد وبعد التحقق من متطلبات المشروع."
+            : "Specialized advisory services are scoped per engagement after project requirements are verified."}
         </p>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
-            <ScrollReveal key={item.id} delayMs={(idx % 3) * 60}>
-              <article className="flex h-full flex-col justify-between border border-hairline bg-surface-soft p-6 transition-colors duration-300 hover:border-olive/70 hover:bg-surface">
-                <div>
-                  <span className="font-mono text-xs text-olive">
-                    {String(idx + 1).padStart(2, "0")}
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="border-t border-hairline lg:col-span-5">
+            {activeItems.map((item, index) => {
+              const isActive = item.id === currentItem?.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
+                  aria-pressed={isActive}
+                  className={`grid min-h-16 w-full grid-cols-[2.25rem_1fr_auto] items-center gap-3 border-b border-hairline px-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive ${
+                    isActive ? "bg-surface text-ink" : "text-ink/80 hover:bg-surface-soft"
+                  }`}
+                >
+                  <span className="font-mono text-[0.68rem] text-olive">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 text-lg font-medium leading-snug text-ink sm:text-xl">
+                  <span className="text-sm font-medium leading-snug sm:text-base">
                     {item.title[locale]}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
-                    {item.summary[locale]}
-                  </p>
-                  {item.deliverables.length > 0 && (
-                    <ul className="mt-4 space-y-1.5 border-t border-hairline pt-4 text-xs text-ink/70">
-                      {item.deliverables.map((del, dIdx) => (
-                        <li key={dIdx} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-olive" />
-                          <span>{del[locale]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                  </span>
+                  <BoxIcon name={arrowName} className="h-4 w-4 text-ink/45" />
+                </button>
+              );
+            })}
+          </div>
 
-                <div className="mt-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectAdvisory(item.title[locale])}
-                    className="inline-flex min-h-10 items-center justify-center gap-2 border border-hairline px-4 py-2 font-mono text-xs text-ink transition-colors duration-300 hover:border-bronze hover:bg-bronze hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
-                  >
-                    <span>{ctaLabel}</span>
-                    <BoxIcon name={arrowName} className="h-4 w-4 text-ink transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                  </button>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+          {currentItem && (
+            <article key={currentItem.id} className="lg:col-span-7">
+              <div className="border border-hairline bg-surface p-5 motion-safe:animate-[panel-swap_0.38s_cubic-bezier(0.16,1,0.3,1)_both] sm:p-7">
+                <p className="font-mono text-xs text-olive">
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(activeItems.length).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 text-xl font-medium tracking-[-0.015em] text-ink sm:text-2xl">
+                  {currentItem.title[locale]}
+                </h3>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-body">
+                  {currentItem.summary[locale]}
+                </p>
+
+                {currentItem.deliverables.length > 0 && (
+                  <ul className="mt-5 grid gap-2 border-t border-hairline pt-4 text-xs leading-relaxed text-ink/75 sm:grid-cols-2">
+                    {currentItem.deliverables.map((deliverable, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-olive" />
+                        <span>{deliverable[locale]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onSelectAdvisory(currentItem.title[locale])}
+                  className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 bg-[#8A7A64] px-4 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
+                >
+                  <span>{ctaLabel}</span>
+                  <BoxIcon name={arrowName} className="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+          )}
         </div>
       </Container>
     </section>

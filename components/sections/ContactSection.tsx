@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BoxIcon } from "@/components/ui/BoxIcon";
-import type { ContactInfo, Locale, SectionCopy, ServiceItem } from "@/types/cms";
+import type { ContactInfo, Locale, SectionCopy, ServiceItem, QuickServiceItem } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent, getAttributionForSubmission } from "@/lib/analytics";
 import { CONTACT_SERVICE_OPTIONS, contactSubmissionSchema } from "@/lib/validation";
@@ -18,6 +18,7 @@ interface ContactSectionProps {
   contact: ContactInfo;
   services?: ServiceItem[];
   preselectedService?: string;
+  quickServices?: QuickServiceItem[];
 }
 
 type FormField = "fullName" | "phone" | "email" | "service" | "projectLocation" | "projectDescription";
@@ -28,6 +29,7 @@ export function ContactSection({
   contact,
   services = [],
   preselectedService = "",
+  quickServices = [],
 }: ContactSectionProps) {
   const ui = getUi(locale).contact;
   const cleanPhone = contact.phone.replace(/[^\d+]/g, "");
@@ -37,8 +39,11 @@ export function ContactSection({
     services.length > 0
       ? services.map((s) => s.title[locale])
       : CONTACT_SERVICE_OPTIONS.map((opt) => opt[locale]);
+  const quickOptions = quickServices
+    .filter((quick) => quick.active)
+    .map((quick) => quick.title[locale]);
   const serviceOptions = Array.from(
-    new Set([...baseOptions, ...investmentAdvisoryItems.map((i) => i.title[locale])])
+    new Set([...baseOptions, ...quickOptions, ...investmentAdvisoryItems.map((i) => i.title[locale])])
   );
 
   const [fullName, setFullName] = useState("");
@@ -167,7 +172,7 @@ export function ContactSection({
               <a
                 href={`tel:${cleanPhone}`}
                 onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#4B5052] px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-[#343A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C]"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#343A3C] px-6 py-3 text-xs font-medium text-white transition-colors duration-300 hover:bg-[#252A2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C]"
               >
                 <BoxIcon name="phone" className="h-5 w-5" />
                 <span>{ui.callNow}</span>
@@ -488,7 +493,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-bronze px-8 py-4 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze shadow-sm hover:shadow-md"
+                    className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-[#343A3C] px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#252A2C] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C] shadow-sm hover:shadow-md"
                   >
                     {status === "submitting" ? (
                       <>

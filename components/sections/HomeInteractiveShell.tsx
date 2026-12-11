@@ -117,6 +117,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         copy={data.sectionCopy}
         contact={data.contact}
         services={data.services}
+        quickServices={data.quickServices}
         preselectedService={preselectedService}
       />
 
