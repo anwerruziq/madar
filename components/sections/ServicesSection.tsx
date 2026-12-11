@@ -141,13 +141,13 @@ export function ServicesSection({
                     data-gsap-reveal="true"
                     data-gsap-delay={index * 35}
                     onClick={() => onQuickServiceSelect(qs.title[locale])}
-                    className="group grid min-h-[104px] w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_1.5rem] items-center gap-3 border-b border-hairline bg-surface-soft px-3.5 py-4 text-start transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:min-h-[120px] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_2rem] sm:gap-5 sm:px-6 sm:py-5"
+                    className="group grid min-h-[124px] w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_1.5rem] items-center gap-3.5 border-b border-hairline bg-surface-soft px-4 py-5 text-start transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:min-h-[140px] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_2rem] sm:gap-6 sm:px-7 sm:py-6"
                   >
-                    <span className="flex min-w-0 items-center gap-3 sm:gap-4">
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-hairline bg-bg text-ink/75 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive sm:h-14 sm:w-14">
-                        <BoxIcon name={iconName} className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
+                    <span className="flex min-w-0 items-center gap-3.5 sm:gap-5">
+                      <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-hairline bg-bg text-ink/75 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive sm:h-16 sm:w-16">
+                        <BoxIcon name={iconName} className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-medium leading-[1.35] text-ink sm:text-base">
+                      <span className="text-sm font-medium leading-[1.35] text-ink sm:text-lg">
                         {qs.title[locale]}
                       </span>
                     </span>
@@ -167,8 +167,8 @@ export function ServicesSection({
         </div>
 
         {/* Interactive Editorial Service List */}
-        <div className="mt-24 border-t border-hairline pt-16">
-          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 border-t border-hairline pt-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <ul className="max-h-[420px] overflow-y-auto border-t border-hairline pe-1 sm:max-h-[500px] lg:col-span-8 lg:max-h-[540px]">
               {activeServices.map((srv, idx) => {
                 const isSelected = idx === hoveredIdx;
