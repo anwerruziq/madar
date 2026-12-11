@@ -111,8 +111,11 @@ export function ServicesSection({
             </div>
             <a
               href="#contact"
-              onClick={() => onQuickServiceSelect("")}
-              className="inline-flex min-h-10 items-center justify-center gap-2 bg-bronze px-5 py-2.5 text-xs font-medium text-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+              onClick={(event) => {
+                event.preventDefault();
+                onQuickServiceSelect("");
+              }}
+              className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#8A7A64] px-5 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
             >
               <span>
                 {locale === "ar" ? "اطلب عرض سعر لمشروعك" : "Request a Quote for Your Project"}
@@ -124,48 +127,49 @@ export function ServicesSection({
             </a>
           </div>
 
-          <div className="grid gap-3 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3">
-            {activeQuickServices.map((qs) => {
-              const iconName =
-                QUICK_SERVICE_ICON_MAP[qs.title.ar] ??
-                QUICK_SERVICE_ICON_MAP_EN[qs.title.en] ??
-                "compass";
-              return (
-                <div
-                  key={qs.id}
-                  data-gsap-reveal="true"
-                  data-gsap-delay={qs.order * 40}
-                  className="group border border-hairline bg-surface-soft p-4 text-ink transition-colors duration-300 hover:border-bronze/50 sm:p-5"
-                >
+          {activeQuickServices.length > 0 && (
+            <div className="grid grid-cols-1 gap-2 border-t border-hairline">
+              {activeQuickServices.map((qs, index) => {
+                const iconName =
+                  QUICK_SERVICE_ICON_MAP[qs.title.ar] ??
+                  QUICK_SERVICE_ICON_MAP_EN[qs.title.en] ??
+                  "compass";
+                return (
                   <button
+                    key={qs.id}
                     type="button"
+                    data-gsap-reveal="true"
+                    data-gsap-delay={index * 35}
                     onClick={() => onQuickServiceSelect(qs.title[locale])}
-                    className="min-h-32 w-full text-start sm:min-h-36"
+                    className="group grid min-h-[82px] w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_1.5rem] items-center gap-2.5 border-b border-hairline bg-surface-soft px-2.5 py-3 text-start transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:min-h-[92px] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_2rem] sm:gap-4 sm:px-4"
                   >
-                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-md border border-hairline bg-bg shrink-0 transition-colors duration-300 group-hover:border-bronze/50 sm:h-14 sm:w-14">
-                      <BoxIcon
-                        name={iconName}
-                        className="h-7 w-7 shrink-0 transition-colors sm:h-8 sm:w-8"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="text-sm font-medium text-ink leading-snug group-hover:text-bronze">
-                      {qs.title[locale]}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-body">
+                    <span className="flex min-w-0 items-center gap-2 sm:gap-3">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-hairline bg-bg text-ink/70 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive sm:h-11 sm:w-11">
+                        <BoxIcon name={iconName} className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                      </span>
+                      <span className="text-xs font-medium leading-[1.35] text-ink sm:text-base">
+                        {qs.title[locale]}
+                      </span>
+                    </span>
+
+                    <span className="min-w-0 text-[0.68rem] leading-[1.65] text-ink-body sm:text-sm sm:leading-[1.75]">
                       {qs.description[locale]}
-                    </p>
+                    </span>
+
+                    <span className="inline-flex justify-end text-ink/45 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                      <BoxIcon name={arrowName} className="h-4 w-4" />
+                    </span>
                   </button>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Interactive Editorial Service List */}
         <div className="mt-24 border-t border-hairline pt-16">
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <ul className="border-t border-hairline lg:col-span-8">
+            <ul className="max-h-[420px] overflow-y-auto border-t border-hairline pe-1 sm:max-h-[500px] lg:col-span-8 lg:max-h-[540px]">
               {activeServices.map((srv, idx) => {
                 const isSelected = idx === hoveredIdx;
                 const num = String(idx + 1).padStart(2, "0");
@@ -229,7 +233,7 @@ export function ServicesSection({
                     key={currentService.id}
                     className="motion-safe:animate-[panel-swap_0.38s_cubic-bezier(0.16,1,0.3,1)_both]"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft min-h-[420px] sm:min-h-[520px]">
+                    <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden bg-surface-soft sm:min-h-[260px] lg:min-h-[300px]">
                       {currentService.imageUrl ? (
                         <Image
                           src={currentService.imageUrl}
@@ -258,9 +262,10 @@ export function ServicesSection({
                     </p>
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <a
-                      href="#contact"
-                      className="group inline-flex items-center gap-2 bg-bronze px-4 py-2.5 font-mono text-xs text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                    <button
+                      type="button"
+                      onClick={() => onQuickServiceSelect(currentService.title[locale])}
+                      className="group inline-flex items-center gap-2 bg-[#8A7A64] px-4 py-2.5 font-mono text-xs text-bg transition-colors duration-300 hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
                     >
                       <span>
                         {locale === "ar" ? "اطلب استشارة هندسية" : "Request Consultation"}
@@ -269,7 +274,7 @@ export function ServicesSection({
                         name={arrowName}
                         className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
                       />
-                    </a>
+                    </button>
                     <button
                       type="button"
                       onClick={() => onSelectService(currentService)}

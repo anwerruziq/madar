@@ -65,7 +65,7 @@ export function HeroSection({
               />
             ) : null;
           })}
-          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/55 to-scrim/25 sm:from-band/80 sm:via-band/50 sm:to-band/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/65 to-scrim/35 sm:from-band/90 sm:via-band/70 sm:to-band/75" />
         </div>
       ) : (
         leadHeroImage && (
