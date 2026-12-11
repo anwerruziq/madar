@@ -107,7 +107,7 @@ export function StatsSection({ locale, copy, stats }: StatsSectionProps) {
   }, []);
 
   return (
-    <section id="stats" ref={sectionRef} className="scroll-mt-20 border-t border-hairline bg-accent-secondary-tint text-ink">
+    <section id="stats" ref={sectionRef} className="scroll-mt-20 border-t border-hairline bg-section-stats-bg text-ink">
       <Container>
         <div className="grid lg:grid-cols-12">
           {/* KAZE 50/50 Stone Impact Panel */}

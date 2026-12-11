@@ -42,7 +42,7 @@ export function SelectedProjectsSection({
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
 
   return (
-    <section id="projects" className="scroll-mt-20 bg-surface py-24 text-ink sm:py-32">
+    <section id="projects" className="scroll-mt-20 bg-section-projects-bg py-24 text-ink sm:py-32">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-8">
           <div className="max-w-2xl">

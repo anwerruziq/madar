@@ -40,7 +40,7 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative scroll-mt-20 overflow-hidden border-b border-on-band/15 bg-band text-on-band"
+      className="relative scroll-mt-20 overflow-hidden border-b border-on-band/15 bg-section-hero-bg text-on-band"
     >
       {/* Background Architectural Photo (Synced with active showcase project on Desktop & Mobile) */}
       {slides.length > 0 ? (
@@ -121,7 +121,7 @@ export function HeroSection({
             <a
               href="#contact"
               onClick={() => trackEvent("main_cta_click", { location: "hero_mobile_primary" })}
-              className="inline-flex min-h-11 items-center justify-center gap-2 bg-bg px-5 py-3 text-xs font-medium text-ink transition-colors hover:bg-surface"
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-bronze px-5 py-3 text-xs font-medium text-bg transition-colors hover:bg-bronze/90"
             >
               <span>{hero.primaryCta[locale]}</span>
               <BoxIcon name={arrowName} className="h-4 w-4" />
@@ -210,7 +210,7 @@ export function HeroSection({
               <a
                 href="#contact"
                 onClick={() => trackEvent("main_cta_click", { location: "hero_primary" })}
-                className="group inline-flex items-center justify-center gap-2.5 bg-bg px-4 py-3.5 text-center text-xs font-medium text-ink transition-colors duration-300 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:px-7"
+                className="group inline-flex items-center justify-center gap-2.5 bg-bronze px-4 py-3.5 text-center text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze sm:px-7"
               >
                 <span className="kaze-link-slide">
                   <span>{hero.primaryCta[locale]}</span>

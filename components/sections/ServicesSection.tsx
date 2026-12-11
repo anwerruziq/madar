@@ -86,7 +86,7 @@ export function ServicesSection({
   const arrowName: BoxIconName = locale === "ar" ? "arrow-left" : "arrow-right";
 
   return (
-    <section id="services" className="scroll-mt-20 bg-accent-primary-tint py-24 text-ink sm:py-32">
+    <section id="services" className="scroll-mt-20 bg-section-services-bg py-24 text-ink sm:py-32">
       <Container>
         <SectionHeading
           index="03"
@@ -96,8 +96,8 @@ export function ServicesSection({
         />
 
         {/* Quick Services Grid — How Can We Help You */}
-        <div className="mt-20 border-t border-hairline pt-16">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div className="mt-16 border-t border-hairline pt-12">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
                 {copy.quickServicesTitle[locale]}
@@ -105,14 +105,14 @@ export function ServicesSection({
               <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
                 {copy.quickServicesTitle[locale]}
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
                 {copy.quickServicesDescription[locale]}
               </p>
             </div>
             <a
               href="#contact"
               onClick={() => onQuickServiceSelect("")}
-              className="inline-flex min-h-11 items-center justify-center gap-2.5 bg-ink px-5 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="inline-flex min-h-10 items-center justify-center gap-2 bg-bronze px-5 py-2.5 text-xs font-medium text-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               <span>
                 {locale === "ar" ? "اطلب عرض سعر لمشروعك" : "Request a Quote for Your Project"}
@@ -124,7 +124,7 @@ export function ServicesSection({
             </a>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {activeQuickServices.map((qs) => {
               const iconName =
                 QUICK_SERVICE_ICON_MAP[qs.title.ar] ??
@@ -134,25 +134,25 @@ export function ServicesSection({
                 <div
                   key={qs.id}
                   data-gsap-reveal="true"
-                  data-gsap-delay={qs.order * 50}
-                  className="border border-hairline bg-surface-soft p-6 text-ink transition-colors duration-300 hover:border-olive hover:bg-surface"
+                  data-gsap-delay={qs.order * 40}
+                  className="border border-hairline bg-surface-soft p-4 text-ink transition-colors duration-300 hover:border-bronze"
                 >
                   <button
                     type="button"
                     onClick={() => onQuickServiceSelect(qs.title[locale])}
                     className="w-full"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-hairline bg-bg mb-4 shrink-0 transition-colors duration-300 hover:bg-olive hover:border-olive">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-bg mb-2 shrink-0 transition-colors duration-300 hover:border-bronze">
                       <BoxIcon
                         name={iconName}
-                        className="h-6 w-6 text-ink transition-colors duration-300 group-hover:text-bg"
+                        className="h-6 w-6 text-ink transition-colors duration-300 group-hover:text-bronze"
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="text-lg font-medium text-ink leading-snug group-hover:text-olive">
+                    <h3 className="text-base font-medium text-ink leading-snug group-hover:text-bronze">
                       {qs.title[locale]}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-body">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-body">
                       {qs.description[locale]}
                     </p>
                   </button>

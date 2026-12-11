@@ -150,7 +150,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-ink/15 bg-surface py-20 text-ink sm:py-28">
+    <section id="contact" className="scroll-mt-20 border-t border-ink/15 bg-surface-soft py-20 text-ink sm:py-28">
       <Container>
         <SectionHeading
           index="10"
@@ -167,7 +167,7 @@ export function ContactSection({
               <a
                 href={`tel:${cleanPhone}`}
                 onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-ink px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
               >
                 <BoxIcon name="phone" className="h-5 w-5" />
                 <span>{ui.callNow}</span>
@@ -488,7 +488,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-ink px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-olive disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                   >
                     <span>{status === "submitting" ? ui.form.submitting : ui.form.submit}</span>
                   </button>

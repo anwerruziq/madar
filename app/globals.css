@@ -6,31 +6,35 @@
   --font-display-latin: "Italiana", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Architectural Triadic Color System — grounded in Saudi vernacular:
-     Terracotta earth (mud-brick / Najdi architecture), Slate blue (blueprints & steel),
-     Sage green (oasis & sustainability). Three hues distributed across the color wheel. */
-  --bg: #F3F0E9;              /* Warm Ivory — main page background */
+  /* MADAREC Architectural Color Palette — specific brief palette */
+  --bg: #F3F0E9;              /* Hero & Stats background — warm ivory */
   --surface: #D8D2C7;         /* Warm Stone — card & divider backgrounds */
-  --surface-soft: #FFFFFF;    /* Soft White — clean light spaces */
+  --surface-soft: #FFFFFF;    /* Soft White — clean light spaces & Services section */
   --ink: #292D32;             /* Charcoal — primary text & headings */
   --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
   --muted: #77736D;           /* Muted Gray — secondary text */
 
-  /* Triadic primary accents */
-  --accent-primary: #C06C48;            /* Terracotta Earth — buttons, active states, primary icons */
-  --accent-secondary: #3E5A7E;          /* Slate Blue — section headings, category tabs, links */
-  --accent-third: #6B906B;              /* Sage Green — details, deliverables, subtle highlights */
-  --accent-primary-tint: #F4E7DD;       /* Light Terracotta — section / card backgrounds */
-  --accent-secondary-tint: #E9EEF4;     /* Light Slate — section / card backgrounds */
-  --accent-third-tint: #E9EFE9;         /* Light Sage — section / card backgrounds */
+  /* Section backgrounds per brief — distinct enough to feel each section transition */
+  --section-hero-bg: #F3F0E9;            /* Hero */
+  --section-about-bg: #E3E9E5;           /* About — sage-tinted gray-green */
+  --section-services-bg: #FFFFFF;        /* Services — clean white */
+  --section-quick-bg: #E9E3D8;           /* Quick Services — warm stone tint */
+  --section-projects-bg: #DCE6E3;        /* Projects — pale green-gray */
+  --section-stats-bg: #F3F0E9;           /* Stats */
+  --section-investment-bg: #E3E9E5;      /* Investment Advisory */
+  --section-inquiry-bg: #E9E3D8;         /* Inquiry CTA */
+  --footer-bg: #343A3C;                  /* Footer — deep charcoal, not pure black */
+
+  /* Supporting accent colors */
+  --accent-bronze: #A68B68;              /* Bronze — buttons & important elements (used sparingly) */
+  --accent-petroleum: #496C6A;           /* Petroleum Green — headings, icons, links */
 
   --border: #E5E0D7;          /* Soft Border — light borders & dividers */
   --hairline: #E5E0D7;        /* Soft Border — architectural hairline */
-  --band: #292D32;            /* Charcoal — dark architectural bands (hero, footer) */
+  --band: #292D32;            /* Charcoal — dark architectural bands (hero) */
   --on-band: #F3F0E9;         /* Warm Ivory on Charcoal */
   --scrim: #1E2125;           /* Deep Charcoal image scrim */
   --on-scrim: #FFFFFF;        /* Soft White over photography */
-  --footer-bg: #24272B;       /* Deep Charcoal — footer (not pure black) */
 }
 
 @theme inline {
@@ -40,23 +44,28 @@
   --color-ink: var(--ink);
   --color-ink-body: var(--ink-body);
   --color-muted: var(--muted);
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-third: var(--accent-third);
-  --color-accent-primary-tint: var(--accent-primary-tint);
-  --color-accent-secondary-tint: var(--accent-secondary-tint);
-  --color-accent-third-tint: var(--accent-third-tint);
-  /* Backward-compatible alias: existing `olive` utility classes now resolve to the primary triadic accent. */
-  --color-olive: var(--accent-primary);
-  /* `sage` is used across the admin dashboard for secondary labels/states — map it to the third triadic accent. */
-  --color-sage: var(--accent-third);
+  --color-accent-bronze: var(--accent-bronze);
+  --color-accent-petroleum: var(--accent-petroleum);
+  /* Backward-compatible alias: existing `olive` utility classes now resolve to bronze accent. */
+  --color-olive: var(--accent-bronze);
+  /* `sage` maps to petroleum green for admin dashboard consistency. */
+  --color-sage: var(--accent-petroleum);
+  /* Section background color tokens */
+  --color-section-hero-bg: var(--section-hero-bg);
+  --color-section-about-bg: var(--section-about-bg);
+  --color-section-services-bg: var(--section-services-bg);
+  --color-section-quick-bg: var(--section-quick-bg);
+  --color-section-projects-bg: var(--section-projects-bg);
+  --color-section-stats-bg: var(--section-stats-bg);
+  --color-section-investment-bg: var(--section-investment-bg);
+  --color-section-inquiry-bg: var(--section-inquiry-bg);
+  --color-footer-bg: var(--footer-bg);
   --color-border: var(--border);
   --color-hairline: var(--hairline);
   --color-band: var(--band);
   --color-on-band: var(--on-band);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
-  --color-footer-bg: var(--footer-bg);
 }
 
 html {

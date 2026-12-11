@@ -128,7 +128,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
               href={`tel:${data.contact.phone.replace(/[^\d+]/g, "")}`}
               aria-label={ui.contact.callNow}
               onClick={() => trackEvent("phone_click", { location: "floating_button" })}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-bronze text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               <BoxIcon name="phone" className="h-6 w-6" />
             </a>
@@ -140,7 +140,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
               rel="noopener noreferrer"
               aria-label={ui.contact.whatsappAction}
               onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-bronze text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               <BoxIcon name="whatsapp" className="h-7 w-7" />
             </a>

@@ -40,7 +40,9 @@ export function Footer({ locale, data }: FooterProps) {
           {/* Column 1: Logo, Short Description, Office Location */}
           <div data-gsap-reveal="true">
             <a href="#home" className="inline-flex items-center gap-3 text-on-band">
-              <MadarecMark className="h-14 w-auto" />
+              <span className="inline-flex items-center justify-center rounded bg-on-band/10 p-1.5">
+                <MadarecMark className="h-14 w-auto" />
+              </span>
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-on-band/80">
               {data.sectionCopy.footerTagline[locale]}
@@ -48,7 +50,7 @@ export function Footer({ locale, data }: FooterProps) {
             <button
               type="button"
               onClick={() => setMapOpen(true)}
-              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-on-band/60 underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-on-band/60 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <BoxIcon name="map" className="h-4 w-4 shrink-0 text-olive" />
               <span>{data.contact.address[locale]}</span>
@@ -112,9 +114,7 @@ export function Footer({ locale, data }: FooterProps) {
                   className="inline-flex items-center gap-3 text-start transition-colors hover:text-on-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                 >
                   <BoxIcon name="map" className="h-5 w-5 shrink-0 text-on-band" />
-                  <span className="underline decoration-hairline underline-offset-4">
-                    {data.contact.address[locale]}
-                  </span>
+                  <span>{data.contact.address[locale]}</span>
                 </button>
               </li>
               {/* Large Boxicons Social Media Icons (only render icons with valid links) */}
