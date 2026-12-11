@@ -17,7 +17,7 @@ export function TeamSection({ locale, copy, team }: TeamSectionProps) {
   const visibleMembers = team.filter((m) => m.visible !== false);
 
   return (
-    <section id="team" className="scroll-mt-20 bg-bg py-20 sm:py-28">
+    <section id="team" className="scroll-mt-20 bg-section-services-bg py-20 sm:py-28">
       <Container>
         <div className="max-w-3xl">
           <SectionHeading

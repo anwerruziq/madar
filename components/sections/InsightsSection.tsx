@@ -23,7 +23,7 @@ export function InsightsSection({
   const published = articles.filter((a) => a.published);
 
   return (
-    <section id="insights" className="scroll-mt-20 bg-bg py-20 sm:py-28">
+    <section id="insights" className="scroll-mt-20 bg-section-about-bg py-20 sm:py-28">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-hairline pb-8">
           <div>

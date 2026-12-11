@@ -51,7 +51,7 @@ export function ServicePageView({ locale, page, contact }: ServicePageViewProps)
   };
 
   return (
-    <article className="bg-bg text-ink">
+    <article className="bg-section-about-bg text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -169,7 +169,7 @@ export function ServicePageView({ locale, page, contact }: ServicePageViewProps)
       </section>
 
       {/* Related Services & Back to Home */}
-      <section className="border-t border-hairline bg-surface py-16">
+      <section className="border-t border-hairline bg-section-services-bg py-16">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-xl font-medium text-ink">

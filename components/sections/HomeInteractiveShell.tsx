@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData, QuickServiceItem } from "@/types/cms";
+import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
 import { ModalDrawer } from "@/components/ui/ModalDrawer";
@@ -122,15 +122,15 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
 
       {/* Fixed Floating Call & WhatsApp Action Buttons */}
       {(data.contact.phone || data.contact.whatsapp) && (
-        <div className="fixed bottom-6 end-6 z-40 flex flex-col items-center gap-3">
+        <div className="fixed bottom-3 end-3 z-40 flex flex-col items-center gap-2 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:end-6 sm:gap-3">
           {data.contact.phone && (
             <a
               href={`tel:${data.contact.phone.replace(/[^\d+]/g, "")}`}
               aria-label={ui.contact.callNow}
               onClick={() => trackEvent("phone_click", { location: "floating_button" })}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:h-14 sm:w-14"
             >
-              <BoxIcon name="phone" className="h-6 w-6" />
+              <BoxIcon name="phone" className="h-5 w-5" />
             </a>
           )} 
           {data.contact.whatsapp && (
@@ -140,9 +140,9 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
               rel="noopener noreferrer"
               aria-label={ui.contact.whatsappAction}
               onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-bg shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-ink-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:h-14 sm:w-14"
             >
-              <BoxIcon name="whatsapp" className="h-7 w-7" />
+              <BoxIcon name="whatsapp" className="h-6 w-6" />
             </a>
           )}
         </div>

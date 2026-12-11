@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale, SectionCopy, StatItem } from "@/types/cms";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface StatsSectionProps {
   locale: Locale;

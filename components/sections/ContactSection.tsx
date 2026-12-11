@@ -150,7 +150,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-ink/15 bg-surface-soft py-20 text-ink sm:py-28">
+    <section id="contact" className="scroll-mt-20 border-t border-ink/15 bg-section-hero-bg py-20 text-ink sm:py-28">
       <Container>
         <SectionHeading
           index="10"

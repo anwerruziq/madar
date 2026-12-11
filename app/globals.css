@@ -6,33 +6,33 @@
   --font-display-latin: "Italiana", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* MADAREC Architectural Color Palette — specific brief palette */
-  --bg: #F3F0E9;              /* Hero & Stats background — warm ivory */
-  --surface: #D8D2C7;         /* Warm Stone — card & divider backgrounds */
-  --surface-soft: #FFFFFF;    /* Soft White — clean light spaces & Services section */
+  /* MADAREC Beige Palette — brief-defined section colors */
+  --bg: #F7F4ED;              /* Ivory Beige — primary */
+  --surface: #E9E3D8;         /* Soft Beige — cards and secondary surfaces */
+  --surface-soft: #F7F4ED;    /* Ivory Beige — clean fields and cards */
   --ink: #292D32;             /* Charcoal — primary text & headings */
   --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
   --muted: #77736D;           /* Muted Gray — secondary text */
 
-  /* Section backgrounds per brief — distinct enough to feel each section transition */
-  --section-hero-bg: #F3F0E9;            /* Hero */
-  --section-about-bg: #E3E9E5;           /* About — sage-tinted gray-green */
-  --section-services-bg: #FFFFFF;        /* Services — clean white */
-  --section-quick-bg: #E9E3D8;           /* Quick Services — warm stone tint */
-  --section-projects-bg: #DCE6E3;        /* Projects — pale green-gray */
-  --section-stats-bg: #F3F0E9;           /* Stats */
-  --section-investment-bg: #E3E9E5;      /* Investment Advisory */
-  --section-inquiry-bg: #E9E3D8;         /* Inquiry CTA */
-  --footer-bg: #343A3C;                  /* Footer — deep charcoal, not pure black */
+  /* Alternating section backgrounds; ivory is dominant and adjacent repeats are avoided */
+  --section-hero-bg: #F7F4ED;
+  --section-about-bg: #F7F4ED;
+  --section-services-bg: #E9E3D8;
+  --section-quick-bg: #D5C7B2;
+  --section-projects-bg: #E9E3D8;
+  --section-stats-bg: #F7F4ED;
+  --section-investment-bg: #E9E3D8;
+  --section-inquiry-bg: #D5C7B2;
+  --footer-bg: #343A3C;                  /* Footer — deep charcoal, UNCHANGED */
 
   /* Supporting accent colors */
   --accent-bronze: #A68B68;              /* Bronze — buttons & important elements (used sparingly) */
   --accent-petroleum: #496C6A;           /* Petroleum Green — headings, icons, links */
 
-  --border: #E5E0D7;          /* Soft Border — light borders & dividers */
-  --hairline: #E5E0D7;        /* Soft Border — architectural hairline */
+  --border: #D5C7B2;          /* Sand Beige — borders & dividers */
+  --hairline: #D5C7B2;        /* Sand Beige — architectural hairline */
   --band: #292D32;            /* Charcoal — dark architectural bands (hero) */
-  --on-band: #F3F0E9;         /* Warm Ivory on Charcoal */
+  --on-band: #F7F4ED;         /* Warm Ivory on Charcoal */
   --scrim: #1E2125;           /* Deep Charcoal image scrim */
   --on-scrim: #FFFFFF;        /* Soft White over photography */
 }
@@ -81,6 +81,101 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* MADAREC responsive safeguards */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+main,
+section,
+footer,
+header,
+aside {
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .t-display {
+    font-size: 2.25rem;
+    line-height: 1.05;
+  }
+
+  [lang="ar"] .t-display {
+    font-size: 2.15rem;
+    line-height: 1.16;
+  }
+
+  .t-section {
+    font-size: 1.75rem;
+  }
+
+  [lang="ar"] .t-section {
+    font-size: 1.9rem;
+  }
+
+  section {
+    scroll-margin-top: 64px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  button,
+  a[href] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [class*="min-h-[420px]"] {
+    min-height: 280px !important;
+  }
+
+  [class*="min-h-[520px]"] {
+    min-height: 320px !important;
+  }
+
+  footer a,
+  footer p,
+  footer button {
+    overflow-wrap: anywhere;
+  }
+
+  .marquee-track,
+  .marquee-track-reverse {
+    animation-duration: 34s;
+  }
+}
+
+@media (max-width: 359px) {
+  .t-display {
+    font-size: 2rem;
+  }
+
+  [lang="ar"] .t-display {
+    font-size: 1.95rem;
+  }
+
+  [class*="min-h-[420px]"] {
+    min-height: 240px !important;
+  }
+
+  [class*="min-h-[520px]"] {
+    min-height: 280px !important;
+  }
 }
 
 /* Subtle architectural paper texture overlay */

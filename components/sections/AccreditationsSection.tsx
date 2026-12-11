@@ -27,7 +27,7 @@ export function AccreditationsSection({
   }
 
   return (
-    <section id="accreditations" className="scroll-mt-20 border-t border-hairline bg-section-about-bg py-20 text-ink sm:py-28">
+    <section id="accreditations" className="scroll-mt-20 border-t border-hairline bg-section-quick-bg py-20 text-ink sm:py-28">
       <Container>
         <SectionHeading
           index="08"

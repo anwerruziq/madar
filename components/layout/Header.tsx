@@ -134,7 +134,7 @@ export function Header({ locale }: HeaderProps) {
         }`}
       >
         <Container>
-          <nav aria-label={ui.brandArabic} className="flex h-20 items-center justify-between gap-4">
+          <nav aria-label={ui.brandArabic} className="flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
             {/* Brand Logo */}
             <a
               href={`/${locale}#home`}
@@ -145,7 +145,7 @@ export function Header({ locale }: HeaderProps) {
               aria-label={ui.brandArabic}
               className="flex shrink-0 items-center gap-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
-              <MadarecMark className="h-14 w-auto sm:h-16" />
+              <MadarecMark className="h-12 w-auto sm:h-14 lg:h-16" />
               <span className="hidden overflow-hidden border-s border-hairline ps-2.5 sm:inline-block">
                 <span className="brand-sub-emerge inline-block text-xs font-medium text-ink-body sm:text-sm">
                   {ui.brandSub}

@@ -25,7 +25,7 @@ export function ApproachSection({
   const sectorArticles = articles.filter((a) => a.published && a.id !== "art-1");
 
   return (
-    <section id="philosophy" className="scroll-mt-20 bg-section-about-bg py-24 sm:py-32">
+    <section id="philosophy" className="scroll-mt-20 bg-section-services-bg py-24 sm:py-32">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Sticky Editorial Intro */}

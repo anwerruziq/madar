@@ -1,13 +1,7 @@
 ﻿"use client";
 
 import {
-  Activity,
   Database,
-  Eye,
-  MessageSquare,
-  PhoneCall,
-  Users,
-  Globe,
   ArrowUpRight,
 } from "lucide-react";
 import type { ContactSubmission, SiteData } from "@/types/cms";
@@ -40,78 +34,6 @@ export function AdminOverviewView({
   onOpenAnalytics,
 }: AdminOverviewViewProps) {
   const t = adminCopy[locale].overview;
-  const isAr = locale === "ar";
-  const newCount = submissions.filter((s) => s.status === "new").length;
-  const hasGa4 = Boolean(ga4Report);
-  const clicksTotal = ga4Report
-    ? ga4Report.events.whatsapp_click + ga4Report.events.phone_click
-    : null;
-
-  const ga4StatusBadge = () => {
-    if (hasGa4) return "GA4 · 30d";
-    if (ga4Error === "ANALYTICS_NOT_CONFIGURED") {
-      return isAr ? "GA4 غير مضاف بعد" : "Config Missing";
-    }
-    if (ga4Error === "UNAUTHORIZED" || ga4Error === "INVALID_TOKEN" || ga4Error === "FORBIDDEN") {
-      return isAr ? "خطأ مصادقة" : "Auth Error";
-    }
-    if (ga4Error) {
-      return isAr ? "خطأ في تحميل بيانات GA4" : "GA4 Error";
-    }
-    return t.awaitingGa4;
-  };
-  const ga4BadgeText = ga4StatusBadge();
-
-  const kpiCards = [
-    {
-      id: "visits",
-      label: t.totalVisits,
-      value: ga4Report ? ga4Report.summary.sessions : null,
-      badge: ga4BadgeText,
-      icon: Globe,
-      isLive: hasGa4,
-    },
-    {
-      id: "visitors",
-      label: t.visitors,
-      value: ga4Report ? ga4Report.summary.activeUsers : null,
-      badge: ga4BadgeText,
-      icon: Users,
-      isLive: hasGa4,
-    },
-    {
-      id: "sessions",
-      label: t.sessions,
-      value: ga4Report ? ga4Report.summary.sessions : null,
-      badge: ga4BadgeText,
-      icon: Activity,
-      isLive: hasGa4,
-    },
-    {
-      id: "pageviews",
-      label: t.pageViews,
-      value: ga4Report ? ga4Report.summary.pageViews : null,
-      badge: ga4BadgeText,
-      icon: Eye,
-      isLive: hasGa4,
-    },
-    {
-      id: "requests",
-      label: t.contactRequests,
-      value: submissions.length,
-      badge: `${newCount} ${t.newBadge}`,
-      icon: MessageSquare,
-      isLive: true,
-    },
-    {
-      id: "clicks",
-      label: t.whatsappAndCalls,
-      value: clicksTotal,
-      badge: ga4BadgeText,
-      icon: PhoneCall,
-      isLive: hasGa4,
-    },
-  ];
 
   const recentSubmissions = submissions.slice(0, 5);
 

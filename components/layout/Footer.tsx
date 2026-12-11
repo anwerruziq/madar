@@ -42,10 +42,10 @@ export function Footer({ locale, data }: FooterProps) {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-50"
+          className="object-cover object-[58%_center] sm:object-[52%_center] lg:object-center"
           priority
         />
-        <div className="absolute inset-0 bg-[#343A3C]/90" />
+        <div className="absolute inset-0 bg-[#343A3C]/20" />
       </div>
 
       <Container className="relative z-10">
