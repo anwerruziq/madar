@@ -71,10 +71,10 @@ export function InvestmentAdvisorySection({
                   <button
                     type="button"
                     onClick={() => onSelectAdvisory(item.title[locale])}
-                    className="inline-flex items-center gap-2 font-mono text-xs text-ink transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                    className="inline-flex min-h-10 items-center justify-center gap-2 border border-hairline px-4 py-2 font-mono text-xs text-ink transition-colors duration-300 hover:border-bronze hover:bg-bronze hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                   >
                     <span>{ctaLabel}</span>
-                    <BoxIcon name={arrowName} className="h-4 w-4" />
+                    <BoxIcon name={arrowName} className="h-4 w-4 text-ink transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </button>
                 </div>
               </article>

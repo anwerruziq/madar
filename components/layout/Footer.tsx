@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { Locale, SiteData } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent } from "@/lib/analytics";
@@ -33,16 +34,27 @@ export function Footer({ locale, data }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-on-band/20 bg-footer-bg text-on-band">
-      <Container>
+    <footer className="border-t border-on-band/20 text-on-band relative overflow-hidden">
+      {/* Architectural Background Image with Dark Overlay */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/image/32.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-50"
+          priority
+        />
+        <div className="absolute inset-0 bg-[#343A3C]/90" />
+      </div>
+
+      <Container className="relative z-10">
         {/* Minimal Three-Column Footer */}
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Column 1: Logo, Short Description, Office Location */}
           <div data-gsap-reveal="true">
             <a href="#home" className="inline-flex items-center gap-3 text-on-band">
-              <span className="inline-flex items-center justify-center rounded bg-on-band/10 p-1.5">
-                <MadarecMark className="h-14 w-auto" />
-              </span>
+              <MadarecMark className="h-14 w-auto" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-on-band/80">
               {data.sectionCopy.footerTagline[locale]}

@@ -167,7 +167,7 @@ export function ContactSection({
               <a
                 href={`tel:${cleanPhone}`}
                 onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-accent-petroleum px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-accent-petroleum/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-petroleum"
               >
                 <BoxIcon name="phone" className="h-5 w-5" />
                 <span>{ui.callNow}</span>
@@ -203,7 +203,7 @@ export function ContactSection({
                     href={`mailto:${contact.email}`}
                     dir="ltr"
                     onClick={() => trackEvent("email_click", { location: "contact_section" })}
-                    className="break-all underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
+                    className="break-all transition-colors hover:text-olive"
                   >
                     {contact.email}
                   </a>
@@ -220,7 +220,7 @@ export function ContactSection({
                     href={`tel:${cleanPhone}`}
                     dir="ltr"
                     onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                    className="underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
+                    className="transition-colors hover:text-olive"
                   >
                     {contact.phone}
                   </a>
@@ -274,7 +274,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => setMapOpen(true)}
-                    className="inline-flex items-center gap-2 text-start underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                    className="inline-flex items-center gap-2 text-start transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                   >
                     <span>{contact.address[locale]}</span>
                   </button>
@@ -283,7 +283,7 @@ export function ContactSection({
                       <button
                         type="button"
                         onClick={() => setMapOpen(true)}
-                        className="mt-2 inline-block font-mono text-xs text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-olive"
+                        className="mt-2 inline-block font-mono text-xs text-ink transition-colors hover:text-olive"
                       >
                         {ui.openMaps}
                       </button>
@@ -488,9 +488,21 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 bg-bronze px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                   >
-                    <span>{status === "submitting" ? ui.form.submitting : ui.form.submit}</span>
+                    {status === "submitting" ? (
+                      <>
+                        <span className="relative flex h-3.5 w-3.5 shrink-0">
+                          <span
+                            className="animate-spin block h-full w-full rounded-full border-2 border-current border-t-transparent"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="ml-2">{ui.form.submitting}</span>
+                      </>
+                    ) : (
+                      ui.form.submit
+                    )}
                   </button>
                 </form>
               )}

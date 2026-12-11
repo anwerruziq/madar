@@ -44,12 +44,12 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
             <a
               href="#contact"
               onClick={() => trackEvent("main_cta_click", { location: "inquiry_band" })}
-              className="group inline-flex items-center gap-3 border-b border-ink/40 pb-2 font-mono text-sm text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="group inline-flex min-h-11 items-center justify-center gap-2.5 bg-bronze px-5 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze sm:min-h-12"
             >
               <span>{copy.ctaButton[locale]}</span>
               <BoxIcon
                 name={locale === "ar" ? "arrow-left" : "arrow-right"}
-                className="h-4 w-4 text-olive transition-transform duration-300 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5"
+                className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               />
             </a>
 
