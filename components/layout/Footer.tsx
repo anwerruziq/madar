@@ -76,10 +76,7 @@ export function Footer({ locale, data }: FooterProps) {
                     href={`#${item.id}`}
                     className="group inline-flex text-on-band/75 transition-colors hover:text-on-band"
                   >
-                    <span className="kaze-link-slide">
-                      <span>{item.label}</span>
-                      <span aria-hidden="true">{item.label}</span>
-                    </span>
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
