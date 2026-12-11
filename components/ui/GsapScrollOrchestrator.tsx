@@ -84,10 +84,10 @@ export function GsapScrollOrchestrator({ locale }: GsapScrollOrchestratorProps) 
               onEnter: (batch) => animateRevealBatch(batch),
               onEnterBack: (batch) => animateRevealBatch(batch),
               onLeave: (batch) => {
-                gsap.set(batch, { opacity: 0, y: -shiftY * 0.7 });
+                gsap.set(batch, { opacity: 1, y: 0 });
               },
               onLeaveBack: (batch) => {
-                gsap.set(batch, { opacity: 0, y: shiftY });
+                gsap.set(batch, { opacity: 1, y: 0 });
               },
             });
           }

@@ -167,7 +167,7 @@ export function ContactSection({
               <a
                 href={`tel:${cleanPhone}`}
                 onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-accent-petroleum px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-accent-petroleum/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-petroleum"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#4B5052] px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-[#343A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C]"
               >
                 <BoxIcon name="phone" className="h-5 w-5" />
                 <span>{ui.callNow}</span>

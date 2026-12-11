@@ -38,7 +38,7 @@ export function Footer({ locale, data }: FooterProps) {
       {/* Architectural Background Image with Dark Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/image/32.webp"
+          src="/image/31.webp"
           alt=""
           fill
           sizes="100vw"

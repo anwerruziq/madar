@@ -135,17 +135,17 @@ export function ServicesSection({
                   key={qs.id}
                   data-gsap-reveal="true"
                   data-gsap-delay={qs.order * 40}
-                  className="border border-hairline bg-surface-soft p-3 text-ink transition-colors duration-300 hover:border-bronze/50"
+                  className="group border border-hairline bg-surface-soft p-4 text-ink transition-colors duration-300 hover:border-bronze/50 sm:p-5"
                 >
                   <button
                     type="button"
                     onClick={() => onQuickServiceSelect(qs.title[locale])}
-                    className="w-full"
+                    className="min-h-32 w-full text-start sm:min-h-36"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-bg mb-1.5 shrink-0 transition-colors duration-300 hover:border-bronze/50">
+                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-md border border-hairline bg-bg shrink-0 transition-colors duration-300 group-hover:border-bronze/50 sm:h-14 sm:w-14">
                       <BoxIcon
                         name={iconName}
-                        className="h-5 w-5 text-ink transition-colors duration-300 group-hover:text-bronze"
+                        className="h-7 w-7 shrink-0 transition-colors sm:h-8 sm:w-8"
                         aria-hidden="true"
                       />
                     </div>
