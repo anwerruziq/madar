@@ -48,15 +48,15 @@ export function AdminOverviewView({
     : null;
 
   const ga4StatusBadge = () => {
-    if (hasGa4) return "GA4 آ· 30d";
+    if (hasGa4) return "GA4 · 30d";
     if (ga4Error === "ANALYTICS_NOT_CONFIGURED") {
-      return isAr ? "ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط±ط¨ط· ظ†ط§ظ‚طµط©" : "Config Missing";
+      return isAr ? "GA4 غير مضاف بعد" : "Config Missing";
     }
     if (ga4Error === "UNAUTHORIZED" || ga4Error === "INVALID_TOKEN" || ga4Error === "FORBIDDEN") {
-      return isAr ? "ط®ط·ط£ طµظ„ط§ط­ظٹط§طھ" : "Auth Error";
+      return isAr ? "خطأ مصادقة" : "Auth Error";
     }
     if (ga4Error) {
-      return isAr ? "ظپط´ظ„ ط§ظ„ط§طھطµط§ظ„ ط¨ظ€ GA4" : "GA4 Error";
+      return isAr ? "خطأ في تحميل بيانات GA4" : "GA4 Error";
     }
     return t.awaitingGa4;
   };
@@ -206,7 +206,7 @@ export function AdminOverviewView({
                       {sub.fullName || sub.phone}
                     </p>
                     <p className="mt-0.5 text-xs text-muted">
-                      {[sub.service, sub.projectLocation].filter(Boolean).join(" آ· ")}
+                      {[sub.service, sub.projectLocation].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">

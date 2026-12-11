@@ -262,6 +262,7 @@ export const defaultSiteData: SiteData = {
       id: "srv-4",
       slug: "licensing-and-approvals",
       order: 4,
+      categoryGroup: "A",
       title: { ar: "التراخيص والاعتمادات", en: "Licensing & Approvals" },
       shortDescription: {
         ar: "إعداد المخططات الهندسية ومتابعة اعتمادها والتنسيق مع الجهات الحكومية والتنظيمية.",
@@ -306,6 +307,7 @@ export const defaultSiteData: SiteData = {
       id: "srv-6",
       slug: "project-construction-management",
       order: 6,
+      categoryGroup: "D",
       title: { ar: "إدارة المشاريع والإشراف", en: "Project Management & Supervision" },
       shortDescription: {
         ar: "إدارة المشاريع والإشراف الهندسي وضبط الجودة وإدارة المخاطر.",
@@ -1189,7 +1191,7 @@ export const defaultSiteData: SiteData = {
     },
   ],
   contact: {
-    email: "madar.e.c@hotmail.com",
+    email: "info@madarec.com",
     phone: "+966 50 124 3331",
     whatsapp: "+966 50 124 3331",
     address: {

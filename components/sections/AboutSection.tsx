@@ -17,7 +17,7 @@ export function AboutSection({ locale, about }: AboutSectionProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section id="about" className="scroll-mt-20 bg-bg py-24 text-ink sm:py-32">
+    <section id="about" className="scroll-mt-20 bg-accent-third-tint py-24 text-ink sm:py-32">
       <Container>
         <SectionHeading
           index="02"

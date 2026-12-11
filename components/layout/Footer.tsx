@@ -33,7 +33,7 @@ export function Footer({ locale, data }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-on-band/20 bg-band text-on-band">
+    <footer className="border-t border-on-band/20 bg-footer-bg text-on-band">
       <Container>
         {/* Minimal Three-Column Footer */}
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">

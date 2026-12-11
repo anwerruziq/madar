@@ -25,7 +25,7 @@ export function InvestmentAdvisorySection({
   return (
     <section
       id="investment-advisory"
-      className="scroll-mt-20 border-t border-hairline bg-bg py-24 text-ink sm:py-32"
+      className="scroll-mt-20 border-t border-hairline bg-accent-primary-tint py-24 text-ink sm:py-32"
     >
       <Container>
         <SectionHeading

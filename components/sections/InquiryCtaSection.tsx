@@ -14,7 +14,7 @@ interface InquiryCtaSectionProps {
 
 export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-surface-soft py-24 text-ink sm:py-32">
+    <section className="relative overflow-hidden bg-accent-primary-tint py-24 text-ink sm:py-32">
       {copy.ctaBackgroundImage && (
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           <div data-gsap-parallax="true" className="absolute -inset-y-8 inset-x-0">

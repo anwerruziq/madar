@@ -86,7 +86,7 @@ export function ServicesSection({
   const arrowName: BoxIconName = locale === "ar" ? "arrow-left" : "arrow-right";
 
   return (
-    <section id="services" className="scroll-mt-20 bg-bg py-24 text-ink sm:py-32">
+    <section id="services" className="scroll-mt-20 bg-accent-primary-tint py-24 text-ink sm:py-32">
       <Container>
         <SectionHeading
           index="03"

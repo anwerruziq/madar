@@ -29,7 +29,7 @@ async function sendContactEmail(body: Record<string, unknown>): Promise<boolean>
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS?.trim();
   const from = process.env.SMTP_FROM?.trim() || user;
-  const recipient = process.env.SERVICE_REQUEST_TO_EMAIL?.trim() || "madar.e.c@hotmail.com";
+  const recipient = process.env.SERVICE_REQUEST_TO_EMAIL?.trim() || "info@madarec.com";
 
   if (!host || !user || !pass || !from) {
     console.warn("Contact email notification skipped: SMTP is not configured.");
