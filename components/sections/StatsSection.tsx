@@ -62,14 +62,14 @@ function AnimatedStatValue({
 
   if (target === null || target === undefined) {
     return (
-      <span className="font-mono text-2xl font-light tracking-[-0.02em] text-on-band sm:text-3xl">
+      <span className="font-mono text-2xl font-light tracking-[-0.02em] text-ink sm:text-3xl">
         {stat.placeholderDisplay[locale]}
       </span>
     );
   }
 
   return (
-    <span className="font-mono text-3xl font-medium leading-none tracking-[-0.02em] text-on-band sm:text-4xl lg:text-[2.65rem]" dir="ltr">
+    <span className="font-mono text-3xl font-medium leading-none tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.65rem]" dir="ltr">
       {display}
       {stat.suffix && <span className="text-olive">{stat.suffix}</span>}
     </span>
@@ -107,7 +107,7 @@ export function StatsSection({ locale, copy, stats }: StatsSectionProps) {
   }, []);
 
   return (
-    <section id="stats" ref={sectionRef} className="scroll-mt-20 border-t border-on-band/15 bg-band text-on-band">
+    <section id="stats" ref={sectionRef} className="scroll-mt-20 border-t border-hairline bg-bg text-ink">
       <Container>
         <div className="grid lg:grid-cols-12">
           {/* KAZE 50/50 Stone Impact Panel */}
@@ -130,7 +130,7 @@ export function StatsSection({ locale, copy, stats }: StatsSectionProps) {
                     reducedMotion={reduced}
                   />
                 </dt>
-                <dd className="mt-4 pt-4 text-xs leading-relaxed text-on-band/75 sm:text-sm">
+                <dd className="mt-4 pt-4 text-xs leading-relaxed text-ink/75 sm:text-sm">
                   <span
                     aria-hidden="true"
                     data-gsap-rule="true"

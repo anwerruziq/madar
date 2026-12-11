@@ -107,6 +107,15 @@ export interface ServiceItem {
   seoDescription?: LocalizedText;
 }
 
+export interface QuickServiceItem {
+  id: string;
+  order: number;
+  title: LocalizedText;
+  description: LocalizedText;
+  iconName: string;
+  active: boolean;
+}
+
 export interface ProjectCategory {
   id: string;
   slug: string;
@@ -217,6 +226,8 @@ export interface SectionCopy {
   servicesEyebrow: LocalizedText;
   servicesTitle: LocalizedText;
   servicesDescription: LocalizedText;
+  quickServicesTitle: LocalizedText;
+  quickServicesDescription: LocalizedText;
   statsEyebrow: LocalizedText;
   approachEyebrow: LocalizedText;
   approachTitle: LocalizedText;
@@ -245,6 +256,7 @@ export interface SiteData {
   about: AboutContent;
   sectionCopy: SectionCopy;
   services: ServiceItem[];
+  quickServices: QuickServiceItem[];
   projectCategories: ProjectCategory[];
   projects: ProjectItem[];
   stats: StatItem[];

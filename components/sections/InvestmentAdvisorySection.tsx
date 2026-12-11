@@ -25,7 +25,7 @@ export function InvestmentAdvisorySection({
   return (
     <section
       id="investment-advisory"
-      className="scroll-mt-20 border-t border-on-band/15 bg-band py-24 text-on-band sm:py-32"
+      className="scroll-mt-20 border-t border-hairline bg-bg py-24 text-ink sm:py-32"
     >
       <Container>
         <SectionHeading
@@ -33,10 +33,9 @@ export function InvestmentAdvisorySection({
           eyebrow={investmentAdvisoryCopy.eyebrow[locale]}
           title={investmentAdvisoryCopy.title[locale]}
           description={investmentAdvisoryCopy.description[locale]}
-          dark
         />
 
-        <p className="mt-6 inline-block border-s-2 border-olive ps-3 font-mono text-xs text-on-band/70">
+        <p className="mt-6 inline-block border-s-2 border-olive ps-3 font-mono text-xs text-ink/70">
           {locale === "ar"
             ? "ملاحظة: الخدمات الاستشارية الاستثمارية المتخصصة (مثل دراسات أعلى وأفضل استخدام HBU وتحليلات العائد ROI/IRR/NPV) تقدم حسب نطاق التعاقد وبعد التحقق من متطلبات المشروع."
             : "Note: Specialized investment advisory offerings (such as HBU studies and ROI/IRR/NPV modeling) are scoped per engagement subject to project verification."}
@@ -45,19 +44,19 @@ export function InvestmentAdvisorySection({
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
             <ScrollReveal key={item.id} delayMs={(idx % 3) * 60}>
-              <article className="flex h-full flex-col justify-between border border-on-band/15 bg-on-band/[0.04] p-6 transition-colors duration-300 hover:border-olive/70 hover:bg-on-band/[0.07]">
+              <article className="flex h-full flex-col justify-between border border-hairline bg-surface-soft p-6 transition-colors duration-300 hover:border-olive/70 hover:bg-surface">
                 <div>
                   <span className="font-mono text-xs text-olive">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 text-lg font-medium leading-snug text-on-band sm:text-xl">
+                  <h3 className="mt-3 text-lg font-medium leading-snug text-ink sm:text-xl">
                     {item.title[locale]}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-on-band/75">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
                     {item.summary[locale]}
                   </p>
                   {item.deliverables.length > 0 && (
-                    <ul className="mt-4 space-y-1.5 border-t border-on-band/10 pt-4 text-xs text-on-band/70">
+                    <ul className="mt-4 space-y-1.5 border-t border-hairline pt-4 text-xs text-ink/70">
                       {item.deliverables.map((del, dIdx) => (
                         <li key={dIdx} className="flex items-start gap-2">
                           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-olive" />
@@ -72,7 +71,7 @@ export function InvestmentAdvisorySection({
                   <button
                     type="button"
                     onClick={() => onSelectAdvisory(item.title[locale])}
-                    className="inline-flex items-center gap-2 font-mono text-xs text-surface transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                    className="inline-flex items-center gap-2 font-mono text-xs text-ink transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                   >
                     <span>{ctaLabel}</span>
                     <BoxIcon name={arrowName} className="h-4 w-4" />

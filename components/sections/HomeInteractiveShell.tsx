@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData } from "@/types/cms";
+import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData, QuickServiceItem } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
 import { ModalDrawer } from "@/components/ui/ModalDrawer";
@@ -47,6 +47,14 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
     }, 60);
   };
 
+  const handleQuickServiceSelect = (serviceTitle: string) => {
+    setPreselectedService(serviceTitle);
+    setSelectedService(null);
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  };
+
   return (
     <>
       <GsapScrollOrchestrator locale={locale} />
@@ -71,7 +79,9 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         locale={locale}
         copy={data.sectionCopy}
         services={data.services}
+        quickServices={data.quickServices}
         onSelectService={setSelectedService}
+        onQuickServiceSelect={handleQuickServiceSelect}
       />
 
       <StatsSection locale={locale} copy={data.sectionCopy} stats={data.stats} />

@@ -33,22 +33,22 @@ export function Footer({ locale, data }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-hairline bg-bg text-ink">
+    <footer className="border-t border-on-band/20 bg-band text-on-band">
       <Container>
         {/* Minimal Three-Column Footer */}
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Column 1: Logo, Short Description, Office Location */}
           <div data-gsap-reveal="true">
-            <a href="#home" className="inline-flex items-center gap-3 text-ink">
+            <a href="#home" className="inline-flex items-center gap-3 text-on-band">
               <MadarecMark className="h-14 w-auto" />
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-body">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-on-band/80">
               {data.sectionCopy.footerTagline[locale]}
             </p>
             <button
               type="button"
               onClick={() => setMapOpen(true)}
-              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-on-band/60 underline decoration-hairline underline-offset-4 transition-colors hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <BoxIcon name="map" className="h-4 w-4 shrink-0 text-olive" />
               <span>{data.contact.address[locale]}</span>
@@ -65,7 +65,7 @@ export function Footer({ locale, data }: FooterProps) {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="group inline-flex text-ink-body transition-colors hover:text-ink"
+                    className="group inline-flex text-on-band/80 transition-colors hover:text-on-band"
                   >
                     <span className="kaze-link-slide">
                       <span>{item.label}</span>
@@ -82,15 +82,15 @@ export function Footer({ locale, data }: FooterProps) {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
               {ui.footer.contact}
             </p>
-            <ul className="mt-5 space-y-3.5 text-base text-ink-body">
+            <ul className="mt-5 space-y-3.5 text-base text-on-band/80">
               <li>
                 <a
                   href={`mailto:${data.contact.email}`}
                   dir="ltr"
                   onClick={() => trackEvent("email_click", { location: "footer" })}
-                  className="inline-flex items-center gap-3 transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-3 transition-colors hover:text-on-band"
                 >
-                  <BoxIcon name="envelope" className="h-5 w-5 text-ink" />
+                  <BoxIcon name="envelope" className="h-5 w-5 text-on-band" />
                   <span>{data.contact.email}</span>
                 </a>
               </li>
@@ -99,9 +99,9 @@ export function Footer({ locale, data }: FooterProps) {
                   href={`tel:${cleanPhone}`}
                   dir="ltr"
                   onClick={() => trackEvent("phone_click", { location: "footer" })}
-                  className="inline-flex items-center gap-3 transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-3 transition-colors hover:text-on-band"
                 >
-                  <BoxIcon name="phone" className="h-5 w-5 text-ink" />
+                  <BoxIcon name="phone" className="h-5 w-5 text-on-band" />
                   <span>{data.contact.phone}</span>
                 </a>
               </li>
@@ -109,9 +109,9 @@ export function Footer({ locale, data }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => setMapOpen(true)}
-                  className="inline-flex items-center gap-3 text-start transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+                  className="inline-flex items-center gap-3 text-start transition-colors hover:text-on-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
                 >
-                  <BoxIcon name="map" className="h-5 w-5 shrink-0 text-ink" />
+                  <BoxIcon name="map" className="h-5 w-5 shrink-0 text-on-band" />
                   <span className="underline decoration-hairline underline-offset-4">
                     {data.contact.address[locale]}
                   </span>
@@ -130,7 +130,7 @@ export function Footer({ locale, data }: FooterProps) {
                       rel="noopener noreferrer"
                       aria-label="WhatsApp"
                       onClick={() => trackEvent("whatsapp_click", { location: "footer_social" })}
-                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
+                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
                     >
                       <BoxIcon name="whatsapp" className="h-7 w-7" />
                     </a>
@@ -141,7 +141,7 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
+                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
                     >
                       <BoxIcon name="linkedin" className="h-7 w-7" />
                     </a>
@@ -152,7 +152,7 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
+                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
                     >
                       <BoxIcon name="instagram" className="h-7 w-7" />
                     </a>
@@ -163,7 +163,7 @@ export function Footer({ locale, data }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="X"
-                      className="inline-flex items-center justify-center p-1 text-ink transition-colors hover:text-olive"
+                      className="inline-flex items-center justify-center p-1 text-on-band transition-colors hover:text-olive"
                     >
                       <BoxIcon name="twitter-x" className="h-7 w-7" />
                     </a>
@@ -174,7 +174,7 @@ export function Footer({ locale, data }: FooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline py-6 text-xs text-muted sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-on-band/20 py-6 text-xs text-on-band/60 sm:flex-row sm:items-center">
           <p>{copyrightText}</p>
           <p className="font-mono text-[0.7rem]">MADAREC · ARCHITECTURE &amp; ENGINEERING</p>
         </div>

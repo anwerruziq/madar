@@ -5,6 +5,7 @@ export type AdminTabId =
   | "analytics"
   | "submissions"
   | "services"
+  | "quickServices"
   | "projects"
   | "categories"
   | "team"
@@ -41,6 +42,7 @@ export const adminCopy = {
       analytics: "تحليلات الموقع",
       submissions: "طلبات العملاء",
       services: "الخدمات",
+      quickServices: "الخدمات السريعة",
       projects: "المشاريع",
       categories: "تصنيفات المشاريع",
       team: "فريق العمل",
@@ -65,6 +67,10 @@ export const adminCopy = {
       services: {
         title: "الخدمات الهندسية",
         desc: "تعديل الخدمات الأساسية والمخرجات والصور باللغتين.",
+      },
+      quickServices: {
+        title: "الخدمات السريعة",
+        desc: "إدارة بطاقات الخدمات السريعة المعروضة في قسم الخدمات باللغتين.",
       },
       projects: {
         title: "المشاريع",
@@ -199,6 +205,7 @@ export const adminCopy = {
       analytics: "Site Analytics",
       submissions: "Client Requests",
       services: "Services",
+      quickServices: "Quick Services",
       projects: "Projects",
       categories: "Project Categories",
       team: "Team",
@@ -223,6 +230,10 @@ export const adminCopy = {
       services: {
         title: "Engineering Services",
         desc: "Manage core services, deliverables, and imagery in Arabic and English.",
+      },
+      quickServices: {
+        title: "Quick Services",
+        desc: "Manage quick service cards displayed in the services section in Arabic and English.",
       },
       projects: {
         title: "Projects",

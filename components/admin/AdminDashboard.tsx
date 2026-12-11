@@ -35,6 +35,7 @@ import type {
   PartnerItem,
   ProjectCategory,
   ProjectItem,
+  QuickServiceItem,
   ServiceItem,
   SiteData,
   TeamMember,
@@ -154,6 +155,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
     { id: "analytics", label: t.nav.analytics, icon: TrendingUp },
     { id: "submissions", label: t.nav.submissions, icon: PhoneCall, badge: newSubmissionsCount },
     { id: "services", label: t.nav.services, icon: Briefcase },
+    { id: "quickServices", label: t.nav.quickServices, icon: LayoutDashboard },
     { id: "projects", label: t.nav.projects, icon: FolderKanban },
     { id: "categories", label: t.nav.categories, icon: Tags },
     { id: "team", label: t.nav.team, icon: Users },
@@ -178,6 +180,18 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
       active: true,
     };
     setData((d) => ({ ...d, services: [...d.services, item] }));
+  };
+
+  const addNewQuickService = () => {
+    const item: QuickServiceItem = {
+      id: `qs-${Date.now()}`,
+      order: data.quickServices.length + 1,
+      title: { ar: "خدمة سريعة جديدة", en: "New Quick Service" },
+      description: { ar: "وصف موجز للخدمة", en: "Brief service description" },
+      iconName: "compass",
+      active: true,
+    };
+    setData((d) => ({ ...d, quickServices: [...d.quickServices, item] }));
   };
 
   const addNewCategory = () => {
@@ -860,6 +874,181 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                           }))
                         }
                       />
+                    </div>
+                  ))}
+                </section>
+              )}
+
+              {/* 4. QUICK SERVICES */}
+              {activeTab === "quickServices" && (
+                <section className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border border-hairline bg-surface p-5">
+                    <h2 className="text-lg font-medium">إدارة الخدمات السريعة</h2>
+                    <button
+                      type="button"
+                      onClick={addNewQuickService}
+                      className="inline-flex items-center gap-2 bg-ink px-4 py-2 text-xs text-bg hover:bg-sage"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>إضافة خدمة سريعة</span>
+                    </button>
+                  </div>
+
+                  {data.quickServices.map((qs) => (
+                    <div key={qs.id} className="space-y-4 border border-hairline bg-surface p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="font-mono text-xs text-sage">
+                          #{String(qs.order).padStart(2, "0")} — {qs.id}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() =>
+                              runAction(
+                                () => upsertCollectionItem("quickServices", qs),
+                                `تم حفظ خدمة "${qs.title.ar}".`
+                              )
+                            }
+                            className="inline-flex items-center gap-1.5 bg-ink px-3.5 py-1.5 text-xs text-bg hover:bg-sage"
+                          >
+                            <Save className="h-3.5 w-3.5" />
+                            <span>حفظ</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmDelete({
+                                title: `هل أنت متأكد من حذف خدمة "${qs.title.ar}"؟`,
+                                onConfirm: async () => {
+                                  await deleteCollectionItem("quickServices", qs.id);
+                                  setData((d) => ({
+                                    ...d,
+                                    quickServices: d.quickServices.filter(
+                                      (x) => x.id !== qs.id
+                                    ),
+                                  }));
+                                  notify("ok", "تم حذف الخدمة.");
+                                },
+                              })
+                            }
+                            className="inline-flex items-center gap-1 border border-red-700/40 px-3 py-1.5 text-xs text-red-800 hover:bg-red-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>حذف</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        <div>
+                          <label className="text-xs text-ink">المعرف (ID)</label>
+                          <input
+                            type="text"
+                            dir="ltr"
+                            value={qs.id}
+                            onChange={(e) =>
+                              setData((d) => ({
+                                ...d,
+                                quickServices: d.quickServices.map((q) =>
+                                  q.id === qs.id ? { ...q, id: e.target.value } : q
+                                ),
+                              }))
+                            }
+                            className="mt-1 w-full border border-hairline bg-bg px-3 py-2 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-ink">الترتيب</label>
+                          <input
+                            type="number"
+                            value={qs.order}
+                            onChange={(e) =>
+                              setData((d) => ({
+                                ...d,
+                                quickServices: d.quickServices.map((q) =>
+                                  q.id === qs.id ? { ...q, order: Number(e.target.value) } : q
+                                ),
+                              }))
+                            }
+                            className="mt-1 w-full border border-hairline bg-bg px-3 py-2 text-xs"
+                          />
+                        </div>
+                        <div className="flex items-end pb-2">
+                          <label className="flex items-center gap-2 text-xs text-ink">
+                            <input
+                              type="checkbox"
+                              checked={qs.active}
+                              onChange={(e) =>
+                                setData((d) => ({
+                                  ...d,
+                                  quickServices: d.quickServices.map((q) =>
+                                    q.id === qs.id ? { ...q, active: e.target.checked } : q
+                                  ),
+                                }))
+                              }
+                            />
+                            <span>ظاهر بالموقع</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <BilingualField
+                        label="اسم الخدمة"
+                        value={qs.title}
+                        onChange={(v) =>
+                          setData((d) => ({
+                            ...d,
+                            quickServices: d.quickServices.map((q) =>
+                              q.id === qs.id ? { ...q, title: v } : q
+                            ),
+                          }))
+                        }
+                      />
+                      <BilingualField
+                        label="الوصف الموجز"
+                        multiline
+                        rows={2}
+                        value={qs.description}
+                        onChange={(v) =>
+                          setData((d) => ({
+                            ...d,
+                            quickServices: d.quickServices.map((q) =>
+                              q.id === qs.id ? { ...q, description: v } : q
+                            ),
+                          }))
+                        }
+                      />
+                      <div>
+                        <label className="text-xs text-ink">الأيقونة</label>
+                        <select
+                          value={qs.iconName}
+                          onChange={(e) =>
+                            setData((d) => ({
+                              ...d,
+                              quickServices: d.quickServices.map((q) =>
+                                q.id === qs.id ? { ...q, iconName: e.target.value } : q
+                              ),
+                            }))
+                          }
+                          className="mt-1 w-full border border-hairline bg-bg px-3 py-2 text-xs"
+                        >
+                          <option value="file">ملف / وثيقة (رخص البناء)</option>
+                          <option value="ruler">مسطرة قياس (الرفع المساحي)</option>
+                          <option value="compass">فرجار هندسي (التصميم الهندسي)</option>
+                          <option value="shield-check">درع معتمد (شهادات الإشغال)</option>
+                          <option value="buildings">مبانٍ (فرز الوحدات العقارية)</option>
+                          <option value="task">مهمة (الإشراف الهندسي)</option>
+                          <option value="map-alt">خريطة (الدراسات المرورية)</option>
+                          <option value="bar-chart">مخطط بياني (دراسات الجدوى)</option>
+                          <option value="landmark">معلم (التطوير العقاري)</option>
+                          <option value="calculator">آلة حاسبة</option>
+                          <option value="landmark">معلم/معالم</option>
+                        </select>
+                        <p className="mt-1 text-xs text-muted">
+                          اختر أيقونة خطية هندسية موحدة الحجم والسماكة.
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </section>

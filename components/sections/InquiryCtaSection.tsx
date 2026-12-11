@@ -14,7 +14,7 @@ interface InquiryCtaSectionProps {
 
 export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-band py-24 text-on-band sm:py-32">
+    <section className="relative overflow-hidden bg-surface-soft py-24 text-ink sm:py-32">
       {copy.ctaBackgroundImage && (
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           <div data-gsap-parallax="true" className="absolute -inset-y-8 inset-x-0">
@@ -26,7 +26,7 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
               className="object-cover opacity-15"
             />
           </div>
-          <div className="absolute inset-0 bg-band/82" />
+          <div className="absolute inset-0 bg-surface-soft/90" />
         </div>
       )}
 
@@ -34,7 +34,7 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-8">
             <ScrollReveal type="line">
-              <h2 className="t-display font-medium tracking-[-0.03em] text-on-band">
+              <h2 className="t-display font-medium tracking-[-0.03em] text-ink">
                 {copy.ctaTitle[locale]}
               </h2>
             </ScrollReveal>
@@ -44,7 +44,7 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
             <a
               href="#contact"
               onClick={() => trackEvent("main_cta_click", { location: "inquiry_band" })}
-              className="group inline-flex items-center gap-3 border-b border-on-band/40 pb-2 font-mono text-sm text-on-band transition-colors hover:border-on-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="group inline-flex items-center gap-3 border-b border-ink/40 pb-2 font-mono text-sm text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <span>{copy.ctaButton[locale]}</span>
               <BoxIcon
@@ -53,7 +53,7 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
               />
             </a>
 
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-on-band/80">
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-ink/80">
               {copy.ctaDescription[locale]}
             </p>
           </div>
