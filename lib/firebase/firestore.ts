@@ -11,7 +11,7 @@ import {
   orderBy,
   query,
 } from "firebase/firestore";
-import { getFirebaseApp, isFirebaseConfigured } from "./config";
+import { getFirebaseApp, ensureFirebaseApp, isFirebaseConfigured } from "./config";
 import { defaultSiteData } from "@/lib/data/defaults";
 import type {
   SiteData,
@@ -38,8 +38,14 @@ function getDb() {
   return getFirestore(app);
 }
 
+async function getDbAsync() {
+  const app = await ensureFirebaseApp();
+  if (!app) return null;
+  return getFirestore(app);
+}
+
 async function safeGetDoc<T>(col: string, id: string, fallback: T): Promise<T> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) return fallback;
   try {
     const snap = await getDoc(doc(db, col, id));
@@ -57,7 +63,7 @@ async function safeGetCollection<T extends { id: string }>(
   fallback: T[],
   orderField: string = "order"
 ): Promise<T[]> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) return fallback;
   try {
     const q = query(collection(db, colName), orderBy(orderField, "asc"));
@@ -129,7 +135,7 @@ export async function submitContactInquiry(
   payload: Omit<ContactSubmission, "id" | "status" | "createdAt">,
   options?: { idempotencyKey?: string }
 ): Promise<{ savedToFirestore: boolean; emailSent: boolean; id?: string }> {
-  const db = getDb();
+  const db = await getDbAsync();
   const record: Omit<ContactSubmission, "id"> = {
     ...payload,
     status: "new",
@@ -172,7 +178,7 @@ export async function submitContactInquiry(
 
 // --- Admin Write Operations (Require Authenticated Admin per Firestore Rules) ---
 export async function saveSiteContentDoc<T extends object>(docId: string, data: T): Promise<void> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) throw new Error("Firebase is not configured.");
   await setDoc(doc(db, "siteContent", docId), data, { merge: true });
 }
@@ -181,19 +187,19 @@ export async function upsertCollectionItem<T extends { id: string }>(
   colName: string,
   item: T
 ): Promise<void> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) throw new Error("Firebase is not configured.");
   await setDoc(doc(db, colName, item.id), item, { merge: true });
 }
 
 export async function deleteCollectionItem(colName: string, id: string): Promise<void> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) throw new Error("Firebase is not configured.");
   await deleteDoc(doc(db, colName, id));
 }
 
 export async function fetchContactSubmissions(): Promise<ContactSubmission[]> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) return [];
   const q = query(collection(db, "contactSubmissions"), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
@@ -204,13 +210,13 @@ export async function updateSubmissionStatus(
   id: string,
   status: ContactSubmission["status"]
 ): Promise<void> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) throw new Error("Firebase is not configured.");
   await updateDoc(doc(db, "contactSubmissions", id), { status });
 }
 
 export async function seedInitialContentToFirestore(data: SiteData): Promise<void> {
-  const db = getDb();
+  const db = await getDbAsync();
   if (!db) throw new Error("Firebase is not configured.");
 
   await Promise.all([

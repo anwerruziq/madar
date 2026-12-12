@@ -3,13 +3,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { User } from "firebase/auth";
 import { Lock, AlertTriangle, Eye, EyeOff } from "lucide-react";
-import { isFirebaseConfigured } from "@/lib/firebase/config";
+import { ensureFirebaseApp, isFirebaseConfigured } from "@/lib/firebase/config";
 import { loginAdmin, logoutAdmin, subscribeAdminAuth } from "@/lib/firebase/auth";
 import { MadarecLogo } from "@/components/layout/Header";
 import { AdminDashboard } from "./AdminDashboard";
 
 export function AdminAuthGate() {
-  const configured = isFirebaseConfigured();
+  const [configured, setConfigured] = useState(() => isFirebaseConfigured());
   const [authState, setAuthState] = useState<{
     user: User | null;
     isAdmin: boolean;
@@ -23,8 +23,19 @@ export function AdminAuthGate() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const unsub = subscribeAdminAuth((next) => setAuthState(next));
-    return () => unsub();
+    let active = true;
+    let unsub: (() => void) | undefined;
+
+    ensureFirebaseApp().then((app) => {
+      if (!active) return;
+      setConfigured(Boolean(app) || isFirebaseConfigured());
+      unsub = subscribeAdminAuth((next) => setAuthState(next));
+    });
+
+    return () => {
+      active = false;
+      unsub?.();
+    };
   }, []);
 
   useEffect(() => {
