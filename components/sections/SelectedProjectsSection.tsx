@@ -93,7 +93,7 @@ export function SelectedProjectsSection({
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-hairline/70 bg-band text-start shadow-[0_4px_16px_rgba(41,45,50,0.06)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-1.5 md:hover:shadow-[0_20px_40px_rgba(41,45,50,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    className="group relative block w-full cursor-pointer overflow-hidden bg-band text-start transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   >
                     <div
                       data-gsap-image="true"
@@ -108,7 +108,7 @@ export function SelectedProjectsSection({
                             loading="lazy"
                             decoding="async"
                             sizes="(min-width: 1200px) 660px, (min-width: 640px) 48vw, 94vw"
-                            className="object-cover transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                            className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                           />
                         </div>
                       ) : (
@@ -131,7 +131,7 @@ export function SelectedProjectsSection({
                         <span dir="ltr">{project.year}</span>
                       </div>
 
-                      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                      <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
                         <p className="font-mono text-[0.7rem] text-surface/80">
                           {project.categoryLabel[locale]} · {project.location[locale]}
                         </p>
