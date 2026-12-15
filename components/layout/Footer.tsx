@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { MapModal } from "@/components/ui/MapModal";
 import { BoxIcon } from "@/components/ui/BoxIcon";
+import { MadarecMark } from "@/components/layout/Header";
 
 interface FooterProps {
   locale: Locale;
@@ -48,14 +49,7 @@ export function Footer({ locale, data }: FooterProps) {
           {/* Brand */}
           <div data-gsap-reveal="true" className="md:col-span-5 lg:col-span-5">
             <a href="#home" className="inline-flex items-center" aria-label="MADAREC">
-              <Image
-                src="/images/footer-logo.png"
-                alt="MADAREC Engineering Consultancy"
-                width={300}
-                height={126}
-                priority
-                className="h-14 w-auto max-w-[280px] object-contain sm:h-16 sm:max-w-[300px]"
-              />
+              <MadarecMark className="h-14 w-auto brightness-0 invert sm:h-16" />
             </a>
             <p className="mt-4 max-w-md text-sm leading-[1.8] text-on-band/75">
               {data.sectionCopy.footerTagline[locale]}

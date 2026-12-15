@@ -185,7 +185,7 @@ export function ServicesSection({
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {UNIFIED_SERVICES.map((group, index) => (
             <button
               key={group.id}
@@ -193,15 +193,17 @@ export function ServicesSection({
               data-gsap-reveal="true"
               data-gsap-delay={index * 70}
               onClick={() => onQuickServiceSelect(group.title[locale])}
-              className="group flex h-full flex-col items-center rounded-2xl border border-hairline bg-surface-soft p-7 text-center shadow-[0_2px_10px_rgba(41,45,50,0.03)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-olive hover:shadow-[0_16px_36px_rgba(41,45,50,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:p-8"
+              className="group flex h-full flex-col items-start rounded-2xl border border-hairline bg-surface-soft p-5 text-start shadow-[0_2px_10px_rgba(41,45,50,0.03)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-olive hover:shadow-[0_16px_36px_rgba(41,45,50,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:items-center sm:p-8 sm:text-center"
             >
-              <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-hairline bg-surface text-olive transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3 group-hover:border-olive group-hover:bg-olive group-hover:text-bg">
-                <BoxIcon name={group.icon} className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true" />
-              </span>
+              <div className="flex w-full items-center gap-3.5 sm:flex-col sm:gap-0">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface text-olive transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3 group-hover:border-olive group-hover:bg-olive group-hover:text-bg sm:h-16 sm:w-16 sm:rounded-2xl">
+                  <BoxIcon name={group.icon} className="h-6 w-6 sm:h-10 sm:w-10" aria-hidden="true" />
+                </span>
 
-              <h3 className="mt-5 text-lg font-semibold leading-[1.35] text-ink sm:text-xl">
-                {group.title[locale]}
-              </h3>
+                <h3 className="text-base font-semibold leading-[1.35] text-ink sm:mt-5 sm:text-xl">
+                  {group.title[locale]}
+                </h3>
+              </div>
 
               <ul className="mt-5 w-full space-y-2.5 border-t border-hairline/70 pt-5 text-start">
                 {group.subServices.map((sub, i) => (

@@ -127,7 +127,7 @@ export function Header({ locale }: HeaderProps) {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        className={`sticky top-0 z-[70] border-b transition-all duration-300 ${
           scrolled
             ? "border-hairline bg-bg/92 backdrop-blur-md"
             : "border-hairline/75 bg-bg/85 backdrop-blur-sm"
@@ -254,18 +254,10 @@ export function Header({ locale }: HeaderProps) {
         aria-modal={mobileOpen ? true : undefined}
         aria-label={ui.nav.menuTitle}
         aria-hidden={!mobileOpen}
-        className={`fixed inset-y-3 z-[60] flex w-[86vw] max-w-[360px] flex-col rounded-2xl border border-hairline bg-bg/95 text-ink shadow-[0_20px_50px_rgba(41,45,50,0.18)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
-          isRtl
-            ? `right-3 ${
-                mobileOpen
-                  ? "visible translate-x-0 scale-100 opacity-100 pointer-events-auto"
-                  : "invisible translate-x-8 scale-95 opacity-0 pointer-events-none"
-              }`
-            : `left-3 ${
-                mobileOpen
-                  ? "visible translate-x-0 scale-100 opacity-100 pointer-events-auto"
-                  : "invisible -translate-x-8 scale-95 opacity-0 pointer-events-none"
-              }`
+        className={`fixed inset-x-4 top-24 z-[60] mx-auto flex max-h-[72dvh] w-auto max-w-md flex-col rounded-2xl border border-hairline bg-bg/95 text-ink shadow-[0_20px_50px_rgba(41,45,50,0.18)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          mobileOpen
+            ? "visible translate-y-0 scale-100 opacity-100 pointer-events-auto"
+            : "invisible -translate-y-4 scale-95 opacity-0 pointer-events-none"
         }`}
       >
         {/* Drawer Header Bar */}
