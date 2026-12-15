@@ -1,371 +1,221 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import type {
-  Locale,
-  SectionCopy,
-  ServiceItem,
-  QuickServiceItem,
-} from "@/types/cms";
-import { getUi } from "@/lib/i18n/ui";
-import { engineeringCategoryGroups } from "@/lib/data/serviceCatalog";
+import type { Locale, QuickServiceItem, SectionCopy, ServiceItem } from "@/types/cms";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
 import { BoxIcon, type BoxIconName } from "@/components/ui/BoxIcon";
 
 interface ServicesSectionProps {
   locale: Locale;
   copy: SectionCopy;
   services: ServiceItem[];
-  quickServices: QuickServiceItem[];
+  quickServices?: QuickServiceItem[];
   onSelectService: (service: ServiceItem) => void;
   onQuickServiceSelect: (serviceTitle: string) => void;
 }
 
-const SERVICE_ICON_MAP: Record<string, BoxIconName> = {
-  Building2: "buildings",
-  Compass: "compass",
-  Map: "map-alt",
-  FileCheck2: "shield-check",
-  Ruler: "ruler",
-  FolderKanban: "task",
-  Calculator: "calculator",
-  FileText: "file",
-  Landmark: "landmark",
-  Layers: "briefcase",
-  Grid3X3: "buildings",
-  Cpu: "compass",
-  HardHat: "shield-check",
-};
+interface UnifiedServiceGroup {
+  id: string;
+  code: string;
+  icon: BoxIconName;
+  title: { ar: string; en: string };
+  subServices: Array<{ ar: string; en: string }>;
+}
 
-// Clear engineering line icons for the 9 quick services, matched to the reference image.
-const QUICK_SERVICE_ICON_MAP: Record<string, BoxIconName> = {
-  "رخص البناء": "file",
-  "الرفع المساحي": "ruler",
-  "التصميم الهندسي": "compass",
-  "شهادات الإشغال": "shield-check",
-  "فرز الوحدات العقارية": "buildings",
-  "الإشراف الهندسي": "task",
-  "الدراسات المرورية": "map-alt",
-  "دراسات الجدوى": "bar-chart",
-  "التطوير العقاري": "landmark",
-};
-
-const QUICK_SERVICE_ICON_MAP_EN: Record<string, BoxIconName> = {
-  "Building Permits": "file",
-  "Land Surveying": "ruler",
-  "Engineering Design": "compass",
-  "Occupancy Certificates": "shield-check",
-  "Real Estate Unit Subdivision": "buildings",
-  "Engineering Supervision": "task",
-  "Traffic Studies": "map-alt",
-  "Feasibility Studies": "bar-chart",
-  "Real Estate Development": "landmark",
-};
+const UNIFIED_SERVICES: UnifiedServiceGroup[] = [
+  {
+    id: "grp-design",
+    code: "01",
+    icon: "compass",
+    title: {
+      ar: "التصميم الهندسي والمعماري",
+      en: "Architectural & Engineering Design",
+    },
+    subServices: [
+      {
+        ar: "التصميم المعماري والإنشائي والكهروميكانيكي",
+        en: "Architectural, structural, and MEP engineering design",
+      },
+      {
+        ar: "تصميم اللاندسكيب والواجهات",
+        en: "Landscape and facade design",
+      },
+      {
+        ar: "المخططات التنفيذية وكفاءة الطاقة",
+        en: "Shop drawings and energy efficiency",
+      },
+    ],
+  },
+  {
+    id: "grp-permits",
+    code: "02",
+    icon: "shield-check",
+    title: {
+      ar: "التراخيص والاعتمادات والسلامة",
+      en: "Permits, Approvals & Safety",
+    },
+    subServices: [
+      {
+        ar: "رخص البناء والترميم",
+        en: "Building and renovation permits",
+      },
+      {
+        ar: "شهادات الإشغال",
+        en: "Occupancy and completion certificates",
+      },
+      {
+        ar: "السلامة والدفاع المدني",
+        en: "Safety and Civil Defense approvals",
+      },
+    ],
+  },
+  {
+    id: "grp-surveying",
+    code: "03",
+    icon: "map",
+    title: {
+      ar: "الأعمال المساحية وفرز الوحدات",
+      en: "Surveying & Unit Subdivision",
+    },
+    subServices: [
+      {
+        ar: "الرفع المساحي",
+        en: "Land and topographic surveying",
+      },
+      {
+        ar: "فرز الوحدات والأراضي",
+        en: "Unit and land subdivision",
+      },
+      {
+        ar: "التسجيل العيني",
+        en: "Real estate registration",
+      },
+    ],
+  },
+  {
+    id: "grp-studies",
+    code: "04",
+    icon: "compass",
+    title: {
+      ar: "الدراسات والتخطيط والتقارير الفنية",
+      en: "Studies, Planning & Technical Reports",
+    },
+    subServices: [
+      {
+        ar: "التخطيط العمراني",
+        en: "Urban planning and masterplans",
+      },
+      {
+        ar: "الدراسات المرورية",
+        en: "Traffic impact and safety studies",
+      },
+      {
+        ar: "الفحص والتقارير الفنية",
+        en: "Technical inspection and engineering reports",
+      },
+    ],
+  },
+  {
+    id: "grp-supervision",
+    code: "05",
+    icon: "briefcase",
+    title: {
+      ar: "الإشراف وإدارة المشاريع والعقود",
+      en: "Supervision, Project Management & Contracts",
+    },
+    subServices: [
+      {
+        ar: "الإشراف الهندسي وإدارة المشاريع",
+        en: "Engineering supervision and project management",
+      },
+      {
+        ar: "حصر الكميات والمواصفات",
+        en: "Quantity surveying and technical specifications",
+      },
+      {
+        ar: "المناقصات والعقود",
+        en: "Tendering and contract management",
+      },
+    ],
+  },
+  {
+    id: "grp-investment",
+    code: "06",
+    icon: "buildings",
+    title: {
+      ar: "الاستشارات الاستثمارية والتطوير العقاري",
+      en: "Investment Advisory & Real Estate Development",
+    },
+    subServices: [
+      {
+        ar: "دراسات الجدوى",
+        en: "Economic and technical feasibility studies",
+      },
+      {
+        ar: "الاستخدام الأعلى والأفضل",
+        en: "Highest and best use (HBU) studies",
+      },
+      {
+        ar: "تقييم الفرص الاستثمارية",
+        en: "Investment opportunity evaluation",
+      },
+    ],
+  },
+];
 
 export function ServicesSection({
   locale,
   copy,
-  services,
-  quickServices,
-  onSelectService,
   onQuickServiceSelect,
 }: ServicesSectionProps) {
-  const ui = getUi(locale).services;
-  const activeServices = services.filter((s) => s.active);
-  const activeQuickServices = quickServices.filter((q) => q.active);
-  const [hoveredIdx, setHoveredIdx] = useState(0);
-  const [activeCategoryCode, setActiveCategoryCode] = useState<string>("A");
-  const currentService = activeServices[hoveredIdx] ?? activeServices[0];
-  const currentCategory =
-    engineeringCategoryGroups.find((c) => c.code === activeCategoryCode) ??
-    engineeringCategoryGroups[0];
-  const arrowName: BoxIconName = locale === "ar" ? "arrow-left" : "arrow-right";
+  const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
 
   return (
-    <section id="services" className="scroll-mt-20 bg-section-services-bg py-24 text-ink sm:py-32">
+    <section
+      id="services"
+      className="scroll-mt-20 border-t border-hairline bg-section-services-bg py-20 text-ink sm:py-28"
+    >
       <Container>
-        <SectionHeading
-          index="03"
-          eyebrow={copy.servicesEyebrow[locale]}
-          title={copy.servicesTitle[locale]}
-          description={copy.servicesDescription[locale]}
-        />
+        <div className="text-center">
+          <h2 className="t-h2 font-semibold text-ink">
+            {locale === "ar" ? "خدماتنا الهندسية" : "Our Engineering Services"}
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-body">
+            {copy.servicesDescription[locale]}
+          </p>
+        </div>
 
-        {/* Quick Services Grid — How Can We Help You */}
-        <div className="mt-16 border-t border-hairline pt-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
-                {copy.quickServicesTitle[locale]}
-              </p>
-              <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
-                {copy.quickServicesTitle[locale]}
-              </h2>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-body sm:text-lg">
-                {copy.quickServicesDescription[locale]}
-              </p>
-            </div>
-            <a
-              href="#contact"
-              onClick={(event) => {
-                event.preventDefault();
-                onQuickServiceSelect("");
-              }}
-              className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#8A7A64] px-5 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {UNIFIED_SERVICES.map((group, index) => (
+            <button
+              key={group.id}
+              type="button"
+              data-gsap-reveal="true"
+              data-gsap-delay={index * 45}
+              onClick={() => onQuickServiceSelect(group.title[locale])}
+              className="group flex h-full flex-col items-center rounded-2xl border border-hairline bg-surface-soft p-7 text-center shadow-[0_2px_10px_rgba(41,45,50,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-olive hover:shadow-[0_12px_28px_rgba(138,99,69,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:p-8"
             >
-              <span>
-                {locale === "ar" ? "اطلب عرض سعر لمشروعك" : "Request a Quote for Your Project"}
+              <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-hairline bg-surface text-olive transition-all duration-500 group-hover:scale-110 group-hover:border-olive group-hover:bg-olive group-hover:text-bg">
+                <BoxIcon name={group.icon} className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true" />
               </span>
-              <BoxIcon
-                name={arrowName}
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-              />
-            </a>
-          </div>
 
-          {activeQuickServices.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {activeQuickServices.map((qs, index) => {
-                const iconName =
-                  QUICK_SERVICE_ICON_MAP[qs.title.ar] ??
-                  QUICK_SERVICE_ICON_MAP_EN[qs.title.en] ??
-                  "compass";
-                return (
-                  <button
-                    key={qs.id}
-                    type="button"
-                    data-gsap-reveal="true"
-                    data-gsap-delay={index * 35}
-                    onClick={() => onQuickServiceSelect(qs.title[locale])}
-                    className="group flex h-full flex-col items-start justify-between gap-4 border border-hairline bg-surface-soft p-6 text-start transition-all duration-300 hover:border-olive/50 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
-                  >
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-lg border border-hairline bg-bg text-ink/80 transition-colors duration-300 group-hover:border-olive/50 group-hover:text-olive">
-                      <BoxIcon name={iconName} className="h-7 w-7" aria-hidden="true" />
-                    </span>
-
-                    <div className="space-y-2">
-                      <h4 className="text-base font-medium leading-[1.35] text-ink sm:text-lg">
-                        {qs.title[locale]}
-                      </h4>
-                      <p className="text-xs leading-[1.7] text-ink-body sm:text-sm">
-                        {qs.description[locale]}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Interactive Editorial Service List */}
-        <div className="mt-10 border-t border-hairline pt-10">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <ul className="max-h-[420px] overflow-y-auto border-t border-hairline pe-1 sm:max-h-[500px] lg:col-span-8 lg:max-h-[540px]">
-              {activeServices.map((srv, idx) => {
-                const isSelected = idx === hoveredIdx;
-                const num = String(idx + 1).padStart(2, "0");
-                const iconName = SERVICE_ICON_MAP[srv.iconName] ?? "compass";
-                return (
-                  <li
-                    key={srv.id}
-                    data-gsap-reveal="true"
-                    data-gsap-delay={idx * 55}
-                    className={`group relative border-b border-hairline transition-colors duration-300 ${
-                      isSelected ? "bg-surface" : ""
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onMouseEnter={() => setHoveredIdx(idx)}
-                      onFocus={() => setHoveredIdx(idx)}
-                      onClick={() => onSelectService(srv)}
-                      className="grid w-full cursor-pointer grid-cols-12 items-baseline gap-3 py-6 text-start transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:ps-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:py-7"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute start-0 top-0 h-full w-0 bg-ink/[0.04] transition-all duration-500 group-hover:w-full"
-                      />
-                      <span className="relative col-span-2 inline-flex items-center gap-2 font-mono text-xs text-ink/60 sm:col-span-1">
-                        <span>{num}</span>
-                      </span>
-                      <h3
-                        className={`relative col-span-10 inline-flex items-center gap-2.5 text-xl font-medium tracking-[-0.015em] transition-colors sm:col-span-5 sm:text-2xl ${
-                          isSelected ? "text-ink" : "text-ink/85 group-hover:text-ink"
-                        }`}
-                      >
-                        <BoxIcon
-                          name={iconName}
-                          className={`h-4 w-4 shrink-0 transition-colors ${
-                            isSelected ? "text-olive" : "text-ink/50 group-hover:text-olive"
-                          }`}
-                        />
-                        <span>{srv.title[locale]}</span>
-                      </h3>
-                      <p className="relative col-span-10 col-start-3 text-sm leading-relaxed text-ink/70 sm:col-span-5 sm:col-start-7">
-                        {srv.shortDescription[locale]}
-                      </p>
-                      <span
-                        aria-hidden="true"
-                        className="relative col-span-1 hidden justify-self-end text-ink transition-transform duration-500 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 sm:inline-flex"
-                      >
-                        <BoxIcon name={arrowName} className="h-5 w-5" />
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Architectural Detail Card */}
-            {currentService && (
-              <div className="lg:col-span-4">
-                <div className="border border-hairline bg-surface p-6 text-ink shadow-sm transition-all duration-300 lg:sticky lg:top-28">
-                  <div
-                    key={currentService.id}
-                    className="motion-safe:animate-[panel-swap_0.38s_cubic-bezier(0.16,1,0.3,1)_both]"
-                  >
-                    <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden bg-surface-soft sm:min-h-[260px] lg:min-h-[300px]">
-                      {currentService.imageUrl ? (
-                        <Image
-                          src={currentService.imageUrl}
-                          alt={currentService.title[locale]}
-                          fill
-                          loading="lazy"
-                          decoding="async"
-                          sizes="720px"
-                          className="object-contain transition-opacity duration-500"
-                        />
-                      ) : (
-                        <NeutralImagePlaceholder
-                          locale={locale}
-                          label={currentService.title[locale]}
-                        />
-                      )}
-                    </div>
-                    <p className="mt-5 font-mono text-xs text-muted">
-                      {String(hoveredIdx + 1).padStart(2, "0")} / {String(activeServices.length).padStart(2, "0")} · {copy.servicesEyebrow[locale]}
-                    </p>
-                    <h4 className="mt-2 text-xl font-medium text-ink">
-                      {currentService.title[locale]}
-                    </h4>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-body">
-                      {currentService.fullDescription[locale]}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onQuickServiceSelect(currentService.title[locale])}
-                      className="group inline-flex items-center gap-2 bg-[#8A7A64] px-4 py-2.5 font-mono text-xs text-bg transition-colors duration-300 hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
-                    >
-                      <span>
-                        {locale === "ar" ? "اطلب استشارة هندسية" : "Request Consultation"}
-                      </span>
-                      <BoxIcon
-                        name={arrowName}
-                        className="h-4 w-4 text-bg transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(currentService)}
-                      className="inline-flex items-center gap-2 border border-ink/25 px-4 py-2.5 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-surface"
-                    >
-                      <span>{ui.exploreService}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Structured Engineering Service Categories (A–E) */}
-        <div className="mt-24 border-t border-hairline pt-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-olive">
-                {locale === "ar" ? "التصنيف الهندسي المعتمد" : "Engineering Service Categories"}
-              </p>
-              <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
-                {locale === "ar"
-                  ? "الخدمات الهندسية حسب التخصص"
-                  : "Specialized Engineering Disciplines (A–E)"}
+              <h3 className="mt-5 text-lg font-semibold leading-[1.35] text-ink sm:text-xl">
+                {group.title[locale]}
               </h3>
-            </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label={locale === "ar" ? "فئات الخدمات الهندسية" : "Engineering service categories"}>
-              {engineeringCategoryGroups.map((cat) => {
-                const isActive = cat.code === activeCategoryCode;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategoryCode(cat.code)}
-                    className={`min-h-10 border px-4 py-2 font-mono text-xs transition-colors ${
-                      isActive
-                        ? "border-olive bg-olive text-ink"
-                        : "border-hairline bg-transparent text-ink/80 hover:border-ink hover:text-ink"
-                    }`}
-                  >
-                    {cat.code} · {cat.title[locale]}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
-          {currentCategory && (
-            <div className="mt-8 border border-hairline bg-surface-soft p-6 sm:p-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-hairline pb-5">
-                <div className="max-w-3xl">
-                  <span className="font-mono text-xs text-olive">
-                    {locale === "ar" ? `الفئة ${currentCategory.code}` : `Category ${currentCategory.code}`}
-                  </span>
-                  <h4 className="mt-1 text-xl font-medium text-ink sm:text-2xl">
-                    {currentCategory.title[locale]}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                    {currentCategory.fullDescription[locale]}
-                  </p>
-                </div>
-                <Link
-                  href={`/${locale}/services/${currentCategory.slug}`}
-                  className="inline-flex min-h-10 items-center gap-2 border border-hairline px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-olive hover:bg-olive hover:text-bg"
-                >
-                  <span>
-                    {locale === "ar" ? "صفحة الخدمة الكاملة" : "Full Service Page"}
-                  </span>
-                  <BoxIcon name={arrowName} className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {currentCategory.subServices.map((sub) => (
-                  <div
-                    key={sub.slug}
-                    className="border border-hairline bg-bg p-4"
+              <ul className="mt-5 w-full space-y-2.5 border-t border-hairline/70 pt-5 text-start">
+                {group.subServices.map((sub, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-2.5 text-sm leading-[1.7] text-ink-body sm:text-[0.95rem]"
                   >
-                    <h5 className="text-sm font-medium text-ink">{sub.title[locale]}</h5>
-                    <p className="mt-2 text-xs leading-relaxed text-ink/70">
-                      {sub.summary[locale]}
-                    </p>
-                    {sub.requiresAuthorizationNote && (
-                      <p className="mt-2 font-mono text-[0.7rem] text-olive">
-                        {sub.requiresAuthorizationNote[locale]}
-                      </p>
-                    )}
-                  </div>
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-olive" />
+                    <span>{sub[locale]}</span>
+                  </li>
                 ))}
-              </div>
-            </div>
-          )}
+              </ul>
+            </button>
+          ))}
         </div>
       </Container>
     </section>

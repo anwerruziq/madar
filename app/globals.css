@@ -26,8 +26,8 @@
   --footer-bg: #343A3C;                  /* Footer — deep charcoal, UNCHANGED */
 
   /* Supporting accent colors */
-  --accent-bronze: #A68B68;              /* Bronze — buttons & important elements (used sparingly) */
-  --accent-petroleum: #496C6A;           /* Petroleum Green — headings, icons, links */
+  --accent-bronze: #8A6345;              /* Wooden Brown — buttons, icons & key accents */
+  --accent-petroleum: #6F4E37;           /* Deep Wood — hover & emphasis */
 
   --border: #D5C7B2;          /* Sand Beige — borders & dividers */
   --hairline: #D5C7B2;        /* Sand Beige — architectural hairline */

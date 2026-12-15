@@ -65,14 +65,6 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         onSelectProject={setSelectedProject}
       />
 
-      <SelectedProjectsSection
-        locale={locale}
-        copy={data.sectionCopy}
-        projects={data.projects}
-        categories={data.projectCategories}
-        onSelectProject={setSelectedProject}
-      />
-
       <AboutSection locale={locale} about={data.about} />
 
       <ServicesSection
@@ -84,7 +76,13 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         onQuickServiceSelect={handleQuickServiceSelect}
       />
 
-      <StatsSection locale={locale} copy={data.sectionCopy} stats={data.stats} />
+      <SelectedProjectsSection
+        locale={locale}
+        copy={data.sectionCopy}
+        projects={data.projects}
+        categories={data.projectCategories}
+        onSelectProject={setSelectedProject}
+      />
 
       <ApproachSection
         locale={locale}
@@ -94,18 +92,12 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         onSelectArticle={setSelectedArticle}
       />
 
+      <StatsSection locale={locale} copy={data.sectionCopy} stats={data.stats} />
+
       <PartnersSection
         locale={locale}
         copy={data.sectionCopy}
         partners={data.partners}
-      />
-
-      <InvestmentAdvisorySection
-        locale={locale}
-        onSelectAdvisory={(advisoryTitle) => {
-          setPreselectedService(advisoryTitle);
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }}
       />
 
       <AccreditationsSection locale={locale} />
