@@ -49,7 +49,14 @@ export function Footer({ locale, data }: FooterProps) {
           {/* Brand */}
           <div data-gsap-reveal="true" className="md:col-span-5 lg:col-span-5">
             <a href="#home" className="inline-flex items-center" aria-label="MADAREC">
-              <MadarecMark className="h-14 w-auto brightness-0 invert sm:h-16" />
+              <Image
+                src="/images/footer-logo.webp"
+                alt="MADAREC Engineering Consultancy"
+                width={300}
+                height={120}
+                priority
+                className="h-14 w-auto max-w-[260px] object-contain brightness-0 invert sm:h-16 sm:max-w-[280px]"
+              />
             </a>
             <p className="mt-4 max-w-md text-sm leading-[1.8] text-on-band/75">
               {data.sectionCopy.footerTagline[locale]}
