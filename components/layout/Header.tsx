@@ -127,19 +127,12 @@ export function Header({ locale }: HeaderProps) {
   return (
     <>
       <header
-        className={`sticky z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
           scrolled
-            ? "top-3 mx-auto max-w-6xl px-3 sm:px-4"
-            : "top-0 border-b border-hairline/75 bg-bg/85 backdrop-blur-sm"
+            ? "border-hairline bg-bg/92 backdrop-blur-md"
+            : "border-hairline/75 bg-bg/85 backdrop-blur-sm"
         }`}
       >
-        <div
-          className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled
-              ? "rounded-2xl border border-hairline/90 bg-bg/95 shadow-[0_12px_32px_rgba(41,45,50,0.08)] backdrop-blur-md"
-              : ""
-          }`}
-        >
         <Container>
           <nav aria-label={ui.brandArabic} className="flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
             {/* Brand Logo */}
@@ -243,7 +236,6 @@ export function Header({ locale }: HeaderProps) {
             </div>
           </nav>
         </Container>
-        </div>
       </header>
 
       {/* Mobile Navigation Overlay Backdrop (< lg only) */}
@@ -262,17 +254,17 @@ export function Header({ locale }: HeaderProps) {
         aria-modal={mobileOpen ? true : undefined}
         aria-label={ui.nav.menuTitle}
         aria-hidden={!mobileOpen}
-        className={`fixed inset-y-0 z-[60] flex w-[85vw] max-w-[360px] flex-col bg-bg/70 text-ink shadow-2xl backdrop-blur-md transition-[transform,visibility,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+        className={`fixed inset-y-3 z-[60] flex w-[86vw] max-w-[360px] flex-col rounded-2xl border border-hairline bg-bg/95 text-ink shadow-[0_20px_50px_rgba(41,45,50,0.18)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           isRtl
-            ? `right-0 border-s border-hairline ${
+            ? `right-3 ${
                 mobileOpen
-                  ? "visible translate-x-0 opacity-100 pointer-events-auto"
-                  : "invisible translate-x-full opacity-0 pointer-events-none"
+                  ? "visible translate-x-0 scale-100 opacity-100 pointer-events-auto"
+                  : "invisible translate-x-8 scale-95 opacity-0 pointer-events-none"
               }`
-            : `left-0 border-e border-hairline ${
+            : `left-3 ${
                 mobileOpen
-                  ? "visible translate-x-0 opacity-100 pointer-events-auto"
-                  : "invisible -translate-x-full opacity-0 pointer-events-none"
+                  ? "visible translate-x-0 scale-100 opacity-100 pointer-events-auto"
+                  : "invisible -translate-x-8 scale-95 opacity-0 pointer-events-none"
               }`
         }`}
       >
@@ -312,7 +304,15 @@ export function Header({ locale }: HeaderProps) {
               const active = isNavItemActive(item.id);
               const num = String(idx + 1).padStart(2, "0");
               return (
-                <li key={item.id}>
+                <li
+                  key={item.id}
+                  style={{ transitionDelay: mobileOpen ? `${idx * 45}ms` : "0ms" }}
+                  className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileOpen
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-3 opacity-0"
+                  }`}
+                >
                   <a
                     href={`#${item.id}`}
                     tabIndex={mobileOpen ? 0 : -1}
