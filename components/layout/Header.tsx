@@ -127,12 +127,19 @@ export function Header({ locale }: HeaderProps) {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        className={`sticky z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "border-hairline bg-bg/92 backdrop-blur-md"
-            : "border-hairline/75 bg-bg/85 backdrop-blur-sm"
+            ? "top-3 mx-auto max-w-6xl px-3 sm:px-4"
+            : "top-0 border-b border-hairline/75 bg-bg/85 backdrop-blur-sm"
         }`}
       >
+        <div
+          className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled
+              ? "rounded-2xl border border-hairline/90 bg-bg/95 shadow-[0_12px_32px_rgba(41,45,50,0.08)] backdrop-blur-md"
+              : ""
+          }`}
+        >
         <Container>
           <nav aria-label={ui.brandArabic} className="flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
             {/* Brand Logo */}
@@ -236,6 +243,7 @@ export function Header({ locale }: HeaderProps) {
             </div>
           </nav>
         </Container>
+        </div>
       </header>
 
       {/* Mobile Navigation Overlay Backdrop (< lg only) */}
