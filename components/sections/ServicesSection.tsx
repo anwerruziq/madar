@@ -191,11 +191,11 @@ export function ServicesSection({
               key={group.id}
               type="button"
               data-gsap-reveal="true"
-              data-gsap-delay={index * 45}
+              data-gsap-delay={index * 70}
               onClick={() => onQuickServiceSelect(group.title[locale])}
-              className="group flex h-full flex-col items-center rounded-2xl border border-hairline bg-surface-soft p-7 text-center shadow-[0_2px_10px_rgba(41,45,50,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-olive hover:shadow-[0_12px_28px_rgba(138,99,69,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:p-8"
+              className="group flex h-full flex-col items-center rounded-2xl border border-hairline bg-surface-soft p-7 text-center shadow-[0_2px_10px_rgba(41,45,50,0.03)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-olive hover:shadow-[0_16px_36px_rgba(41,45,50,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive sm:p-8"
             >
-              <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-hairline bg-surface text-olive transition-all duration-500 group-hover:scale-110 group-hover:border-olive group-hover:bg-olive group-hover:text-bg">
+              <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-hairline bg-surface text-olive transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3 group-hover:border-olive group-hover:bg-olive group-hover:text-bg">
                 <BoxIcon name={group.icon} className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true" />
               </span>
 

@@ -1191,7 +1191,7 @@ export const defaultSiteData: SiteData = {
     },
   ],
   contact: {
-    email: "m.numan@madarec.com",
+    email: "info@madarec.com",
     phone: "+966 50 124 3331",
     whatsapp: "+966 50 124 3331",
     address: {

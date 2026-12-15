@@ -4,7 +4,7 @@ import { contactSubmissionSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-const DEFAULT_OFFICIAL_RECIPIENT = "m.numan@madarec.com";
+const DEFAULT_OFFICIAL_RECIPIENT = "info@madarec.com";
 const IDEMPOTENCY_TTL_MS = 5 * 60 * 1000;
 const recentSubmissions = new Map<string, number>();
 
@@ -90,11 +90,10 @@ function buildEmailContent(params: {
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">رقم الهاتف</td>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(params.phone)}</td>
         </tr>
-        ${
-          params.email
-            ? `<tr><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">البريد الإلكتروني</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(params.email)}</td></tr>`
-            : ""
-        }
+        ${params.email
+      ? `<tr><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">البريد الإلكتروني</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(params.email)}</td></tr>`
+      : ""
+    }
         <tr>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">الخدمة المطلوبة</td>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;">${escapeHtml(params.service)}</td>
@@ -111,11 +110,10 @@ function buildEmailContent(params: {
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da; font-weight: bold;">تاريخ ووقت الاستلام</td>
           <td style="padding: 10px 8px; border-bottom: 1px solid #e2e0da;" dir="ltr">${escapeHtml(formattedTime)}</td>
         </tr>
-        ${
-          params.firestoreId
-            ? `<tr><td style="padding: 10px 8px; font-weight: bold;">معرّف الطلب (Firestore)</td><td style="padding: 10px 8px;" dir="ltr">${escapeHtml(params.firestoreId)}</td></tr>`
-            : ""
-        }
+        ${params.firestoreId
+      ? `<tr><td style="padding: 10px 8px; font-weight: bold;">معرّف الطلب (Firestore)</td><td style="padding: 10px 8px;" dir="ltr">${escapeHtml(params.firestoreId)}</td></tr>`
+      : ""
+    }
       </table>
       <div style="margin-top: 20px; text-align: center;">
         <a href="${adminUrl}" style="display: inline-block; background: #1f2421; color: #faf9f6; text-decoration: none; padding: 10px 22px; font-size: 13px; font-weight: bold;">
@@ -171,7 +169,11 @@ export async function POST(request: Request) {
     const smtpFrom = process.env.SMTP_FROM?.trim() || smtpUser;
 
     if (!resendApiKey && !(smtpHost && smtpUser && smtpPass)) {
-      console.warn("Contact email skipped: no RESEND_API_KEY or SMTP credentials configured.");
+      console.warn("Contact email skipped:", {
+        provider: "none",
+        reason: "EMAIL_SERVICE_NOT_CONFIGURED",
+        hasFirestoreId: Boolean(firestoreId),
+      });
       if (firestoreId) {
         return NextResponse.json(
           { ok: true, emailSent: false, reason: "EMAIL_SERVICE_NOT_CONFIGURED", firestoreId },
@@ -224,7 +226,11 @@ export async function POST(request: Request) {
       });
 
       if (!resendRes.ok) {
-        console.error("Resend delivery failed with status:", resendRes.status);
+        console.error("Contact email failed:", {
+          provider: "resend",
+          status: resendRes.status,
+          hasFirestoreId: Boolean(firestoreId),
+        });
         if (firestoreId) {
           return NextResponse.json(
             { ok: true, emailSent: false, reason: "EMAIL_DELIVERY_FAILED", firestoreId },
@@ -236,6 +242,7 @@ export async function POST(request: Request) {
           { status: 502 }
         );
       }
+      console.info("Contact email sent:", { provider: "resend", status: resendRes.status });
     } else if (smtpHost && smtpUser && smtpPass) {
       const transporter = nodemailer.createTransport({
         host: smtpHost,
@@ -254,6 +261,7 @@ export async function POST(request: Request) {
         text,
         html,
       });
+      console.info("Contact email sent:", { provider: "smtp", host: smtpHost, port: smtpPort });
     }
 
     if (idempotencyKey) {

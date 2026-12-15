@@ -6,31 +6,31 @@
   --font-display-latin: "Italiana", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* MADAREC Beige Palette — brief-defined section colors */
-  --bg: #F7F4ED;              /* Ivory Beige — primary */
-  --surface: #E9E3D8;         /* Soft Beige — cards and secondary surfaces */
-  --surface-soft: #F7F4ED;    /* Ivory Beige — clean fields and cards */
-  --ink: #292D32;             /* Charcoal — primary text & headings */
+  /* MADAREC White Architectural Corporate Palette */
+  --bg: #FFFFFF;              /* Pure White (50%) — primary backgrounds & open spaces */
+  --surface: #F5F3EF;         /* Warm Ivory (20%) — alternating sections & cards */
+  --surface-soft: #FFFFFF;    /* Pure White — clean cards & form fields */
+  --ink: #292D32;             /* Charcoal (20%) — primary text & headings */
   --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
-  --muted: #77736D;           /* Muted Gray — secondary text */
+  --muted: #6E6B66;           /* Muted Gray — secondary text */
 
-  /* Alternating section backgrounds; ivory is dominant and adjacent repeats are avoided */
-  --section-hero-bg: #F7F4ED;
-  --section-about-bg: #F7F4ED;
-  --section-services-bg: #E9E3D8;
-  --section-quick-bg: #D5C7B2;
-  --section-projects-bg: #E9E3D8;
-  --section-stats-bg: #F7F4ED;
-  --section-investment-bg: #E9E3D8;
-  --section-inquiry-bg: #D5C7B2;
-  --footer-bg: #343A3C;                  /* Footer — deep charcoal, UNCHANGED */
+  /* Alternating section backgrounds: White dominant, Ivory for rhythm */
+  --section-hero-bg: #FFFFFF;
+  --section-about-bg: #FFFFFF;
+  --section-services-bg: #F5F3EF;
+  --section-quick-bg: #F5F3EF;
+  --section-projects-bg: #FFFFFF;
+  --section-stats-bg: #F5F3EF;
+  --section-investment-bg: #F5F3EF;
+  --section-inquiry-bg: #F5F3EF;
+  --footer-bg: #292D32;                  /* Footer — Charcoal */
 
   /* Supporting accent colors */
-  --accent-bronze: #8A6345;              /* Wooden Brown — buttons, icons & key accents */
+  --accent-bronze: #8A6345;              /* Wooden Brown (10%) — buttons, icons & key accents */
   --accent-petroleum: #6F4E37;           /* Deep Wood — hover & emphasis */
 
-  --border: #D5C7B2;          /* Sand Beige — borders & dividers */
-  --hairline: #D5C7B2;        /* Sand Beige — architectural hairline */
+  --border: #E5E1D8;          /* Subtle Ivory-Gray — borders & dividers */
+  --hairline: #E5E1D8;        /* Subtle hairline */
   --band: #292D32;            /* Charcoal — dark architectural bands (hero) */
   --on-band: #F7F4ED;         /* Warm Ivory on Charcoal */
   --scrim: #1E2125;           /* Deep Charcoal image scrim */
