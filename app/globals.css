@@ -1,0 +1,577 @@
+@import "tailwindcss";
+
+:root {
+  --font-arabic: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-latin: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-display-latin: "Italiana", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* MADAREC Minimal Luxury Palette — the only UI colors used site-wide. */
+  --warm-ivory: #F5F1E9;
+  --pure-white: #FFFFFF;
+  --muted-bronze: #A68B68;
+  --charcoal: #292D32;
+  --soft-gray: var(--warm-ivory);
+  --dark-charcoal: var(--charcoal);
+
+  --bg: var(--warm-ivory);
+  --surface: var(--warm-ivory);
+  --surface-soft: var(--pure-white);
+  --ink: var(--charcoal);
+  --ink-body: var(--charcoal);
+  --muted: var(--dark-charcoal);
+
+  /* Alternating section backgrounds create a quiet, intentional scroll rhythm. */
+  --section-hero-bg: var(--warm-ivory);
+  --section-about-bg: var(--warm-ivory);
+  --section-services-bg: var(--warm-ivory);
+  --section-quick-bg: var(--warm-ivory);
+  --section-projects-bg: var(--warm-ivory);
+  --section-stats-bg: var(--warm-ivory);
+  --section-investment-bg: var(--warm-ivory);
+  --section-inquiry-bg: var(--warm-ivory);
+  --footer-bg: var(--charcoal);
+
+  --accent-bronze: var(--muted-bronze);
+  --accent-petroleum: var(--dark-charcoal);
+  --border: var(--muted-bronze);
+  --hairline: var(--muted-bronze);
+  --band: var(--dark-charcoal);
+  --on-band: var(--warm-ivory);
+  --scrim: var(--dark-charcoal);
+  --on-scrim: var(--pure-white);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-warm-ivory: var(--warm-ivory);
+  --color-pure-white: var(--pure-white);
+  --color-charcoal: var(--charcoal);
+  --color-dark-charcoal: var(--dark-charcoal);
+  --color-muted-bronze: var(--muted-bronze);
+  --color-soft-gray: var(--soft-gray);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-muted: var(--muted);
+  --color-accent-bronze: var(--accent-bronze);
+  --color-accent-petroleum: var(--accent-petroleum);
+  --color-bronze: var(--accent-bronze);
+  --color-on-accent: var(--dark-charcoal);
+  /* Legacy utility aliases stay on a high-contrast charcoal for small text. */
+  --color-olive: var(--dark-charcoal);
+  --color-sage: var(--dark-charcoal);
+  /* Section background color tokens */
+  --color-section-hero-bg: var(--section-hero-bg);
+  --color-section-about-bg: var(--section-about-bg);
+  --color-section-services-bg: var(--section-services-bg);
+  --color-section-quick-bg: var(--section-quick-bg);
+  --color-section-projects-bg: var(--section-projects-bg);
+  --color-section-stats-bg: var(--section-stats-bg);
+  --color-section-investment-bg: var(--section-investment-bg);
+  --color-section-inquiry-bg: var(--section-inquiry-bg);
+  --color-footer-bg: var(--footer-bg);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Keep primary charcoal actions legible while preserving their existing geometry. */
+.bg-ink {
+  color: var(--pure-white);
+}
+
+.bg-dark-charcoal {
+  color: var(--pure-white);
+}
+
+.project-meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.project-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.project-copy {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.project-field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.project-field-value {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .project-title {
+    font-size: 1.35rem;
+  }
+
+  .project-copy {
+    font-size: 1.05rem;
+  }
+}
+
+/* MADAREC responsive safeguards */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+main,
+section,
+footer,
+header,
+aside {
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .t-display {
+    font-size: 2.25rem;
+    line-height: 1.05;
+  }
+
+  [lang="ar"] .t-display {
+    font-size: 2.15rem;
+    line-height: 1.16;
+  }
+
+  .t-section {
+    font-size: 1.75rem;
+  }
+
+  [lang="ar"] .t-section {
+    font-size: 1.9rem;
+  }
+
+  section {
+    scroll-margin-top: 64px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  button,
+  a[href] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [class*="min-h-[420px]"] {
+    min-height: 280px !important;
+  }
+
+  [class*="min-h-[520px]"] {
+    min-height: 320px !important;
+  }
+
+  footer a,
+  footer p,
+  footer button {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (max-width: 359px) {
+  .t-display {
+    font-size: 2rem;
+  }
+
+  [lang="ar"] .t-display {
+    font-size: 1.95rem;
+  }
+
+  [class*="min-h-[420px]"] {
+    min-height: 240px !important;
+  }
+
+  [class*="min-h-[520px]"] {
+    min-height: 280px !important;
+  }
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Editorial Type Scales — KAZE Italiana (EN) & Architectural Arabic (AR) */
+[lang="en"] body {
+  font-family: var(--font-latin);
+}
+
+[lang="en"] .font-kaze,
+[lang="en"] .t-display,
+[lang="en"] .t-section {
+  font-family: var(--font-display-latin);
+  font-weight: 400;
+}
+
+[lang="ar"] .font-kaze,
+[lang="ar"] .t-display,
+[lang="ar"] .t-section {
+  font-family: var(--font-arabic);
+}
+
+.t-display {
+  font-size: 2.85rem;
+  line-height: 1.04;
+}
+
+@media (min-width: 640px) {
+  .t-display {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .t-display {
+    font-size: 4.35rem;
+  }
+}
+
+.t-section {
+  font-size: 2rem;
+  line-height: 1.12;
+}
+
+.t-subtitle {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.t-card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .t-subtitle {
+    font-size: 1.125rem;
+  }
+
+  .t-card-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .t-section {
+    font-size: 2.85rem;
+  }
+}
+
+[lang="ar"] .t-display {
+  font-size: 2.6rem;
+  line-height: 1.16;
+}
+
+@media (min-width: 640px) {
+  [lang="ar"] .t-display {
+    font-size: 3.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [lang="ar"] .t-display {
+    font-size: 4.45rem;
+  }
+}
+
+[lang="ar"] .t-section {
+  font-size: 2.15rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  [lang="ar"] .t-section {
+    font-size: 2.95rem;
+  }
+}
+
+[lang="ar"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .dir-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Restrained Architectural Reveal Animations */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-swap {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-load {
+  animation: reveal-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-load--line {
+  animation-name: reveal-wipe;
+  animation-duration: 0.95s;
+}
+
+/* Scroll reveal: visible by default if JS hasn't marked it hidden; never stuck invisible */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-line-ready {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-line-ready.is-visible {
+  clip-path: inset(0 0 -10% 0);
+}
+
+.client-tile img {
+  filter: none;
+  opacity: 1;
+  transition: transform 0.4s ease;
+}
+
+.client-tile:hover img {
+  transform: scale(1.04);
+}
+
+/* KAZE-inspired Dual-Layer Vertical Text-Swap Hover */
+.kaze-link-slide {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.kaze-link-slide > span {
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kaze-link-slide > span:last-child {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  transform: translateY(115%);
+}
+
+@media (hover: hover) {
+  .kaze-link-slide:hover > span:first-child,
+  .group:hover .kaze-link-slide > span:first-child {
+    transform: translateY(-115%);
+  }
+
+  .kaze-link-slide:hover > span:last-child,
+  .group:hover .kaze-link-slide > span:last-child {
+    transform: translateY(0);
+  }
+}
+
+@keyframes brandSubEmergeRtl {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes brandSubEmergeLtr {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.brand-sub-emerge {
+  animation: brandSubEmergeLtr 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+[dir="rtl"] .brand-sub-emerge {
+  animation-name: brandSubEmergeRtl;
+}
+
+/* Respect prefers-reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-load,
+  .reveal-ready,
+  .reveal-line-ready {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+}
+
+@media (max-width: 1023px) {
+  [data-gsap-reveal],
+  [data-gsap-image] {
+    backface-visibility: hidden;
+  }
+
+  button,
+  a[href] {
+    min-height: 44px;
+  }
+
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track,
+.marquee-track-reverse {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-track {
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation: marquee-scroll 45s linear infinite reverse;
+}
+
+.marquee:hover .marquee-track,
+.marquee:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

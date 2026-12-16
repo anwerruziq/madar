@@ -1,0 +1,156 @@
+﻿"use client";
+
+import {
+  Database,
+  ArrowUpRight,
+} from "lucide-react";
+import type { ContactSubmission, SiteData } from "@/types/cms";
+import type { Ga4DashboardReport } from "@/lib/analyticsTypes";
+import { adminCopy, type AdminLocale } from "./adminI18n";
+import { CountUpNumber, FadeRise } from "./AdminMotion";
+import { AdminAnalyticsView } from "./AdminAnalyticsView";
+
+interface AdminOverviewViewProps {
+  locale: AdminLocale;
+  data: SiteData;
+  submissions: ContactSubmission[];
+  ga4Report?: Ga4DashboardReport | null;
+  ga4Error?: string | null;
+  saving: boolean;
+  onSyncFirestore: () => void;
+  onOpenSubmissions: () => void;
+  onOpenAnalytics: () => void;
+}
+
+export function AdminOverviewView({
+  locale,
+  data,
+  submissions,
+  ga4Report,
+  ga4Error,
+  saving,
+  onSyncFirestore,
+  onOpenSubmissions,
+  onOpenAnalytics,
+}: AdminOverviewViewProps) {
+  const t = adminCopy[locale].overview;
+
+  const recentSubmissions = submissions.slice(0, 5);
+
+  return (
+    <div className="space-y-6">
+      <AdminAnalyticsView locale={locale} submissions={submissions} />
+
+
+      {/* CMS Summary & Firestore Sync */}
+      <FadeRise delayMs={160}>
+        <div className="border border-hairline bg-surface-soft p-6 shadow-[0_1px_2px_rgba(183,165,142,0.03)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
+            <div>
+              <h2 className="text-base font-medium text-ink">{t.cmsSummaryTitle}</h2>
+              <p className="mt-1 font-mono text-[0.7rem] text-muted">{t.realFirestoreData}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenAnalytics}
+                className="inline-flex items-center gap-1.5 border border-hairline bg-bg px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink"
+              >
+                <span>{adminCopy[locale].nav.analytics}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={onSyncFirestore}
+                className="inline-flex items-center gap-2 bg-ink px-4 py-2 text-xs font-medium text-bg transition-colors hover:bg-olive disabled:opacity-50"
+              >
+                <Database className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{adminCopy[locale].syncFirestore}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="border border-hairline bg-bg/60 p-4">
+              <p className="font-mono text-xs text-olive">{t.projectsLabel}</p>
+              <p className="mt-2 font-mono text-2xl font-medium text-ink">
+                <CountUpNumber value={data.projects.length} />
+              </p>
+            </div>
+            <div className="border border-hairline bg-bg/60 p-4">
+              <p className="font-mono text-xs text-olive">{t.servicesLabel}</p>
+              <p className="mt-2 font-mono text-2xl font-medium text-ink">
+                <CountUpNumber value={data.services.length} />
+              </p>
+            </div>
+            <div className="border border-hairline bg-bg/60 p-4">
+              <p className="font-mono text-xs text-olive">{t.partnersLabel}</p>
+              <p className="mt-2 font-mono text-2xl font-medium text-ink">
+                <CountUpNumber value={data.partners.length} />
+              </p>
+            </div>
+            <div className="border border-hairline bg-bg/60 p-4">
+              <p className="font-mono text-xs text-olive">{t.articlesLabel}</p>
+              <p className="mt-2 font-mono text-2xl font-medium text-ink">
+                <CountUpNumber value={data.articles.length} />
+              </p>
+            </div>
+          </div>
+        </div>
+      </FadeRise>
+
+      {/* Recent Submissions Preview */}
+      <FadeRise delayMs={220}>
+        <div className="border border-hairline bg-surface-soft p-6 shadow-[0_1px_2px_rgba(183,165,142,0.03)]">
+          <div className="flex items-center justify-between gap-4 border-b border-hairline pb-4">
+            <h2 className="text-base font-medium text-ink">{t.recentRequestsTitle}</h2>
+            <button
+              type="button"
+              onClick={onOpenSubmissions}
+              className="font-mono text-xs text-olive underline underline-offset-4 transition-colors hover:text-ink"
+            >
+              {t.viewAllRequests}
+            </button>
+          </div>
+
+          {recentSubmissions.length === 0 ? (
+            <p className="py-8 text-center text-sm text-muted">{t.noRequestsYet}</p>
+          ) : (
+            <div className="mt-4 divide-y divide-hairline">
+              {recentSubmissions.map((sub) => (
+                <div
+                  key={sub.id ?? sub.createdAt}
+                  className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
+                >
+                  <div>
+                    <p className="font-medium text-ink">
+                      {sub.fullName || sub.phone}
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted">
+                      {[sub.service, sub.projectLocation].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-muted" dir="ltr">
+                      {sub.createdAt.slice(0, 10)}
+                    </span>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[0.68rem] ${
+                        sub.status === "new"
+                          ? "border-olive/50 bg-olive/10 text-ink"
+                          : "border-hairline bg-bg text-muted"
+                      }`}
+                    >
+                      {sub.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </FadeRise>
+    </div>
+  );
+}
