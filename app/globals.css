@@ -16,13 +16,13 @@
 
   /* Alternating section backgrounds: White dominant, Ivory for rhythm */
   --section-hero-bg: #FFFFFF;
-  --section-about-bg: #FFFFFF;
-  --section-services-bg: #F2EFE9;
-  --section-quick-bg: #F2EFE9;
+  --section-about-bg: #F4EFE6;
+  --section-services-bg: #FFFFFF;
+  --section-quick-bg: #EAE2D3;
   --section-projects-bg: #FFFFFF;
-  --section-stats-bg: #F2EFE9;
-  --section-investment-bg: #F2EFE9;
-  --section-inquiry-bg: #F2EFE9;
+  --section-stats-bg: #EFE8DC;
+  --section-investment-bg: #FFFFFF;
+  --section-inquiry-bg: #EAE2D3;
   --footer-bg: #292D32;                  /* Footer — Charcoal */
 
   /* Supporting accent colors */
