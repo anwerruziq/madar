@@ -77,59 +77,74 @@ export function SelectedProjectsSection({
         {/* Full-Bleed Edge-to-Edge KAZE Architectural Image Grid */}
         <div className="mt-12 grid gap-6 sm:gap-8 lg:grid-cols-12">
           {visibleProjects.map((project, idx) => {
-              const colClass =
-                idx % 4 === 0
-                  ? "lg:col-span-7"
-                  : idx % 4 === 1
+            const colClass =
+              idx % 4 === 0
+                ? "lg:col-span-7"
+                : idx % 4 === 1
                   ? "lg:col-span-5"
                   : idx % 4 === 2
-                  ? "lg:col-span-5"
-                  : "lg:col-span-7";
-              const aspectClass =
-                idx % 4 === 0 || idx % 4 === 3 ? "aspect-[16/10]" : "aspect-[4/3]";
+                    ? "lg:col-span-5"
+                    : "lg:col-span-7";
+            const aspectClass =
+              idx % 4 === 0 || idx % 4 === 3 ? "aspect-[16/10]" : "aspect-[4/3]";
 
-              return (
-                <ScrollReveal key={project.id} delayMs={(idx % 4) * 70} className={colClass}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="group relative block w-full cursor-pointer overflow-hidden bg-band text-start transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            return (
+              <ScrollReveal key={project.id} delayMs={(idx % 4) * 70} className={colClass}>
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className="group relative block w-full cursor-pointer overflow-hidden bg-band text-start transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                >
+                  <div
+                    data-gsap-image="true"
+                    className={`relative overflow-hidden bg-band ${aspectClass}`}
                   >
-                    <div
-                      data-gsap-image="true"
-                      className={`relative overflow-hidden bg-band ${aspectClass}`}
-                    >
-                      {project.coverImage ? (
-                        <div data-gsap-image-scrub="true" className="absolute inset-0">
-                          <Image
-                            src={project.coverImage}
-                            alt={project.title[locale]}
-                            fill
-                            loading="lazy"
-                            decoding="async"
-                            sizes="(min-width: 1200px) 660px, (min-width: 640px) 48vw, 94vw"
-                            className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                          />
-                        </div>
-                      ) : (
-                        <NeutralImagePlaceholder
-                          locale={locale}
-                          dark
-                          label={`${project.code} · ${project.categoryLabel[locale]}`}
-                          className="transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    {project.coverImage ? (
+                      <div data-gsap-image-scrub="true" className="absolute inset-0">
+                        <Image
+                          src={project.coverImage}
+                          alt={project.title[locale]}
+                          fill
+                          loading="lazy"
+                          decoding="async"
+                          sizes="(min-width: 1200px) 660px, (min-width: 640px) 48vw, 94vw"
+                          className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                         />
-                      )}
+                      </div>
+                    ) : (
+                      <NeutralImagePlaceholder
+                        locale={locale}
+                        dark
+                        label={`${project.code} · ${project.categoryLabel[locale]}`}
+                        className="transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      />
+                    )}
 
-                      {/* Architectural Scrim & Overlaid Caption */}
-                      <div
+                    {/* Architectural Scrim & Overlaid Caption */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/90 via-scrim/25 to-scrim/15 transition-opacity duration-500 group-hover:opacity-95"
+                    />
+
+                    <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
+                      <div className="flex items-end justify-between gap-4">
+                        <h3 className="font-kaze line-clamp-1 text-lg font-medium tracking-[-0.01em] text-on-scrim sm:text-xl">
+                          {project.title[locale]}
+                        </h3>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-sm text-surface transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                          <span>{ui.viewDetails}</span>
+                          <BoxIcon name={arrowName} className="h-4 w-4" />
+                        </span>
+                      </div>
+                      <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/90 via-scrim/25 to-scrim/15 transition-opacity duration-500 group-hover:opacity-95"
+                        className="mt-4 block h-px w-0 bg-on-scrim/80 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
                       />
 
                       <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
                         <div className="flex items-end justify-between gap-4">
                           <h3 className="font-kaze line-clamp-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-on-scrim sm:text-xl">
-                            {project.title[locale]}
+                            {project.sectorLabel?.[locale] || project.categoryLabel[locale] || project.title[locale]}
                           </h3>
                           <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-on-scrim/90 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-sm">
                             <span>{ui.viewDetails}</span>
@@ -142,10 +157,11 @@ export function SelectedProjectsSection({
                         />
                       </div>
                     </div>
-                  </button>
-                </ScrollReveal>
-              );
-            })}
+                  </div>
+                </button>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </Container>
     </section>
