@@ -108,7 +108,7 @@ export function HeroSection({
           </h1>
 
           <p
-            className="max-w-md text-sm leading-relaxed text-on-scrim/85 reveal-load"
+            className="line-clamp-2 max-w-md text-sm leading-relaxed text-on-scrim/85 reveal-load"
             style={{ ["--reveal-delay" as string]: "300ms" }}
           >
             {hero.description[locale]}
@@ -138,19 +138,28 @@ export function HeroSection({
 
           {/* Slide Indicators & Quick Active Project Link */}
           {slides.length > 1 && (
-            <div className="mt-2 flex items-center justify-between border-t border-on-scrim/20 pt-4">
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-on-scrim/20 pt-4">
               <div className="flex items-center gap-2">
-                {slides.map((proj, idx) => (
-                  <button
-                    key={proj.id}
-                    type="button"
-                    aria-label={proj.title[locale]}
-                    onClick={() => setActiveSlideIndex(idx)}
-                    className={`h-1.5 transition-all duration-300 ${
-                      idx === activeSlideIndex ? "w-8 bg-bg" : "w-3 bg-on-scrim/35"
-                    }`}
-                  />
-                ))}
+                {slides.map((proj, idx) => {
+                  const icons = ["buildings", "compass", "shield-check", "briefcase"] as const;
+                  const iconName = icons[idx % icons.length];
+                  const isActive = idx === activeSlideIndex;
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      aria-label={proj.sectorLabel?.[locale] || proj.categoryLabel[locale]}
+                      onClick={() => setActiveSlideIndex(idx)}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-300 ${
+                        isActive
+                          ? "border-bg bg-bg text-ink shadow-sm"
+                          : "border-on-scrim/25 bg-on-scrim/15 text-on-scrim/85 hover:bg-on-scrim/25"
+                      }`}
+                    >
+                      <BoxIcon name={iconName} className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  );
+                })}
               </div>
               {activeSlide && (
                 <button
@@ -160,9 +169,9 @@ export function HeroSection({
                       onSelectProject(activeSlide);
                     }
                   }}
-                  className="font-mono text-[0.7rem] text-surface underline decoration-surface/40 underline-offset-4"
+                  className="truncate font-mono text-xs text-surface underline decoration-surface/40 underline-offset-4"
                 >
-                  {activeSlide.title[locale]}
+                  {activeSlide.sectorLabel?.[locale] || activeSlide.categoryLabel[locale]}
                 </button>
               )}
             </div>
