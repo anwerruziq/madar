@@ -8,7 +8,7 @@
 
   /* MADAREC White Architectural Corporate Palette */
   --bg: #FFFFFF;              /* Pure White (50%) — primary backgrounds & open spaces */
-  --surface: #F5F3EF;         /* Warm Ivory (20%) — alternating sections & cards */
+  --surface: #F2EFE9;         /* Warm Ivory (20%) — alternating sections & cards */
   --surface-soft: #FFFFFF;    /* Pure White — clean cards & form fields */
   --ink: #292D32;             /* Charcoal (20%) — primary text & headings */
   --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
@@ -17,20 +17,20 @@
   /* Alternating section backgrounds: White dominant, Ivory for rhythm */
   --section-hero-bg: #FFFFFF;
   --section-about-bg: #FFFFFF;
-  --section-services-bg: #F5F3EF;
-  --section-quick-bg: #F5F3EF;
+  --section-services-bg: #F2EFE9;
+  --section-quick-bg: #F2EFE9;
   --section-projects-bg: #FFFFFF;
-  --section-stats-bg: #F5F3EF;
-  --section-investment-bg: #F5F3EF;
-  --section-inquiry-bg: #F5F3EF;
+  --section-stats-bg: #F2EFE9;
+  --section-investment-bg: #F2EFE9;
+  --section-inquiry-bg: #F2EFE9;
   --footer-bg: #292D32;                  /* Footer — Charcoal */
 
   /* Supporting accent colors */
   --accent-bronze: #8A6345;              /* Wooden Brown (10%) — buttons, icons & key accents */
   --accent-petroleum: #6F4E37;           /* Deep Wood — hover & emphasis */
 
-  --border: #E5E1D8;          /* Subtle Ivory-Gray — borders & dividers */
-  --hairline: #E5E1D8;        /* Subtle hairline */
+  --border: #DCD6CA;          /* Crisp Ivory-Gray — borders & dividers */
+  --hairline: #DCD6CA;        /* Crisp hairline */
   --band: #292D32;            /* Charcoal — dark architectural bands (hero) */
   --on-band: #F7F4ED;         /* Warm Ivory on Charcoal */
   --scrim: #1E2125;           /* Deep Charcoal image scrim */

@@ -102,8 +102,6 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
 
       <AccreditationsSection locale={locale} />
 
-      <InquiryCtaSection locale={locale} copy={data.sectionCopy} />
-
       <ContactSection
         locale={locale}
         copy={data.sectionCopy}
