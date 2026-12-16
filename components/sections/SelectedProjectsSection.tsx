@@ -119,44 +119,6 @@ export function SelectedProjectsSection({
                         className="transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                       />
                     )}
-
-                    {/* Architectural Scrim & Overlaid Caption */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/90 via-scrim/25 to-scrim/15 transition-opacity duration-500 group-hover:opacity-95"
-                    />
-
-                    <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
-                      <div className="flex items-end justify-between gap-4">
-                        <h3 className="font-kaze line-clamp-1 text-lg font-medium tracking-[-0.01em] text-on-scrim sm:text-xl">
-                          {project.title[locale]}
-                        </h3>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-sm text-surface transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                          <span>{ui.viewDetails}</span>
-                          <BoxIcon name={arrowName} className="h-4 w-4" />
-                        </span>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        className="mt-4 block h-px w-0 bg-on-scrim/80 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
-                      />
-
-                      <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
-                        <div className="flex items-end justify-between gap-4">
-                          <h3 className="font-kaze line-clamp-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-on-scrim sm:text-xl">
-                            {project.title[locale]}
-                          </h3>
-                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-on-scrim/90 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-sm">
-                            <span>{ui.viewDetails}</span>
-                            <BoxIcon name={arrowName} className="h-4 w-4" />
-                          </span>
-                        </div>
-                        <span
-                          aria-hidden="true"
-                          className="mt-4 block h-px w-0 bg-on-scrim/80 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
-                        />
-                      </div>
-                    </div>
                   </div>
                 </button>
               </ScrollReveal>
