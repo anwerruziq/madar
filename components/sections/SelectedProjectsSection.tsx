@@ -126,20 +126,12 @@ export function SelectedProjectsSection({
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/90 via-scrim/25 to-scrim/15 transition-opacity duration-500 group-hover:opacity-95"
                       />
 
-                      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-5 font-mono text-[0.7rem] text-on-scrim/80">
-                        <span>{project.code}</span>
-                        <span dir="ltr">{project.year}</span>
-                      </div>
-
                       <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
-                        <p className="font-mono text-[0.7rem] text-surface/80">
-                          {project.categoryLabel[locale]} · {project.location[locale]}
-                        </p>
-                        <div className="mt-2 flex items-end justify-between gap-4">
+                        <div className="flex items-end justify-between gap-4">
                           <h3 className="font-kaze line-clamp-1 text-lg font-medium tracking-[-0.01em] text-on-scrim sm:text-xl">
                             {project.title[locale]}
                           </h3>
-                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-surface transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-sm text-surface transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                             <span>{ui.viewDetails}</span>
                             <BoxIcon name={arrowName} className="h-4 w-4" />
                           </span>
