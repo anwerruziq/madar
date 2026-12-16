@@ -70,7 +70,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
     <li
       key={`${partner.id}-${keySuffix}`}
       aria-hidden={isDuplicate ? "true" : undefined}
-      className="client-tile mx-2.5 flex h-24 w-48 shrink-0 items-center justify-center bg-white p-3.5 sm:h-28 sm:w-56 sm:p-4"
+      className="client-tile mx-2.5 flex h-24 w-48 shrink-0 items-center justify-center border border-hairline bg-surface-soft p-3.5 transition-colors hover:border-olive sm:h-28 sm:w-56 sm:p-4"
     >
       {partner.logoUrl ? (
         <div className="relative flex h-20 w-44 items-center justify-center overflow-hidden bg-white p-3 sm:h-24 sm:w-52 sm:p-3.5">
@@ -85,7 +85,7 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
   return (
     <section
       id="partners"
-      className="scroll-mt-20 overflow-hidden border-y border-hairline bg-[#F7F4ED] py-14 sm:py-16"
+      className="scroll-mt-20 overflow-hidden border-y border-hairline bg-section-hero-bg py-14 sm:py-16"
     >
       <Container>
         <div className="mb-8 flex flex-col items-center justify-center gap-2 text-center">
