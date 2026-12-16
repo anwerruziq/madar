@@ -109,13 +109,13 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
         />
 
         {/* Top Marquee Row */}
-        <ul className="marquee-track" style={{ animationDuration: "26s" }}>
+        <ul className="marquee-track" style={{ animationDuration: "45s" }}>
           {topSequence.map((p, idx) => renderTile(p, `top-a-${idx}`, idx >= topPartners.length))}
           {topSequence.map((p, idx) => renderTile(p, `top-b-${idx}`, true))}
         </ul>
 
         {/* Bottom Marquee Row (Opposite Direction, Distinct Logos) */}
-        <ul className="marquee-track-reverse" style={{ animationDuration: "26s" }}>
+        <ul className="marquee-track-reverse" style={{ animationDuration: "45s" }}>
           {bottomSequence.map((p, idx) =>
             renderTile(p, `bot-a-${idx}`, idx >= bottomPartners.length)
           )}
