@@ -88,8 +88,8 @@ export function PartnersSection({ locale, copy, partners }: PartnersSectionProps
       className="scroll-mt-20 overflow-hidden border-y border-hairline bg-section-hero-bg py-14 sm:py-16"
     >
       <Container>
-        <div className="mb-8 flex flex-col items-center justify-center gap-2 text-center">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+        <div className="mb-10 flex flex-col items-center justify-center gap-2 text-center">
+          <h2 className="t-section font-semibold tracking-[-0.02em] text-ink">
             {copy.partnersEyebrow[locale]}
           </h2>
           {hasOnlyPlaceholders && (
