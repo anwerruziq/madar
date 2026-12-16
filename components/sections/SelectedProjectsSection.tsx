@@ -144,7 +144,7 @@ export function SelectedProjectsSection({
                       <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
                         <div className="flex items-end justify-between gap-4">
                           <h3 className="font-kaze line-clamp-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-on-scrim sm:text-xl">
-                            {project.sectorLabel?.[locale] || project.categoryLabel[locale] || project.title[locale]}
+                            {project.title[locale]}
                           </h3>
                           <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-on-scrim/90 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-sm">
                             <span>{ui.viewDetails}</span>
