@@ -177,7 +177,7 @@ export function ServicesSection({
     >
       <Container>
         <div className="text-center">
-          <h2 className="t-h2 font-semibold text-ink">
+          <h2 className="text-3xl font-bold text-olive sm:text-4xl">
             {locale === "ar" ? "خدماتنا الهندسية" : "Our Engineering Services"}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-body">

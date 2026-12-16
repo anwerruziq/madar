@@ -150,13 +150,13 @@ export function HeroSection({
                       type="button"
                       aria-label={proj.sectorLabel?.[locale] || proj.categoryLabel[locale]}
                       onClick={() => setActiveSlideIndex(idx)}
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-300 ${
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
                         isActive
                           ? "border-bg bg-bg text-ink shadow-sm"
                           : "border-on-scrim/25 bg-on-scrim/15 text-on-scrim/85 hover:bg-on-scrim/25"
                       }`}
                     >
-                      <BoxIcon name={iconName} className="h-4 w-4" aria-hidden="true" />
+                      <BoxIcon name={iconName} className="h-6 w-6" aria-hidden="true" />
                     </button>
                   );
                 })}

@@ -136,7 +136,7 @@ export function SelectedProjectsSection({
                           {project.categoryLabel[locale]} · {project.location[locale]}
                         </p>
                         <div className="mt-2 flex items-end justify-between gap-4">
-                          <h3 className="font-kaze text-xl font-medium tracking-[-0.01em] text-on-scrim sm:text-2xl">
+                          <h3 className="font-kaze line-clamp-1 text-lg font-medium tracking-[-0.01em] text-on-scrim sm:text-xl">
                             {project.title[locale]}
                           </h3>
                           <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-surface transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
