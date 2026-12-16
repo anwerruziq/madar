@@ -1159,12 +1159,12 @@ export const defaultSiteData: SiteData = {
       readTime: { ar: "مجالات المشاريع", en: "Project Sectors" },
       category: { ar: "القطاعات العمرانية", en: "Urban Sectors" },
       title: {
-        ar: "المشاريع السكنية والتجارية والإدارية والمشاريع التعليمية والحكومية",
-        en: "Residential, Commercial, Administrative, Educational & Government Sectors",
+        ar: "المباني السكنية والتجارية والإدارية والتعليمية والحكومية",
+        en: "Residential, Commercial, Administrative, Educational & Government",
       },
       excerpt: {
-        ar: "يغطي مكتب المدار مجموعة متنوعة من القطاعات العمرانية والتنموية في العديد من مدن المملكة.",
-        en: "Serving diverse urban and development sectors tailored to the specific requirements of each project.",
+        ar: "تصميم وتطوير المشاريع العمرانية والمنشآت الخدمية في مختلف مدن المملكة.",
+        en: "Designing and developing urban buildings and public facilities across the Kingdom.",
       },
       content: {
         ar: "المشاريع السكنية: الفلل السكنية الخاصة، المجمعات السكنية، العمائر السكنية، الشقق السكنية، والمجمعات السكنية المغلقة.\n\nالمشاريع التجارية: المراكز التجارية، المجمعات التجارية، المعارض والمحلات التجارية، المباني متعددة الاستخدام، ومراكز الأعمال.\n\nالمشاريع الإدارية: المباني الإدارية، مقرات الشركات، مراكز الأعمال، والأبراج المكتبية.\n\nالمشاريع التعليمية: المدارس الحكومية والأهلية، الكليات والمعاهد، مراكز التدريب، ودور تحفيظ القرآن الكريم.\n\nالمشاريع الحكومية: المباني الحكومية، المراكز الخدمية، المنشآت العامة، ومشاريع البنية التحتية.",
@@ -1178,14 +1178,14 @@ export const defaultSiteData: SiteData = {
       slug: "urban-planning-industrial-religious-infrastructure",
       publishedAt: "التخطيط والبنية التحتية",
       readTime: { ar: "مجالات المشاريع", en: "Project Sectors" },
-      category: { ar: "التطوير العمراني", en: "Urban & Infrastructure" },
+      category: { ar: "التخطيط والبنية التحتية", en: "Planning & Infrastructure" },
       title: {
-        ar: "المخططات والتطوير العمراني، المشاريع الصناعية، المساجد، والبنية التحتية",
-        en: "Urban Planning, Industrial Facilities, Mosques & Infrastructure Projects",
+        ar: "المخططات العمرانية والمنشآت الصناعية والمساجد والبنية التحتية",
+        en: "Master Planning, Industrial Facilities, Mosques & Infrastructure",
       },
       excerpt: {
-        ar: "إعداد المخططات العمرانية وتصميم المنشآت الصناعية والمساجد وشبكات الطرق والمياه والصرف والسيول.",
-        en: "Master plans, industrial plants, mosques & religious facilities, and essential civil infrastructure networks.",
+        ar: "إعداد المخططات الشاملة وتصميم المصانع والمساجد وشبكات الطرق والمياه والسيول.",
+        en: "Master plans, industrial plants, mosques, and road, water, and drainage networks.",
       },
       content: {
         ar: "المخططات والتطوير العمراني: المخططات السكنية، مشاريع التطوير العقاري، المشاريع الاستثمارية، وتطوير الأحياء والمناطق العمرانية.\n\nالمشاريع الصناعية: المصانع، المستودعات، الورش الصناعية، والمجمعات الصناعية.\n\nالمساجد والمرافق الدينية: المساجد والجوامع، مصليات الأحياء، ومرافق الخدمات التابعة للمساجد.\n\nمشاريع البنية التحتية: الطرق والشوارع، شبكات المياه، شبكات الصرف الصحي، وشبكات تصريف السيول.",
