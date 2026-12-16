@@ -28,7 +28,7 @@ export function InsightsSection({
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-hairline pb-8">
           <div>
             <ScrollReveal type="line">
-              <h2 className="t-section font-medium tracking-[-0.025em] text-ink">
+              <h2 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
                 {copy.insightsTitle[locale]}
               </h2>
             </ScrollReveal>
@@ -67,12 +67,10 @@ export function InsightsSection({
                       {article.publishedAt}
                     </time>
 
-                    <span className="col-span-6 inline-flex items-center justify-end gap-2 font-mono text-xs text-muted sm:col-span-1 lg:col-span-2">
-                      <span>{article.readTime[locale]}</span>
-                      <BoxIcon
-                        name={locale === "ar" ? "arrow-left" : "arrow-right"}
-                        className="h-4 w-4 text-olive transition-transform duration-500 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5"
-                      />
+                    <span className="col-span-6 inline-flex items-center justify-end sm:col-span-1 lg:col-span-2">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-surface-soft text-olive transition-colors duration-300 group-hover:border-olive group-hover:bg-olive group-hover:text-on-accent">
+                        <BoxIcon name="buildings" className="h-5 w-5" />
+                      </span>
                     </span>
                   </button>
                 </li>
