@@ -67,12 +67,12 @@ export const defaultSiteData: SiteData = {
       en: "Over two decades in Riyadh, the firm has built a proven track record delivering government and private sector projects.",
     },
     paragraph1: {
-      ar: "نركز في عملنا على التكامل بين التخصصات المعمارية والإنشائية والخدمية، والالتزام بالأنظمة والاشتراطات الفنية والجداول الزمنية.",
-      en: "Our practice focuses on seamless coordination across architectural, structural, and building services, with strict adherence to regulatory standards and schedules.",
+      ar: "ننسق بين التخصصات المعمارية والإنشائية والخدمية، مع الالتزام بالأنظمة والجداول الزمنية.",
+      en: "We coordinate architectural, structural, and building services while maintaining regulatory and schedule discipline.",
     },
     paragraph2: {
-      ar: "نواكب مستهدفات التنمية في المملكة من خلال تقديم حلول هندسية مبتكرة ومستدامة تسهم في تطوير البيئة العمرانية.",
-      en: "We align with the Kingdom's development objectives by delivering innovative, sustainable engineering solutions that advance the built environment.",
+      ar: "نقدم حلولاً هندسية مبتكرة ومستدامة تدعم تطور البيئة العمرانية في المملكة.",
+      en: "We deliver innovative, sustainable engineering solutions that support the Kingdom’s built environment.",
     },
     philosophyNote: {
       ar: "الرؤية: أن نكون من المكاتب الهندسية الرائدة في تقديم الحلول الهندسية المتكاملة، والمساهمة في تطوير البيئة العمرانية في المملكة. — الرسالة: تقديم خدمات هندسية واستشارية عالية الجودة تعتمد على الابتكار والخبرة المهنية لتحقيق أفضل قيمة لعملائنا.",
@@ -123,8 +123,8 @@ export const defaultSiteData: SiteData = {
     projectsEyebrow: { ar: "مشاريع مختارة", en: "Selected Projects" },
     projectsTitle: { ar: "مشاريع من محفظة المدار", en: "Portfolio Works Across Sectors" },
     projectsDescription: {
-      ar: "مختارات من المشاريع التجارية والسياحية والتعليمية والطبية والسكنية والمساجد والأعمال المساحية في مختلف مناطق المملكة.",
-      en: "Selected commercial, hospitality, educational, healthcare, residential, religious, and surveying works across Saudi Arabia.",
+      ar: "مختارات من مشاريع المدار في قطاعات متنوعة داخل المملكة.",
+      en: "Selected MADAREC projects across key sectors in Saudi Arabia.",
     },
     projectsAllLabel: { ar: "كافة المشاريع", en: "All Projects" },
     servicesEyebrow: { ar: "خدماتنا", en: "Our Services" },
@@ -133,8 +133,8 @@ export const defaultSiteData: SiteData = {
       en: "Integrated Engineering & Consultancy Services",
     },
     servicesDescription: {
-      ar: "يقدم مكتب المدار للاستشارات الهندسية منظومة متكاملة تغطي مختلف مراحل المشروع، بدءاً من الدراسات الأولية والتخطيط والتصميم، مروراً بإعداد الوثائق الفنية وإدارة المنافسات، وانتهاءً بالإشراف وإدارة التنفيذ.",
-      en: "Al-Madar Engineering Consultancy Office provides an integrated range of engineering and consultancy services covering every project phase—from preliminary studies, planning, and design to tender management, supervision, and project delivery.",
+      ar: "نقدم خدمات هندسية متكاملة من الدراسات والتصميم إلى الإشراف وإدارة التنفيذ.",
+      en: "Integrated engineering services from studies and design through supervision and project delivery.",
     },
     quickServicesTitle: {
       ar: "كيف يمكننا مساعدتك؟",
@@ -154,8 +154,8 @@ export const defaultSiteData: SiteData = {
     teamEyebrow: { ar: "الهيكل التنظيمي والفريق", en: "Organization & Team" },
     teamTitle: { ar: "فريق هندسي متعدد التخصصات", en: "Multidisciplinary Engineering Team" },
     teamDescription: {
-      ar: "يضم المكتب فريقاً هندسياً مؤهلاً في مختلف التخصصات الهندسية، يعمل وفق منهجية احترافية تضمن التكامل بين الجوانب المعمارية والإنشائية والخدمية. [مساحة قابلة لتحديث الأسماء والصور من لوحة التحكم عند توفر بيانات الهيكل الهيكلي].",
-      en: "A qualified multidisciplinary team ensuring seamless coordination across architectural, structural, and building services. [Profiles and portraits editable via admin dashboard once Org. Chart assets are supplied].",
+      ar: "فريق هندسي متعدد التخصصات يضمن التكامل بين الجوانب المعمارية والإنشائية والخدمية.",
+      en: "A qualified multidisciplinary team coordinating architectural, structural, and building services.",
     },
     partnersEyebrow: { ar: "شركاؤنا وعملاؤنا", en: "Our Partners & Clients" },
     insightsEyebrow: { ar: "لماذا المدار ومجالات العمل", en: "Why Al Madar & Sectors" },
@@ -175,8 +175,8 @@ export const defaultSiteData: SiteData = {
     contactEyebrow: { ar: "معلومات التواصل", en: "Contact" },
     contactTitle: { ar: "لنتحدث عن مشروعك", en: "Let’s Talk About Your Project" },
     contactDescription: {
-      ar: "شاركنا تفاصيل مشروعك ومتطلباتك، وسيتواصل معك فريق المدار لمناقشة احتياجاتك والخدمات الهندسية المناسبة.",
-      en: "Share your project details and requirements, and our team will reach out to discuss the right engineering services for you.",
+      ar: "شاركنا متطلبات مشروعك، وسيتواصل معك فريق المدار لمناقشة الحل الهندسي المناسب.",
+      en: "Share your requirements and our team will discuss the right engineering solution with you.",
     },
     footerTagline: {
       ar: "شريكك الهندسي في الرياض لتصميم وإدارة وتنفيذ المشاريع العمرانية.",

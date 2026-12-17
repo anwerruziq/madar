@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { HeroContent, Locale, ProjectItem } from "@/types/cms";
 import { trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
@@ -12,22 +13,25 @@ interface HeroSectionProps {
   locale: Locale;
   hero: HeroContent;
   showcaseProjects: ProjectItem[];
-  onSelectProject: (project: ProjectItem) => void;
 }
 
 export function HeroSection({
   locale,
   hero,
   showcaseProjects,
-  onSelectProject,
 }: HeroSectionProps) {
+  const router = useRouter();
   const slides = showcaseProjects.slice(0, 4);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [showcasePaused, setShowcasePaused] = useState(false);
   const activeSlide = slides[activeSlideIndex] ?? slides[0];
   const leadHeroImage = activeSlide?.coverImage || slides.find((p) => Boolean(p.coverImage))?.coverImage;
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
-  const LOCK_HERO_PROJECT_MODAL = true;
+
+  const openProjects = (categorySlug?: string) => {
+    const query = categorySlug ? `?category=${encodeURIComponent(categorySlug)}` : "";
+    router.push(`/${locale}/projects${query}`);
+  };
 
   useEffect(() => {
     if (slides.length <= 1 || showcasePaused) return;
@@ -128,7 +132,7 @@ export function HeroSection({
             </a>
 
             <a
-              href="#projects"
+              href={`/${locale}/projects`}
               onClick={() => trackEvent("main_cta_click", { location: "hero_mobile_secondary" })}
               className="inline-flex min-h-11 items-center justify-center gap-2 border border-on-scrim/45 px-5 py-3 text-xs font-medium text-on-scrim transition-colors hover:bg-bg hover:text-ink"
             >
@@ -149,7 +153,10 @@ export function HeroSection({
                       key={proj.id}
                       type="button"
                       aria-label={proj.sectorLabel?.[locale] || proj.categoryLabel[locale]}
-                      onClick={() => setActiveSlideIndex(idx)}
+                      onClick={() => {
+                        setActiveSlideIndex(idx);
+                        openProjects(proj.categorySlug);
+                      }}
                       className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
                         isActive
                           ? "border-bg bg-bg text-ink shadow-sm"
@@ -164,11 +171,7 @@ export function HeroSection({
               {activeSlide && (
                 <button
                   type="button"
-                  onClick={() => {
-                    if (!LOCK_HERO_PROJECT_MODAL) {
-                      onSelectProject(activeSlide);
-                    }
-                  }}
+                  onClick={() => openProjects(activeSlide.categorySlug)}
                   className="truncate font-mono text-xs text-surface underline decoration-surface/40 underline-offset-4"
                 >
                   {activeSlide.sectorLabel?.[locale] || activeSlide.categoryLabel[locale]}
@@ -228,7 +231,7 @@ export function HeroSection({
               </a>
 
               <a
-                href="#projects"
+                href={`/${locale}/projects`}
                 onClick={() => trackEvent("main_cta_click", { location: "hero_secondary" })}
                 className="inline-flex items-center justify-center gap-2.5 border border-on-band/35 px-4 py-3.5 text-center text-xs font-medium text-on-band transition-colors duration-300 hover:border-bg hover:bg-bg hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:px-7"
               >
@@ -264,7 +267,7 @@ export function HeroSection({
           activeIndex={activeSlideIndex}
           onActiveIndexChange={setActiveSlideIndex}
           onPauseChange={setShowcasePaused}
-          onSelectProject={onSelectProject}
+          onOpenProjects={openProjects}
         />
       </div>
     </section>

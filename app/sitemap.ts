@@ -70,6 +70,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    {
+      url: `${SITE_URL}/ar/projects`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          ar: `${SITE_URL}/ar/projects`,
+          en: `${SITE_URL}/en/projects`,
+          "x-default": `${SITE_URL}/ar/projects`,
+        },
+      },
+    },
+    {
+      url: `${SITE_URL}/en/projects`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      alternates: {
+        languages: {
+          ar: `${SITE_URL}/ar/projects`,
+          en: `${SITE_URL}/en/projects`,
+          "x-default": `${SITE_URL}/ar/projects`,
+        },
+      },
+    },
     ...serviceEntries,
   ];
 }

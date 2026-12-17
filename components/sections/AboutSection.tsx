@@ -112,10 +112,10 @@ export function AboutSection({ locale, about }: AboutSectionProps) {
               key={item.id}
               data-gsap-reveal="true"
               data-gsap-delay={idx * 70}
-              className="bg-bg p-6 lg:p-7"
+              className="flex min-h-28 flex-col justify-between bg-surface-soft p-5 sm:min-h-36 sm:p-6 lg:p-7"
             >
-              <dt className="font-mono text-xs text-olive">{item.label[locale]}</dt>
-              <dd className="mt-3 text-base font-medium leading-snug text-ink sm:text-lg">
+              <dt className="t-card-title text-bronze">{item.label[locale]}</dt>
+              <dd className="mt-2 text-sm font-medium leading-relaxed text-ink sm:text-base">
                 {item.value[locale]}
               </dd>
             </div>

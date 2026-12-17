@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import type { Locale } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent } from "@/lib/analytics";
@@ -41,9 +42,14 @@ const OBSERVED_SECTION_IDS = [
 
 export function Header({ locale }: HeaderProps) {
   const ui = getUi(locale);
+  const pathname = usePathname();
+  const projectsHref = `/${locale}/projects`;
+  const isProjectsPage = pathname === projectsHref;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("home");
+  const [activeSection, setActiveSection] = useState<string>(
+    isProjectsPage ? "projects" : "home"
+  );
 
   const otherLocale: Locale = locale === "ar" ? "en" : "ar";
 
@@ -56,6 +62,10 @@ export function Header({ locale }: HeaderProps) {
 
   // Track active section via IntersectionObserver
   useEffect(() => {
+    if (isProjectsPage) {
+      setActiveSection("projects");
+      return;
+    }
     if (typeof IntersectionObserver === "undefined") return;
     const elements = OBSERVED_SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => Boolean(el)
@@ -76,7 +86,7 @@ export function Header({ locale }: HeaderProps) {
 
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isProjectsPage]);
 
   // Lock background scroll & handle Escape key when mobile drawer is open
   useEffect(() => {
@@ -110,6 +120,10 @@ export function Header({ locale }: HeaderProps) {
   const scrollToSection = (id: string) => {
     setMobileOpen(false);
     document.body.style.overflow = "";
+    if (isProjectsPage) {
+      window.location.href = `/${locale}#${id}`;
+      return;
+    }
     const target = document.getElementById(id);
     if (target) {
       requestAnimationFrame(() => {
@@ -121,6 +135,9 @@ export function Header({ locale }: HeaderProps) {
   };
 
   const sectionHash = activeSection && activeSection !== "home" ? `#${activeSection}` : "";
+  const languageHref = isProjectsPage
+    ? `/${otherLocale}/projects`
+    : `/${otherLocale}${sectionHash}`;
   const isRtl = locale === "ar";
   const drawerArrow = isRtl ? "arrow-left" : "arrow-right";
 
@@ -139,8 +156,10 @@ export function Header({ locale }: HeaderProps) {
             <a
               href={`/${locale}#home`}
               onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("home");
+                if (!isProjectsPage) {
+                  e.preventDefault();
+                  scrollToSection("home");
+                }
               }}
               aria-label={ui.brandArabic}
               className="flex shrink-0 items-center gap-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
@@ -160,8 +179,12 @@ export function Header({ locale }: HeaderProps) {
                 return (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={item.id === "projects" ? projectsHref : `#${item.id}`}
                       onClick={(e) => {
+                        if (item.id === "projects") {
+                          setMobileOpen(false);
+                          return;
+                        }
                         e.preventDefault();
                         scrollToSection(item.id);
                       }}
@@ -185,7 +208,7 @@ export function Header({ locale }: HeaderProps) {
             {/* End Actions: Minimal Globe Language Icon + CTA + Staggered Borderless Hamburger */}
             <div className="flex items-center gap-3 sm:gap-4">
               <Link
-                href={`/${otherLocale}${sectionHash}`}
+                href={languageHref}
                 hrefLang={otherLocale}
                 lang={otherLocale}
                 aria-label={ui.nav.switchLanguageLabel}
@@ -254,7 +277,7 @@ export function Header({ locale }: HeaderProps) {
         aria-modal={mobileOpen ? true : undefined}
         aria-label={ui.nav.menuTitle}
         aria-hidden={!mobileOpen}
-        className={`fixed inset-x-4 top-24 z-[60] mx-auto flex max-h-[72dvh] w-auto max-w-md flex-col rounded-2xl border border-hairline bg-bg/95 text-ink shadow-[0_20px_50px_rgba(41,45,50,0.18)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`fixed inset-x-4 top-24 z-[60] mx-auto flex max-h-[72dvh] w-auto max-w-md flex-col rounded-2xl border border-hairline bg-bg/95 text-ink shadow-[0_20px_50px_rgba(183,165,142,0.18)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           mobileOpen
             ? "visible translate-y-0 scale-100 opacity-100 pointer-events-auto"
             : "invisible -translate-y-4 scale-95 opacity-0 pointer-events-none"
@@ -266,8 +289,10 @@ export function Header({ locale }: HeaderProps) {
             href={`/${locale}#home`}
             tabIndex={mobileOpen ? 0 : -1}
             onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("home");
+              if (!isProjectsPage) {
+                e.preventDefault();
+                scrollToSection("home");
+              }
             }}
             aria-label={ui.brandArabic}
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
@@ -306,10 +331,14 @@ export function Header({ locale }: HeaderProps) {
                   }`}
                 >
                   <a
-                    href={`#${item.id}`}
+                    href={item.id === "projects" ? projectsHref : `#${item.id}`}
                     tabIndex={mobileOpen ? 0 : -1}
                     aria-current={active ? "location" : undefined}
                     onClick={(e) => {
+                      if (item.id === "projects") {
+                        setMobileOpen(false);
+                        return;
+                      }
                       e.preventDefault();
                       scrollToSection(item.id);
                     }}
@@ -361,7 +390,7 @@ export function Header({ locale }: HeaderProps) {
           </a>
 
           <Link
-            href={`/${otherLocale}${sectionHash}`}
+            href={languageHref}
             hrefLang={otherLocale}
             lang={otherLocale}
             tabIndex={mobileOpen ? 0 : -1}

@@ -62,7 +62,6 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
         locale={locale}
         hero={data.hero}
         showcaseProjects={showcaseList}
-        onSelectProject={setSelectedProject}
       />
 
       <AboutSection locale={locale} about={data.about} />
@@ -154,17 +153,17 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
           <div className="space-y-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 className="text-2xl font-medium text-ink sm:text-3xl">
+                <h2 className="project-title text-ink sm:text-3xl">
                   {selectedProject.title[locale]}
                 </h2>
                 <span className="font-mono text-xs text-muted" dir="ltr">
                   {selectedProject.year}
                 </span>
               </div>
-              <p className="mt-2 font-mono text-xs text-olive">
+              <p className="project-meta mt-2 font-mono text-olive">
                 {selectedProject.sectorLabel[locale]} · {selectedProject.location[locale]}
               </p>
-              <p className="mt-4 text-base leading-relaxed text-ink-body">
+              <p className="project-copy mt-4 text-ink-body">
                 {selectedProject.summary[locale]}
               </p>
             </div>
@@ -172,25 +171,25 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
             <div className="grid gap-6 border-y border-hairline py-6 sm:grid-cols-2">
               {selectedProject.clientLabel && (
                 <div>
-                  <h3 className="font-mono text-xs text-olive">{ui.projects.clientLabel}</h3>
-                  <p className="mt-2 text-sm text-ink">{selectedProject.clientLabel[locale]}</p>
+                  <h3 className="project-field-label font-mono text-olive">{ui.projects.clientLabel}</h3>
+                  <p className="project-field-value mt-2 text-ink">{selectedProject.clientLabel[locale]}</p>
                 </div>
               )}
               {selectedProject.area && (
                 <div>
-                  <h3 className="font-mono text-xs text-olive">{ui.projects.areaLabel}</h3>
-                  <p className="mt-2 text-sm text-ink">{selectedProject.area[locale]}</p>
+                  <h3 className="project-field-label font-mono text-olive">{ui.projects.areaLabel}</h3>
+                  <p className="project-field-value mt-2 text-ink">{selectedProject.area[locale]}</p>
                 </div>
               )}
               <div>
-                <h3 className="font-mono text-xs text-olive">{ui.projects.challengeLabel}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                <h3 className="project-field-label font-mono text-olive">{ui.projects.challengeLabel}</h3>
+                <p className="project-copy mt-2 text-ink-body">
                   {selectedProject.challenge[locale]}
                 </p>
               </div>
               <div>
-                <h3 className="font-mono text-xs text-olive">{ui.projects.solutionLabel}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                <h3 className="project-field-label font-mono text-olive">{ui.projects.solutionLabel}</h3>
+                <p className="project-copy mt-2 text-ink-body">
                   {selectedProject.solution[locale]}
                 </p>
               </div>

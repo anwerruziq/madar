@@ -14,7 +14,7 @@ interface HeroProjectShowcaseProps {
   activeIndex?: number;
   onActiveIndexChange?: (index: number) => void;
   onPauseChange?: (paused: boolean) => void;
-  onSelectProject: (project: ProjectItem) => void;
+  onOpenProjects: (categorySlug: string) => void;
 }
 
 export function HeroProjectShowcase({
@@ -23,7 +23,7 @@ export function HeroProjectShowcase({
   activeIndex: controlledIndex,
   onActiveIndexChange,
   onPauseChange,
-  onSelectProject,
+  onOpenProjects,
 }: HeroProjectShowcaseProps) {
   const ui = getUi(locale);
   const panels = projects.slice(0, 4);
@@ -40,8 +40,6 @@ export function HeroProjectShowcase({
   };
   const panelRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
-  const LOCK_HERO_PROJECT_MODAL = true;
-
   useEffect(() => {
     if (controlledIndex !== undefined || panels.length <= 1 || internalPaused) return;
     const timer = setInterval(() => {
@@ -89,9 +87,7 @@ export function HeroProjectShowcase({
               onKeyDown={(e) => handleKeyNav(idx, e.key)}
               onClick={() => {
                 setActiveIndex(idx);
-                if (!LOCK_HERO_PROJECT_MODAL) {
-                  onSelectProject(project);
-                }
+                onOpenProjects(project.categorySlug);
               }}
               style={{ flexGrow: isActive ? 6 : 1 }}
               className="group relative block min-w-[40px] cursor-pointer overflow-hidden border border-on-band/20 bg-band text-start transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:min-w-[56px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface"
@@ -161,17 +157,17 @@ export function HeroProjectShowcase({
                     : "pointer-events-none translate-y-3 opacity-0"
                 }`}
               >
-                <p className="font-mono text-xs text-on-scrim/80">
+                <p className="project-meta font-mono text-on-scrim/80">
                   <span className="text-olive">{project.code}</span>
                   {" · "}
                   {project.categoryLabel[locale]}
                   {" · "}
                   {project.location[locale]}
                 </p>
-                <h2 className="mt-2 text-2xl font-medium text-on-scrim lg:text-3xl">
+                <h2 className="project-title mt-2 text-on-scrim">
                   {project.title[locale]}
                 </h2>
-                <span className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-on-scrim">
+                <span className="project-meta mt-3 inline-flex items-center gap-2 font-mono text-on-scrim">
                   <span>{ui.hero.viewProject}</span>
                   <BoxIcon
                     name={arrowName}

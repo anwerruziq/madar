@@ -40,7 +40,7 @@ export function Footer({ locale, data }: FooterProps) {
       {/* Charcoal Semi-Transparent Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[#343A3C]/80 backdrop-blur-[1.5px]"
+        className="pointer-events-none absolute inset-0 z-0 bg-footer-bg/90 backdrop-blur-[1.5px]"
       />
 
       <Container className="relative z-10">
@@ -74,7 +74,7 @@ export function Footer({ locale, data }: FooterProps) {
               {navLinks.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={item.id === "projects" ? `/${locale}/projects` : `#${item.id}`}
                     className="group inline-flex text-on-band/75 transition-colors hover:text-on-band"
                   >
                     <span>{item.label}</span>
