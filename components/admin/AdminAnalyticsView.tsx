@@ -308,7 +308,7 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
 
           {/* Row 2: Main Trend Curve (8 cols) + Top Sources Donut (4 cols) */}
           <div className="grid gap-6 lg:grid-cols-12">
-            <FadeRise delayMs={120} className="lg:col-span-8">
+            <FadeRise delayMs={120} className="min-w-0 lg:col-span-8">
               <div className="h-full rounded-xl border border-on-band/10 bg-band p-6 text-on-band">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-medium text-on-band">{t.visitsTrend}</h3>
@@ -326,7 +326,7 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
               </div>
             </FadeRise>
 
-            <FadeRise delayMs={160} className="lg:col-span-4">
+            <FadeRise delayMs={160} className="min-w-0 lg:col-span-4">
               <div className="h-full rounded-xl border border-on-band/10 bg-band p-6 text-on-band">
                 <h3 className="text-sm font-medium text-on-band">{t.trafficSources}</h3>
                 {channels.length === 0 ? (
@@ -336,7 +336,7 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
                 ) : (
                   <div className="mt-5 flex flex-col items-center gap-5">
                     <svg viewBox="0 0 120 120" className="h-36 w-36 -rotate-90">
-                      {channels.slice(0, 5).map((ch, idx) => {
+                      {channels.map((ch, idx) => {
                         const pct = totalSessions > 0 ? (ch.sessions / totalSessions) * 100 : 0;
                         const radius = 44;
                         const circ = 2 * Math.PI * radius;
@@ -359,7 +359,7 @@ export function AdminAnalyticsView({ locale, submissions }: AdminAnalyticsViewPr
                       })}
                     </svg>
                     <div className="w-full space-y-2 text-xs">
-                      {channels.slice(0, 5).map((ch, idx) => (
+                      {channels.map((ch, idx) => (
                         <div key={ch.channel} className="flex items-center justify-between gap-2">
                           <span className="flex items-center gap-2 truncate text-on-band/85">
                             <span

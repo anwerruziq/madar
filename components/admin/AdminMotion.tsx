@@ -135,6 +135,7 @@ export function AnimatedBarChart({
 }) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(reduced);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (reduced) return;
@@ -161,21 +162,34 @@ export function AnimatedBarChart({
   }
 
   return (
-    <div className="flex h-44 items-end gap-2 pt-4">
+    <div className="relative grid min-w-0 grid-cols-[repeat(auto-fit,minmax(2rem,1fr))] items-end gap-x-2 gap-y-3 pt-4">
+      {activeIndex !== null && data[activeIndex] && (
+        <span className="pointer-events-none absolute left-1/2 top-0 z-10 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded bg-ink px-2 py-1 text-center font-mono text-[0.68rem] text-white shadow-lg">
+          {data[activeIndex].label}: {data[activeIndex].value}
+        </span>
+      )}
       {data.map((pt, idx) => {
         const pct = Math.max(8, Math.round((pt.value / max) * 100));
+        const active = activeIndex === idx;
         return (
-          <div key={pt.label} className="group flex flex-1 flex-col items-center gap-2">
-            <span className="font-mono text-[0.68rem] text-muted opacity-0 transition-opacity group-hover:opacity-100">
-              {pt.value}
-            </span>
+          <div key={`${pt.label}-${idx}`} className="group relative flex min-w-0 flex-col items-center gap-2">
             <div className="flex h-28 w-full items-end justify-center bg-bg/60 px-1">
               <div
+                role="img"
+                tabIndex={0}
+                aria-label={`${pt.label}: ${pt.value}`}
+                onPointerEnter={() => setActiveIndex(idx)}
+                onPointerLeave={(event) => {
+                  if (event.pointerType !== "touch") setActiveIndex(null);
+                }}
+                onFocus={() => setActiveIndex(idx)}
+                onBlur={() => setActiveIndex(null)}
+                onClick={() => setActiveIndex(active ? null : idx)}
                 style={{
                   height: mounted ? `${pct}%` : "0%",
                   transitionDelay: reduced ? "0ms" : `${idx * 45}ms`,
                 }}
-                className="w-full max-w-8 bg-ink transition-[height,background-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-olive"
+                className="w-full max-w-8 cursor-pointer bg-ink transition-[height,background-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-olive focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive"
               />
             </div>
             <span className="max-w-full truncate font-mono text-[0.65rem] text-muted" dir="ltr">
@@ -197,6 +211,7 @@ export function AnimatedLineChart({
 }) {
   const reduced = useReducedMotion();
   const [drawn, setDrawn] = useState(reduced);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (reduced) return;
@@ -233,6 +248,11 @@ export function AnimatedLineChart({
     return { x, y, ...d };
   });
 
+  const labelStep = Math.max(1, Math.ceil((points.length - 1) / 5));
+  const labelIndices = new Set<number>();
+  for (let idx = 0; idx < points.length; idx += labelStep) labelIndices.add(idx);
+  labelIndices.add(points.length - 1);
+
   const pathD = points
     .map((pt, i) => {
       if (i === 0) return `M ${pt.x} ${pt.y}`;
@@ -243,8 +263,19 @@ export function AnimatedLineChart({
     .join(" ");
 
   return (
-    <div className="space-y-2">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-36 w-full overflow-visible">
+    <div className="relative min-w-0 space-y-2">
+      {activeIndex !== null && points[activeIndex] && (
+        <div
+          role="status"
+          className="pointer-events-none absolute top-0 z-10 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded bg-ink px-2.5 py-1.5 font-mono text-xs text-white shadow-lg"
+          style={{
+            left: `clamp(4rem, ${(activeIndex / Math.max(1, points.length - 1)) * 100}%, calc(100% - 4rem))`,
+          }}
+        >
+          {points[activeIndex].label}: {points[activeIndex].value}
+        </div>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="block h-36 w-full max-w-full">
         <line
           x1={padX}
           y1={height - padY}
@@ -263,20 +294,37 @@ export function AnimatedLineChart({
           strokeDashoffset={drawn ? "0" : "1000"}
           className="transition-[stroke-dashoffset] duration-1000 ease-out"
         />
-        {points.map((pt) => (
+        {points.map((pt, idx) => (
           <circle
-            key={pt.label}
+            key={`${pt.label}-${idx}`}
             cx={pt.x}
             cy={pt.y}
-            r="3.5"
-            className="fill-ink stroke-surface-soft stroke-2"
+            r={activeIndex === idx ? "5" : "3.5"}
+            tabIndex={0}
+            role="img"
+            aria-label={`${pt.label}: ${pt.value}`}
+            onPointerEnter={() => setActiveIndex(idx)}
+            onPointerLeave={(event) => {
+              if (event.pointerType !== "touch") setActiveIndex(null);
+            }}
+            onFocus={() => setActiveIndex(idx)}
+            onBlur={() => setActiveIndex(null)}
+            onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
+            className="cursor-pointer fill-ink stroke-surface-soft stroke-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive"
           />
         ))}
       </svg>
-      <div className="flex items-center justify-between gap-2 px-1 font-mono text-[0.65rem] text-muted" dir="ltr">
-        {points.map((pt) => (
-          <span key={pt.label} className="truncate">
-            {pt.label} ({pt.value})
+      <div className="relative h-5 min-w-0 px-1 font-mono text-[0.65rem] text-muted" dir="ltr" aria-hidden="true">
+        {[...labelIndices].sort((a, b) => a - b).map((idx, tickIndex, ticks) => (
+          <span
+            key={`${points[idx].label}-${idx}`}
+            className={`absolute truncate ${tickIndex === 0 ? "translate-x-0 text-left" : tickIndex === ticks.length - 1 ? "-translate-x-full text-right" : "-translate-x-1/2 text-center"}`}
+            style={{
+              left: `${(idx / Math.max(1, points.length - 1)) * 100}%`,
+              maxWidth: `${Math.max(12, 100 / ticks.length)}%`,
+            }}
+          >
+            {points[idx].label}
           </span>
         ))}
       </div>
