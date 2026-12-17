@@ -6,6 +6,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Locale, ProjectItem, SiteData } from "@/types/cms";
 import { getUi } from "@/lib/i18n/ui";
+import {
+  getProjectCategoryLabel,
+  normalizeProjectCategorySlug,
+} from "@/lib/data/projectCategories";
 import { Container } from "@/components/ui/Container";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
 import { ModalDrawer } from "@/components/ui/ModalDrawer";
@@ -27,35 +31,34 @@ export function ProjectsPageView({
   const ui = getUi(locale);
   const router = useRouter();
   const visibleProjects = useMemo(
-    () => data.projects.filter((project) => project.visible !== false),
-    [data.projects]
+    () =>
+      data.projects
+        .filter((project) => project.visible !== false)
+        .map((project) => ({
+          ...project,
+          categoryLabel: getProjectCategoryLabel(data.projectCategories, project),
+        })),
+    [data.projectCategories, data.projects]
   );
-  const categories = useMemo(() => {
-    const options = [...data.projectCategories];
-    const knownSlugs = new Set(options.map((category) => category.slug));
-
-    for (const project of visibleProjects) {
-      if (!knownSlugs.has(project.categorySlug)) {
-        options.push({
-          id: `derived-${project.categorySlug}`,
-          slug: project.categorySlug,
-          name: project.categoryLabel,
-        });
-        knownSlugs.add(project.categorySlug);
-      }
-    }
-
-    return options;
-  }, [data.projectCategories, visibleProjects]);
+  const categories = data.projectCategories;
   const validInitialCategory =
-    initialCategory && categories.some((category) => category.slug === initialCategory)
+    initialCategory &&
+    categories.some(
+      (category) =>
+        normalizeProjectCategorySlug(category.slug) ===
+        normalizeProjectCategorySlug(initialCategory)
+    )
       ? initialCategory
       : "";
   const [selectedCategory, setSelectedCategory] = useState(validInitialCategory);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const displayedCategories = selectedCategory
-    ? categories.filter((category) => category.slug === selectedCategory)
+    ? categories.filter(
+        (category) =>
+          normalizeProjectCategorySlug(category.slug) ===
+          normalizeProjectCategorySlug(selectedCategory)
+      )
     : categories;
 
   const updateCategory = (categorySlug: string) => {
@@ -212,7 +215,9 @@ export function ProjectsPageView({
         <div className="mt-12 space-y-16">
           {displayedCategories.map((category) => {
             const categoryProjects = visibleProjects.filter(
-              (project) => project.categorySlug === category.slug
+              (project) =>
+                normalizeProjectCategorySlug(project.categorySlug) ===
+                normalizeProjectCategorySlug(category.slug)
             );
 
             return (

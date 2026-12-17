@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ArticleItem, Locale, ProjectItem, ServiceItem, SiteData } from "@/types/cms";
@@ -22,6 +22,7 @@ import { AccreditationsSection } from "@/components/sections/AccreditationsSecti
 import { InquiryCtaSection } from "@/components/sections/InquiryCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { trackEvent } from "@/lib/analytics";
+import { getProjectCategoryLabel } from "@/lib/data/projectCategories";
 
 interface HomeInteractiveShellProps {
   locale: Locale;
@@ -35,7 +36,15 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>("");
 
-  const visibleProjects = data.projects.filter((p) => p.visible !== false);
+  const projectsWithCanonicalCategories = useMemo(
+    () =>
+      data.projects.map((project) => ({
+        ...project,
+        categoryLabel: getProjectCategoryLabel(data.projectCategories, project),
+      })),
+    [data.projectCategories, data.projects]
+  );
+  const visibleProjects = projectsWithCanonicalCategories.filter((p) => p.visible !== false);
   const heroProjects = visibleProjects.filter((p) => p.heroShowcase);
   const showcaseList = heroProjects.length > 0 ? heroProjects : visibleProjects;
 
@@ -78,7 +87,7 @@ export function HomeInteractiveShell({ locale, data }: HomeInteractiveShellProps
       <SelectedProjectsSection
         locale={locale}
         copy={data.sectionCopy}
-        projects={data.projects}
+        projects={projectsWithCanonicalCategories}
         categories={data.projectCategories}
         onSelectProject={setSelectedProject}
       />

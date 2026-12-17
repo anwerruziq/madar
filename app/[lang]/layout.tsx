@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/Footer";
 import { LangDirectionSync } from "@/components/layout/LangDirectionSync";
 import { TrackingScripts } from "@/components/ui/TrackingScripts";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return [{ lang: "ar" }, { lang: "en" }];
 }
