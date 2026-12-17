@@ -34,8 +34,8 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-8">
             <ScrollReveal type="line">
-              <h2 className="t-display font-medium tracking-[-0.03em] text-ink">
-                {copy.ctaTitle[locale]}
+              <h2 className="t-display font-medium tracking-[-0.03em] text-bronze">
+                {locale === "ar" ? "ابدأ مشروعك" : "Project Consultation"}
               </h2>
             </ScrollReveal>
           </div>
@@ -44,7 +44,7 @@ export function InquiryCtaSection({ locale, copy }: InquiryCtaSectionProps) {
             <a
               href="#contact"
               onClick={() => trackEvent("main_cta_click", { location: "inquiry_band" })}
-              className="group inline-flex min-h-11 items-center justify-center gap-2.5 bg-bronze px-5 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze sm:min-h-12"
+              className="group inline-flex min-h-11 items-center justify-center gap-2.5 bg-ink px-5 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:min-h-12"
             >
               <span>{copy.ctaButton[locale]}</span>
               <BoxIcon

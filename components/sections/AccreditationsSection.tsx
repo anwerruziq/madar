@@ -27,7 +27,7 @@ export function AccreditationsSection({
   }
 
   return (
-    <section id="accreditations" className="scroll-mt-20 border-t border-hairline bg-section-quick-bg py-20 text-ink sm:py-28">
+    <section id="accreditations" className="scroll-mt-20 border-t border-hairline bg-section-about-bg py-20 text-ink sm:py-28">
       <Container>
         <SectionHeading
           index="08"
@@ -38,8 +38,8 @@ export function AccreditationsSection({
           }
           title={
             locale === "ar"
-              ? "الاعتمادات المهنية والتحالفات الاستراتيجية"
-              : "Professional Accreditations & Strategic Alliances"
+              ? "الاعتمادات المهنية"
+              : "Professional Accreditations"
           }
         />
 
@@ -47,7 +47,7 @@ export function AccreditationsSection({
           {verifiedItems.map((item, idx) => (
             <ScrollReveal key={item.id} delayMs={(idx % 3) * 60}>
               <div className="border border-hairline bg-surface-soft p-6">
-                <h3 className="text-lg font-medium text-ink">{item.title[locale]}</h3>
+                <h3 className="t-card-title text-ink">{item.title[locale]}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-body">
                   {item.description[locale]}
                 </p>

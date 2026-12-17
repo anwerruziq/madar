@@ -155,12 +155,12 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-ink/15 bg-section-hero-bg py-20 text-ink sm:py-28">
+    <section id="contact" className="scroll-mt-20 border-t border-hairline bg-section-inquiry-bg py-20 text-ink sm:py-28">
       <Container>
         <SectionHeading
           index="10"
           eyebrow={copy.contactEyebrow[locale]}
-          title={copy.contactTitle[locale]}
+          title={locale === "ar" ? "تواصل معنا" : "Contact Us"}
           description={copy.contactDescription[locale]}
         />
 
@@ -172,7 +172,7 @@ export function ContactSection({
               <a
                 href={`tel:${cleanPhone}`}
                 onClick={() => trackEvent("phone_click", { location: "contact_section" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#343A3C] px-6 py-3 text-xs font-medium text-white transition-colors duration-300 hover:bg-[#252A2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C]"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-dark-charcoal px-6 py-3 text-xs font-medium text-bg transition-colors duration-300 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-charcoal"
               >
                 <BoxIcon name="phone" className="h-5 w-5" />
                 <span>{ui.callNow}</span>
@@ -301,7 +301,7 @@ export function ContactSection({
 
           {/* Right/End Column: Service Request Form */}
           <div data-gsap-reveal="true" data-gsap-delay="120" className="lg:col-span-6">
-            <div className="border border-hairline bg-bg p-6 sm:p-8">
+            <div className="border border-hairline bg-surface-soft p-6 sm:p-8">
               {status === "success" ? (
                 <div className="space-y-4 py-6" role="status" aria-live="polite">
                   <div className="inline-flex h-10 w-10 items-center justify-center bg-olive/15 text-olive">
@@ -493,7 +493,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-[#343A3C] px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#252A2C] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#343A3C] shadow-sm hover:shadow-md"
+                    className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-dark-charcoal px-8 py-4 text-sm font-semibold text-bg transition-colors duration-300 hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-charcoal shadow-sm hover:shadow-md"
                   >
                     {status === "submitting" ? (
                       <>

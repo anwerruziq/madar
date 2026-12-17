@@ -157,7 +157,7 @@ export function ProjectsPageView({
               {ui.nav.projects}
             </p>
             <h1 className="mt-5 t-section font-medium tracking-[-0.025em] text-bronze">
-              {data.sectionCopy.projectsTitle[locale]}
+              {locale === "ar" ? "مشاريع المدار" : "MADAREC Projects"}
             </h1>
             <p className="t-subtitle mt-5 max-w-2xl text-ink-body">
               {data.sectionCopy.projectsDescription[locale]}

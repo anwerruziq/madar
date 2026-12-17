@@ -125,7 +125,7 @@ export function HeroSection({
             <a
               href="#contact"
               onClick={() => trackEvent("main_cta_click", { location: "hero_mobile_primary" })}
-              className="inline-flex min-h-11 items-center justify-center gap-2 bg-bronze px-5 py-3 text-xs font-medium text-bg transition-colors hover:bg-bronze/90"
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-ink px-5 py-3 text-xs font-medium text-bg transition-colors hover:bg-ink/90"
             >
               <span>{hero.primaryCta[locale]}</span>
               <BoxIcon name={arrowName} className="h-4 w-4" />
@@ -222,7 +222,7 @@ export function HeroSection({
               <a
                 href="#contact"
                 onClick={() => trackEvent("main_cta_click", { location: "hero_primary" })}
-                className="group inline-flex items-center justify-center gap-2.5 bg-bronze px-4 py-3.5 text-center text-xs font-medium text-bg transition-colors duration-300 hover:bg-bronze/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze sm:px-7"
+                className="group inline-flex items-center justify-center gap-2.5 bg-ink px-4 py-3.5 text-center text-xs font-medium text-bg transition-colors duration-300 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze sm:px-7"
               >
                 <span className="kaze-link-slide">
                   <span>{hero.primaryCta[locale]}</span>

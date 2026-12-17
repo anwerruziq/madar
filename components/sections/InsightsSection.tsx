@@ -15,7 +15,6 @@ interface InsightsSectionProps {
 
 export function InsightsSection({
   locale,
-  copy,
   articles,
   onSelectArticle,
 }: InsightsSectionProps) {
@@ -28,8 +27,8 @@ export function InsightsSection({
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-hairline pb-8">
           <div>
             <ScrollReveal type="line">
-              <h2 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
-                {copy.insightsTitle[locale]}
+              <h2 className="text-3xl font-bold tracking-[-0.025em] text-bronze sm:text-4xl">
+                {locale === "ar" ? "الخبرات والقطاعات" : "Core Strengths"}
               </h2>
             </ScrollReveal>
           </div>

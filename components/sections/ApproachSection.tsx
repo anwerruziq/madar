@@ -32,8 +32,8 @@ export function ApproachSection({
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <ScrollReveal type="line">
-                <h2 className="t-section font-medium tracking-[-0.025em] text-ink">
-                  {copy.approachTitle[locale]}
+                <h2 className="t-section font-medium tracking-[-0.025em] text-bronze">
+                  {locale === "ar" ? "قيمنا" : "Our Values"}
                 </h2>
               </ScrollReveal>
 
@@ -121,7 +121,7 @@ export function ApproachSection({
                         <span className="font-mono text-[0.7rem] text-olive">
                           {article.category[locale]}
                         </span>
-                        <h4 className="mt-2 text-base font-medium leading-snug text-ink transition-colors group-hover:text-olive">
+                        <h4 className="t-card-title mt-2 leading-snug text-ink transition-colors group-hover:text-olive">
                           {article.title[locale]}
                         </h4>
                         <p className="mt-2 text-xs leading-relaxed text-ink-body">

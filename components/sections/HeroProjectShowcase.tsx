@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Locale, ProjectItem } from "@/types/cms";
-import { getUi } from "@/lib/i18n/ui";
 import { Container } from "@/components/ui/Container";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
-import { BoxIcon } from "@/components/ui/BoxIcon";
 
 interface HeroProjectShowcaseProps {
   locale: Locale;
@@ -25,7 +23,6 @@ export function HeroProjectShowcase({
   onPauseChange,
   onOpenProjects,
 }: HeroProjectShowcaseProps) {
-  const ui = getUi(locale);
   const panels = projects.slice(0, 4);
   const [internalIndex, setInternalIndex] = useState(0);
   const [internalPaused, setInternalPaused] = useState(false);
@@ -39,7 +36,6 @@ export function HeroProjectShowcase({
     onPauseChange?.(next);
   };
   const panelRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
   useEffect(() => {
     if (controlledIndex !== undefined || panels.length <= 1 || internalPaused) return;
     const timer = setInterval(() => {
@@ -113,9 +109,7 @@ export function HeroProjectShowcase({
                   <NeutralImagePlaceholder
                     locale={locale}
                     dark={isActive}
-                    label={
-                      isActive ? `${project.code} — ${project.categoryLabel[locale]}` : ""
-                    }
+                    label={isActive ? project.title[locale] : ""}
                     className="border-0"
                   />
                 </div>
@@ -144,7 +138,6 @@ export function HeroProjectShowcase({
                     hasImage ? "text-on-scrim/90" : "text-ink"
                   }`}
                 >
-                  <span className="me-2 text-olive">{project.code}</span>
                   {project.title[locale]}
                 </span>
               </div>
@@ -157,23 +150,9 @@ export function HeroProjectShowcase({
                     : "pointer-events-none translate-y-3 opacity-0"
                 }`}
               >
-                <p className="project-meta font-mono text-on-scrim/80">
-                  <span className="text-olive">{project.code}</span>
-                  {" · "}
-                  {project.categoryLabel[locale]}
-                  {" · "}
-                  {project.location[locale]}
-                </p>
-                <h2 className="project-title mt-2 text-on-scrim">
+                <h2 className="project-title text-on-scrim">
                   {project.title[locale]}
                 </h2>
-                <span className="project-meta mt-3 inline-flex items-center gap-2 font-mono text-on-scrim">
-                  <span>{ui.hero.viewProject}</span>
-                  <BoxIcon
-                    name={arrowName}
-                    className="h-4 w-4 text-olive transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                  />
-                </span>
               </div>
             </button>
           );

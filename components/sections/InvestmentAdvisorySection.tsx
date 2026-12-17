@@ -33,7 +33,7 @@ export function InvestmentAdvisorySection({
         <SectionHeading
           index="07"
           eyebrow={investmentAdvisoryCopy.eyebrow[locale]}
-          title={investmentAdvisoryCopy.title[locale]}
+          title={locale === "ar" ? "استشارات الاستثمار" : "Investment Advisory"}
           description={investmentAdvisoryCopy.description[locale]}
         />
 
@@ -98,7 +98,7 @@ export function InvestmentAdvisorySection({
                 <button
                   type="button"
                   onClick={() => onSelectAdvisory(currentItem.title[locale])}
-                  className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 bg-[#8A7A64] px-4 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-[#75664F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7A64]"
+                  className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 bg-ink px-4 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <span>{ctaLabel}</span>
                   <BoxIcon name={arrowName} className="h-4 w-4" />

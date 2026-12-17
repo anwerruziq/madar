@@ -110,8 +110,8 @@ export function StatsSection({ locale, copy, stats }: StatsSectionProps) {
       <Container>
         <div className="grid lg:grid-cols-12">
           {/* KAZE 50/50 Stone Impact Panel */}
-          <div className="flex flex-col justify-center bg-surface p-8 text-ink sm:p-12 lg:col-span-4 lg:py-24">
-            <h2 className="t-section font-medium tracking-[-0.025em] text-ink">
+          <div className="flex flex-col justify-center bg-surface-soft p-8 text-ink sm:p-12 lg:col-span-4 lg:py-24">
+            <h2 className="t-section font-medium tracking-[-0.025em] text-bronze">
               {copy.statsEyebrow[locale]}
             </h2>
           </div>

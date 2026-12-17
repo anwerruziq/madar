@@ -175,7 +175,7 @@ export function ServicesSection({
       <Container>
         <div className="text-center">
           <h2 className="text-3xl font-bold text-bronze sm:text-4xl">
-            {locale === "ar" ? "خدماتنا الهندسية" : "Our Engineering Services"}
+            {locale === "ar" ? "خدماتنا الهندسية" : "Engineering Services"}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-body">
             {copy.servicesDescription[locale]}
@@ -190,7 +190,7 @@ export function ServicesSection({
               data-gsap-reveal="true"
               data-gsap-delay={index * 70}
               onClick={() => onQuickServiceSelect(group.title[locale])}
-              className="group flex h-full flex-col items-start rounded-2xl border border-hairline bg-surface-soft p-3.5 text-start shadow-[0_2px_10px_rgba(183,165,142,0.03)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-bronze hover:shadow-[0_16px_36px_rgba(183,165,142,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze min-[360px]:items-center min-[360px]:p-3 min-[360px]:text-center sm:p-8"
+              className="group flex h-full flex-col items-start rounded-2xl border border-hairline bg-surface-soft p-3 text-start shadow-[0_2px_10px_rgba(183,165,142,0.03)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-bronze hover:shadow-[0_16px_36px_rgba(183,165,142,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze min-[360px]:items-center min-[360px]:p-3 min-[360px]:text-center sm:p-6"
             >
               <div className="flex w-full items-center gap-3.5 min-[360px]:flex-col min-[360px]:gap-0 sm:flex-col sm:gap-0">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface text-bronze transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-3 group-hover:border-bronze group-hover:bg-bronze group-hover:text-ink min-[360px]:h-12 min-[360px]:w-12 sm:h-16 sm:w-16 sm:rounded-2xl">
@@ -202,7 +202,7 @@ export function ServicesSection({
                 </h3>
               </div>
 
-              <ul className="mt-3 w-full space-y-1.5 border-t border-hairline/70 pt-3 text-start min-[360px]:mt-3 min-[360px]:pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
+              <ul className="mt-3 w-full space-y-1.5 border-t border-hairline/70 pt-3 text-start min-[360px]:mt-3 min-[360px]:pt-3 sm:mt-4 sm:space-y-2.5 sm:pt-4">
                 {group.subServices.map((sub, i) => (
                   <li
                     key={i}

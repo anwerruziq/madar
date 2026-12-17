@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale, ProjectCategory, ProjectItem, SectionCopy } from "@/types/cms";
-import { getUi } from "@/lib/i18n/ui";
 import { NeutralImagePlaceholder } from "@/components/ui/NeutralImagePlaceholder";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { BoxIcon } from "@/components/ui/BoxIcon";
 
 interface SelectedProjectsSectionProps {
   locale: Locale;
@@ -19,12 +18,9 @@ interface SelectedProjectsSectionProps {
 
 export function SelectedProjectsSection({
   locale,
-  copy,
   projects,
   onSelectProject,
 }: SelectedProjectsSectionProps) {
-  const ui = getUi(locale).projects;
-  const [showAllPortfolio, setShowAllPortfolio] = useState(false);
   const allVisible = useMemo(
     () => projects.filter((p) => p.visible !== false),
     [projects]
@@ -34,12 +30,10 @@ export function SelectedProjectsSection({
     [allVisible]
   );
   const visibleProjects = useMemo(() => {
-    if (showAllPortfolio || !hasHeroShowcase) return allVisible;
+    if (!hasHeroShowcase) return allVisible;
     const nonHero = allVisible.filter((p) => !p.heroShowcase);
     return nonHero.length > 0 ? nonHero : allVisible;
-  }, [allVisible, hasHeroShowcase, showAllPortfolio]);
-
-  const arrowName = locale === "ar" ? "arrow-left" : "arrow-right";
+  }, [allVisible, hasHeroShowcase]);
 
   return (
     <section id="projects" className="scroll-mt-20 bg-section-projects-bg py-24 text-ink sm:py-32">
@@ -47,30 +41,18 @@ export function SelectedProjectsSection({
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-8">
           <div className="max-w-2xl">
             <ScrollReveal type="line">
-              <h2 className="t-section font-medium tracking-[-0.025em] text-ink">
-                {copy.projectsTitle[locale]}
+              <h2 className="t-section font-medium tracking-[-0.025em] text-bronze">
+                {locale === "ar" ? "مشاريع المدار" : "MADAREC Projects"}
               </h2>
             </ScrollReveal>
-            <ScrollReveal delayMs={80}>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                {copy.projectsDescription[locale]}
-              </p>
-            </ScrollReveal>
           </div>
-          {hasHeroShowcase && allVisible.length > visibleProjects.length || showAllPortfolio ? (
-            <button
-              type="button"
-              onClick={() => setShowAllPortfolio((prev) => !prev)}
+          {hasHeroShowcase && allVisible.length > visibleProjects.length ? (
+            <Link
+              href={`/${locale}/projects`}
               className="inline-flex items-center gap-2 border border-ink/25 px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
             >
-              <span>
-                {showAllPortfolio
-                  ? locale === "ar"
-                    ? "إخفاء مشاريع الواجهة"
-                    : "Hide Featured Hero Works"
-                  : `${copy.projectsAllLabel[locale]} (${allVisible.length})`}
-              </span>
-            </button>
+              {locale === "ar" ? "عرض المزيد" : "View More"}
+            </Link>
           ) : null}
         </div>
 
@@ -115,7 +97,7 @@ export function SelectedProjectsSection({
                       <NeutralImagePlaceholder
                         locale={locale}
                         dark
-                        label={`${project.code} · ${project.categoryLabel[locale]}`}
+                        label={project.title[locale]}
                         className="transition-[transform,scale] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                       />
                     )}
@@ -128,13 +110,9 @@ export function SelectedProjectsSection({
 
                     <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 sm:p-6">
                       <div className="flex items-end justify-between gap-4">
-                        <h3 className="font-kaze line-clamp-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-on-scrim sm:text-xl">
+                        <h3 className="project-title font-kaze line-clamp-1 tracking-[-0.01em] text-on-scrim">
                           {project.title[locale]}
                         </h3>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-on-scrim/90 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-sm">
-                          <span>{ui.viewDetails}</span>
-                          <BoxIcon name={arrowName} className="h-4 w-4" />
-                        </span>
                       </div>
                       <span
                         aria-hidden="true"

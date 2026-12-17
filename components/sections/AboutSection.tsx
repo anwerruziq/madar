@@ -22,7 +22,7 @@ export function AboutSection({ locale, about }: AboutSectionProps) {
         <SectionHeading
           index="02"
           eyebrow={about.eyebrow[locale]}
-          title={about.title[locale]}
+          title={locale === "ar" ? "خبرة هندسية" : "Engineering Expertise"}
         />
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">

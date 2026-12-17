@@ -6,39 +6,50 @@
   --font-display-latin: "Italiana", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* MADAREC White Architectural Corporate Palette */
-  --bg: #FFFFFF;              /* Pure White (50%) — primary backgrounds & open spaces */
-  --surface: #F2EFE9;         /* Warm Ivory (20%) — alternating sections & cards */
-  --surface-soft: #FFFFFF;    /* Pure White — clean cards & form fields */
-  --ink: #292D32;             /* Charcoal (20%) — primary text & headings */
-  --ink-body: #3A3F45;        /* Charcoal-tinted readable body text */
-  --muted: #6E6B66;           /* Muted Gray — secondary text */
+  /* MADAREC Minimal Luxury Palette — the only UI colors used site-wide. */
+  --warm-ivory: #F8F7F3;
+  --pure-white: #FFFFFF;
+  --muted-bronze: #A68B68;
+  --charcoal: #292D32;
+  --soft-gray: #77796B;
+  --dark-charcoal: var(--charcoal);
 
-  /* Alternating section backgrounds: White dominant, Ivory for rhythm */
-  --section-hero-bg: #FFFFFF;
-  --section-about-bg: #F4EFE6;
-  --section-services-bg: #FFFFFF;
-  --section-quick-bg: #EAE2D3;
-  --section-projects-bg: #FFFFFF;
-  --section-stats-bg: #EFE8DC;
-  --section-investment-bg: #FFFFFF;
-  --section-inquiry-bg: #EAE2D3;
-  --footer-bg: #292D32;                  /* Footer — Charcoal */
+  --bg: var(--warm-ivory);
+  --surface: var(--pure-white);
+  --surface-soft: var(--pure-white);
+  --ink: var(--charcoal);
+  --ink-body: var(--charcoal);
+  --muted: #77736B;
 
-  /* Supporting accent colors */
-  --accent-bronze: #8A6345;              /* Wooden Brown (10%) — buttons, icons & key accents */
-  --accent-petroleum: #6F4E37;           /* Deep Wood — hover & emphasis */
+  /* Alternating section backgrounds create a quiet, intentional scroll rhythm. */
+  --section-hero-bg: var(--warm-ivory);
+  --section-about-bg: var(--pure-white);
+  --section-services-bg: #F1EEE7;
+  --section-quick-bg: var(--warm-ivory);
+  --section-projects-bg: var(--warm-ivory);
+  --section-stats-bg: var(--pure-white);
+  --section-investment-bg: var(--warm-ivory);
+  --section-inquiry-bg: #F1EEE7;
+  --footer-bg: var(--charcoal);
 
-  --border: #DCD6CA;          /* Crisp Ivory-Gray — borders & dividers */
-  --hairline: #DCD6CA;        /* Crisp hairline */
-  --band: #292D32;            /* Charcoal — dark architectural bands (hero) */
-  --on-band: #F7F4ED;         /* Warm Ivory on Charcoal */
-  --scrim: #1E2125;           /* Deep Charcoal image scrim */
-  --on-scrim: #FFFFFF;        /* Soft White over photography */
+  --accent-bronze: var(--muted-bronze);
+  --accent-petroleum: var(--dark-charcoal);
+  --border: #E7E2D9;
+  --hairline: #E7E2D9;
+  --band: var(--dark-charcoal);
+  --on-band: var(--warm-ivory);
+  --scrim: var(--dark-charcoal);
+  --on-scrim: var(--pure-white);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-warm-ivory: var(--warm-ivory);
+  --color-pure-white: var(--pure-white);
+  --color-charcoal: var(--charcoal);
+  --color-dark-charcoal: var(--dark-charcoal);
+  --color-muted-bronze: var(--muted-bronze);
+  --color-soft-gray: var(--soft-gray);
   --color-surface: var(--surface);
   --color-surface-soft: var(--surface-soft);
   --color-ink: var(--ink);
@@ -46,10 +57,11 @@
   --color-muted: var(--muted);
   --color-accent-bronze: var(--accent-bronze);
   --color-accent-petroleum: var(--accent-petroleum);
-  /* Backward-compatible alias: existing `olive` utility classes now resolve to bronze accent. */
-  --color-olive: var(--accent-bronze);
-  /* `sage` maps to petroleum green for admin dashboard consistency. */
-  --color-sage: var(--accent-petroleum);
+  --color-bronze: var(--accent-bronze);
+  --color-on-accent: var(--dark-charcoal);
+  /* Legacy utility aliases stay on a high-contrast charcoal for small text. */
+  --color-olive: var(--soft-gray);
+  --color-sage: var(--soft-gray);
   /* Section background color tokens */
   --color-section-hero-bg: var(--section-hero-bg);
   --color-section-about-bg: var(--section-about-bg);
@@ -81,6 +93,53 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Keep primary charcoal actions legible while preserving their existing geometry. */
+.bg-ink {
+  color: var(--pure-white);
+}
+
+.bg-dark-charcoal {
+  color: var(--pure-white);
+}
+
+.project-meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.project-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.project-copy {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.project-field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.project-field-value {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .project-title {
+    font-size: 1.35rem;
+  }
+
+  .project-copy {
+    font-size: 1.05rem;
+  }
 }
 
 /* MADAREC responsive safeguards */
@@ -217,6 +276,29 @@ aside {
 .t-section {
   font-size: 2rem;
   line-height: 1.12;
+}
+
+.t-subtitle {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.t-card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .t-subtitle {
+    font-size: 1.125rem;
+  }
+
+  .t-card-title {
+    font-size: 1.25rem;
+  }
 }
 
 @media (min-width: 640px) {

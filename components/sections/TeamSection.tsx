@@ -23,7 +23,7 @@ export function TeamSection({ locale, copy, team }: TeamSectionProps) {
           <SectionHeading
             index="06"
             eyebrow={copy.teamEyebrow[locale]}
-            title={copy.teamTitle[locale]}
+            title={locale === "ar" ? "فريقنا الهندسي" : "Our Team"}
             description={copy.teamDescription[locale]}
           />
         </div>
@@ -57,7 +57,7 @@ export function TeamSection({ locale, copy, team }: TeamSectionProps) {
                   )}
                 </div>
 
-                <h3 className="mt-5 text-lg font-medium text-ink transition-colors duration-300 group-hover:text-olive">
+                <h3 className="t-card-title mt-5 text-ink transition-colors duration-300 group-hover:text-olive">
                   {member.name[locale]}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-olive">
