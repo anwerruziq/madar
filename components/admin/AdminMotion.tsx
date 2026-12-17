@@ -275,7 +275,16 @@ export function AnimatedLineChart({
           {points[activeIndex].label}: {points[activeIndex].value}
         </div>
       )}
-      <svg viewBox={`0 0 ${width} ${height}`} className="block h-36 w-full max-w-full">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="block h-36 w-full max-w-full"
+        onClick={(event) => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (!bounds.width) return;
+          const position = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+          setActiveIndex(Math.round(position * (points.length - 1)));
+        }}
+      >
         <line
           x1={padX}
           y1={height - padY}
@@ -309,7 +318,6 @@ export function AnimatedLineChart({
             }}
             onFocus={() => setActiveIndex(idx)}
             onBlur={() => setActiveIndex(null)}
-            onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
             className="cursor-pointer fill-ink stroke-surface-soft stroke-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive"
           />
         ))}
