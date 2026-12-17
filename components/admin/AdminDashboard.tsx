@@ -556,6 +556,28 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                     );
                     notify("ok", t.submissions.updatedToast);
                   }}
+                  onDelete={async (ids) => {
+                    const app = getFirebaseApp();
+                    const user = app ? getAuth(app).currentUser : null;
+                    const token = user ? await user.getIdToken() : "";
+                    if (!token) throw new Error("UNAUTHORIZED");
+
+                    const response = await fetch("/api/admin/submissions/delete", {
+                      method: "POST",
+                      headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json",
+                      },
+                      body: JSON.stringify({ ids }),
+                    });
+                    if (!response.ok) throw new Error("SUBMISSION_DELETE_FAILED");
+
+                    setSubmissions((list) => list.filter((submission) => !submission.id || !ids.includes(submission.id)));
+                    notify(
+                      "ok",
+                      ids.length === 1 ? t.submissions.deletedOneToast : t.submissions.deletedManyToast
+                    );
+                  }}
                 />
               )}
 

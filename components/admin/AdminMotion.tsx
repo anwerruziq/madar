@@ -144,9 +144,8 @@ export function AnimatedBarChart({
   }, [reduced, data]);
 
   const max = Math.max(1, ...data.map((d) => d.value));
-  const hasAnyValue = data.some((d) => d.value > 0);
 
-  if (!hasAnyValue) {
+  if (data.length === 0) {
     return (
       <div className="flex h-44 flex-col items-center justify-center border border-dashed border-hairline bg-bg/50 px-4 text-center">
         <div className="flex items-end gap-2 opacity-25" aria-hidden="true">
@@ -169,7 +168,7 @@ export function AnimatedBarChart({
         </span>
       )}
       {data.map((pt, idx) => {
-        const pct = Math.max(8, Math.round((pt.value / max) * 100));
+        const pct = pt.value === 0 ? 0 : Math.max(8, Math.round((pt.value / max) * 100));
         const active = activeIndex === idx;
         return (
           <div key={`${pt.label}-${idx}`} className="group relative flex min-w-0 flex-col items-center gap-2">
@@ -220,8 +219,7 @@ export function AnimatedLineChart({
     return () => clearTimeout(t);
   }, [reduced, data]);
 
-  const hasAnyValue = data.some((d) => d.value > 0);
-  if (!hasAnyValue || data.length < 2) {
+  if (data.length === 0) {
     return (
       <div className="flex h-44 flex-col items-center justify-center border border-dashed border-hairline bg-bg/50 px-4 text-center">
         <svg className="h-12 w-40 opacity-25" viewBox="0 0 160 48" fill="none" aria-hidden="true">
@@ -243,7 +241,9 @@ export function AnimatedLineChart({
   const max = Math.max(1, ...data.map((d) => d.value));
 
   const points = data.map((d, idx) => {
-    const x = padX + (idx / Math.max(1, data.length - 1)) * (width - padX * 2);
+    const x = data.length === 1
+      ? width / 2
+      : padX + (idx / (data.length - 1)) * (width - padX * 2);
     const y = height - padY - (d.value / max) * (height - padY * 2);
     return { x, y, ...d };
   });
