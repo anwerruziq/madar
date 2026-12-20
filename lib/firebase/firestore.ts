@@ -8,8 +8,6 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
-  orderBy,
-  query,
 } from "firebase/firestore";
 import { ensureFirebaseApp, isFirebaseConfigured } from "./config";
 import { defaultSiteData } from "@/lib/data/defaults";
@@ -62,17 +60,30 @@ async function safeGetDoc<T>(col: string, id: string, fallback: T): Promise<T> {
 async function safeGetCollection<T extends { id: string }>(
   colName: string,
   fallback: T[],
-  orderField: string = "order"
+  orderField: string = "order",
+  options: { fallbackWhenEmpty?: boolean; fallbackOnError?: boolean } = {}
 ): Promise<T[]> {
   const db = await getDbAsync();
   if (!db) return fallback;
   try {
-    const q = query(collection(db, colName), orderBy(orderField, "asc"));
-    const snap = await getDocs(q);
-    if (snap.empty) return fallback;
-    return snap.docs.map((d) => ({ ...(d.data() as T), id: d.id }));
+    // Sort after reading so legacy category documents without an `id` field
+    // (the Firestore document id is authoritative) are not discarded by
+    // orderBy("id") and replaced with static defaults.
+    const snap = await getDocs(collection(db, colName));
+    if (snap.empty) return options.fallbackWhenEmpty === false ? [] : fallback;
+    return snap.docs
+      .map((d) => ({ ...(d.data() as T), id: d.id }))
+      .sort((a, b) => {
+        const left = (a as Record<string, unknown>)[orderField];
+        const right = (b as Record<string, unknown>)[orderField];
+        if (typeof left === "number" && typeof right === "number") return left - right;
+        return String(left ?? "").localeCompare(String(right ?? ""), "en", {
+          numeric: true,
+          sensitivity: "base",
+        });
+      });
   } catch {
-    return fallback;
+    return options.fallbackOnError === false ? [] : fallback;
   }
 }
 
@@ -203,9 +214,10 @@ export async function deleteCollectionItem(colName: string, id: string): Promise
 export async function fetchContactSubmissions(): Promise<ContactSubmission[]> {
   const db = await getDbAsync();
   if (!db) return [];
-  const q = query(collection(db, "contactSubmissions"), orderBy("createdAt", "desc"));
-  const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ ...(d.data() as ContactSubmission), id: d.id }));
+  const snap = await getDocs(collection(db, "contactSubmissions"));
+  return snap.docs
+    .map((d) => ({ ...(d.data() as ContactSubmission), id: d.id }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function updateSubmissionStatus(

@@ -1,4 +1,4 @@
-import type { ProjectCategory } from "@/types/cms";
+import type { LocalizedText, ProjectCategory, ProjectItem } from "@/types/cms";
 
 /** Canonical project taxonomy shared by the public site, admin, and Firestore reads. */
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
@@ -30,4 +30,35 @@ export function canonicalProjectSlug(slug: string): string {
 
 export function canonicalProjectCategory(slug: string): ProjectCategory | undefined {
   return PROJECT_CATEGORIES.find((category) => category.slug === canonicalProjectSlug(slug));
+}
+
+/** Normalize only for matching; preserve the stored slug and labels as entered. */
+export function normalizeProjectCategorySlug(value: string | null | undefined): string {
+  const normalized = (value ?? "")
+    .trim()
+    .toLocaleLowerCase("en-US")
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-");
+  return canonicalProjectSlug(normalized);
+}
+
+export function findProjectCategory(
+  categories: ProjectCategory[],
+  slug: string | null | undefined
+): ProjectCategory | undefined {
+  const normalized = normalizeProjectCategorySlug(slug);
+  if (!normalized) return undefined;
+  return categories.find(
+    (category) => normalizeProjectCategorySlug(category.slug) === normalized
+  );
+}
+
+export function getProjectCategoryLabel(
+  categories: ProjectCategory[],
+  project: Pick<ProjectItem, "categorySlug" | "categoryLabel">
+): LocalizedText {
+  return findProjectCategory(categories, project.categorySlug)?.name ?? {
+    ar: "غير مصنف",
+    en: "Uncategorized",
+  };
 }

@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
     "@firebase/app",
     "@firebase/firestore",
     "@firebase/auth",
-    "@firebase/storage",
   ],
   images: {
     formats: ["image/avif", "image/webp"],
@@ -21,6 +20,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "*.googleusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
       },
     ],
   },
