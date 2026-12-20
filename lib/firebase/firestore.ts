@@ -33,7 +33,32 @@ function normalizeProjects(projects: ProjectItem[]): ProjectItem[] {
   return projects.flatMap((project) => {
     const categorySlug = canonicalProjectSlug(project.categorySlug);
     const category = canonicalProjectCategory(categorySlug);
-    return category ? [{ ...project, categorySlug, categoryLabel: category.name }] : [];
+    if (!category) return [];
+    const isLegacySurveyProject =
+      project.categorySlug === "surveying" ||
+      project.slug.includes("surveying") ||
+      /surveying|مساح/i.test(`${project.title.ar} ${project.title.en}`);
+    return [
+      {
+        ...project,
+        ...(isLegacySurveyProject
+          ? {
+              title: { ar: "مشروع نادك — وادي الدواسر", en: "NADEC Project — Wadi Al-Dawasir" },
+              year: "",
+              area: { ar: "", en: "" },
+              summary: {
+                ar: "مشروع لصالح الشركة الوطنية للتنمية الزراعية (نادك) في وادي الدواسر.",
+                en: "Project for the National Agricultural Development Company (NADEC) in Wadi Al-Dawasir.",
+              },
+              challenge: { ar: "", en: "" },
+              solution: { ar: "", en: "" },
+              disciplines: [],
+            }
+          : {}),
+        categorySlug,
+        categoryLabel: category.name,
+      },
+    ];
   });
 }
 
@@ -128,11 +153,17 @@ export async function fetchSiteData(): Promise<SiteData> {
   return {
     hero,
     about,
-    sectionCopy,
+    sectionCopy: {
+      ...sectionCopy,
+      projectsDescription: defaultSiteData.sectionCopy.projectsDescription,
+      footerCopyright: defaultSiteData.sectionCopy.footerCopyright,
+    },
     contact,
-    seo,
-    services,
-    quickServices,
+    seo: { ...seo, homeTitle: defaultSiteData.seo.homeTitle },
+    services: services.filter((service) => service.slug !== "surveying-services"),
+    quickServices: quickServices.filter(
+      (service) => service.id !== "qs-2" && !/surveying|مساح/i.test(`${service.title.ar} ${service.title.en}`)
+    ),
     projectCategories: PROJECT_CATEGORIES,
     projects: normalizeProjects(projects),
     stats: [],
