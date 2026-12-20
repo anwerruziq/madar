@@ -2,7 +2,11 @@
 
 import { useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
-import { uploadImageToStorage, type UploadImageOptions } from "@/lib/firebase/storage";
+import {
+  deleteImageFromStorage,
+  uploadImageToStorage,
+  type UploadImageOptions,
+} from "@/lib/firebase/storage";
 
 interface ImageUploadFieldProps {
   label: string;
@@ -20,6 +24,7 @@ export function ImageUploadField({
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [deleting, setDeleting] = useState(false);
   const [previewFailed, setPreviewFailed] = useState(false);
   const [prevValue, setPrevValue] = useState(value);
 
@@ -31,6 +36,7 @@ export function ImageUploadField({
 
   const handleFile = async (file?: File) => {
     if (!file) return;
+    const previousValue = value;
     setError("");
     setProgress(0);
     try {
@@ -40,11 +46,32 @@ export function ImageUploadField({
         onProgress: (pct) => setProgress(pct),
       });
       onChange(url);
+      if (previousValue && previousValue !== url) {
+        try {
+          await deleteImageFromStorage(previousValue);
+        } catch {
+          setError("تم رفع الصورة الجديدة، لكن تعذر تنظيف الصورة السابقة.");
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "فشل رفع الصورة.");
     } finally {
       setProgress(null);
       if (inputRef.current) inputRef.current.value = "";
+    }
+  };
+
+  const handleRemove = async () => {
+    if (!value) return;
+    setError("");
+    setDeleting(true);
+    try {
+      await deleteImageFromStorage(value);
+      onChange("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "تعذر حذف الصورة.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -64,7 +91,8 @@ export function ImageUploadField({
             />
             <button
               type="button"
-              onClick={() => onChange("")}
+              onClick={handleRemove}
+              disabled={deleting}
               aria-label="إزالة الصورة"
               className="absolute end-1 top-1 inline-flex h-5 w-5 items-center justify-center bg-ink/80 text-bg hover:bg-red-700"
             >
@@ -102,7 +130,7 @@ export function ImageUploadField({
               className="inline-flex items-center gap-2 border border-ink px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-bg disabled:opacity-50"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{progress !== null ? `جاري الرفع ${progress}%` : "رفع صورة إلى Firebase Storage"}</span>
+              <span>{progress !== null ? `جاري الرفع ${progress}%` : "رفع صورة إلى Supabase Storage"}</span>
             </button>
           </div>
 
