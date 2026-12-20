@@ -6,13 +6,28 @@ import {
   deleteImageFromStorage,
   uploadImageToStorage,
   type UploadImageOptions,
-} from "@/lib/firebase/storage";
+} from "@/lib/supabase/storage";
 
 interface ImageUploadFieldProps {
   label: string;
   value: string;
   folder: UploadImageOptions["folder"];
   onChange: (url: string) => void;
+}
+
+function getStorageErrorMessage(error: unknown, action: "upload" | "delete"): string {
+  const code = error instanceof Error ? error.message : "";
+  const messages: Record<string, string> = {
+    FIREBASE_NOT_CONFIGURED: "تعذر تهيئة جلسة المدير.",
+    ADMIN_AUTH_REQUIRED: "انتهت جلسة المدير. سجّل الدخول مرة أخرى.",
+    SUPABASE_NOT_CONFIGURED: "Supabase Storage غير مُهيأ في بيئة الخادم.",
+    UNSUPPORTED_IMAGE_TYPE: "يُسمح فقط بصور JPG أو PNG أو WEBP أو AVIF.",
+    IMAGE_TOO_LARGE: "حجم الصورة يتجاوز الحد المسموح وهو 10 MB.",
+    SUPABASE_UPLOAD_FAILED: "فشل رفع الصورة إلى Supabase Storage.",
+    SUPABASE_DELETE_FAILED: "فشل حذف الصورة من Supabase Storage.",
+    UPLOAD_NETWORK_FAILED: "تعذر الاتصال بخدمة رفع Supabase.",
+  };
+  return messages[code] || (action === "upload" ? "فشل رفع الصورة إلى Supabase Storage." : "فشل حذف الصورة من Supabase Storage.");
 }
 
 export function ImageUploadField({
@@ -54,7 +69,7 @@ export function ImageUploadField({
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "فشل رفع الصورة.");
+      setError(getStorageErrorMessage(err, "upload"));
     } finally {
       setProgress(null);
       if (inputRef.current) inputRef.current.value = "";
@@ -69,7 +84,7 @@ export function ImageUploadField({
       await deleteImageFromStorage(value);
       onChange("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تعذر حذف الصورة.");
+      setError(getStorageErrorMessage(err, "delete"));
     } finally {
       setDeleting(false);
     }

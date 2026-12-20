@@ -1,7 +1,7 @@
 "use client";
 
 import { getAuth } from "firebase/auth";
-import { getFirebaseApp } from "./config";
+import { getFirebaseApp } from "@/lib/firebase/config";
 
 export interface UploadImageOptions {
   folder: "projects" | "services" | "team" | "partners" | "articles" | "general";
@@ -15,9 +15,7 @@ export async function uploadImageToStorage({
   onProgress,
 }: UploadImageOptions): Promise<string> {
   const app = getFirebaseApp();
-  if (!app) {
-    throw new Error("FIREBASE_NOT_CONFIGURED");
-  }
+  if (!app) throw new Error("FIREBASE_NOT_CONFIGURED");
   const token = await getAuth(app).currentUser?.getIdToken();
   if (!token) throw new Error("ADMIN_AUTH_REQUIRED");
 

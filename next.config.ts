@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
     "@firebase/app",
     "@firebase/firestore",
     "@firebase/auth",
-    "@firebase/storage",
   ],
   images: {
     formats: ["image/avif", "image/webp"],
