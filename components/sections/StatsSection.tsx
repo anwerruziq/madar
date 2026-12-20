@@ -105,6 +105,8 @@ export function StatsSection({ locale, copy, stats }: StatsSectionProps) {
     return () => observer.disconnect();
   }, []);
 
+  if (stats.length === 0) return null;
+
   return (
     <section id="stats" ref={sectionRef} className="scroll-mt-20 border-t border-hairline bg-section-stats-bg text-ink">
       <Container>

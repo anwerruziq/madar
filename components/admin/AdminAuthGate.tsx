@@ -145,7 +145,7 @@ export function AdminAuthGate() {
           <div className="flex items-center gap-3 text-ink">
             <MadarecLogo className="h-9 w-9" />
             <div>
-              <h1 className="text-lg font-semibold">لوحة إدارة MADAREC</h1>
+              <h1 className="text-lg font-semibold">لوحة إدارة المدار</h1>
               <p className="text-xs text-muted">المدار للاستشارات الهندسية</p>
             </div>
           </div>

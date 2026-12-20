@@ -84,7 +84,7 @@ export function MapModal({ open, onClose, locale, address, mapsUrl }: MapModalPr
 
         <div className="relative h-[58vh] min-h-[320px] max-h-[540px] w-full bg-surface-soft/60">
           <iframe
-            title={isAr ? "خريطة موقع المدار للاستشارات الهندسية" : "MADAREC Location Map"}
+            title={isAr ? "خريطة موقع المدار للاستشارات الهندسية" : "AL MADAR Engineering Consultancy Location"}
             src={embedSrc}
             className="h-full w-full border-0"
             loading="lazy"

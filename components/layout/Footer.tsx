@@ -8,7 +8,6 @@ import { trackEvent } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { MapModal } from "@/components/ui/MapModal";
 import { BoxIcon } from "@/components/ui/BoxIcon";
-import { MadarecMark } from "@/components/layout/Header";
 
 interface FooterProps {
   locale: Locale;
@@ -48,10 +47,10 @@ export function Footer({ locale, data }: FooterProps) {
         <div className="grid gap-10 py-12 md:grid-cols-12 md:gap-8 lg:gap-12 lg:py-14">
           {/* Brand */}
           <div data-gsap-reveal="true" className="md:col-span-5 lg:col-span-5">
-            <a href="#home" className="inline-flex items-center" aria-label="MADAREC">
+            <a href="#home" className="inline-flex items-center" aria-label="AL MADAR Engineering Consultancy">
               <Image
                 src="/images/footer-logo.webp"
-                alt="MADAREC Engineering Consultancy"
+                alt="AL MADAR Engineering Consultancy"
                 width={300}
                 height={120}
                 priority
@@ -183,7 +182,7 @@ export function Footer({ locale, data }: FooterProps) {
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-on-band/20 py-5 text-xs text-on-band/60 sm:flex-row sm:items-center">
           <p>{copyrightText}</p>
-          <p className="font-mono text-[0.7rem]">MADAREC · ARCHITECTURE &amp; ENGINEERING</p>
+          <p className="font-mono text-[0.7rem]">AL MADAR · ENGINEERING CONSULTANCY</p>
         </div>
       </Container>
       <MapModal

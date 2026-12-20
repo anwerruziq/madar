@@ -11,8 +11,9 @@ import {
   orderBy,
   query,
 } from "firebase/firestore";
-import { getFirebaseApp, ensureFirebaseApp, isFirebaseConfigured } from "./config";
+import { ensureFirebaseApp, isFirebaseConfigured } from "./config";
 import { defaultSiteData } from "@/lib/data/defaults";
+import { canonicalProjectCategory, canonicalProjectSlug, PROJECT_CATEGORIES } from "@/lib/data/projectCategories";
 import type {
   SiteData,
   HeroContent,
@@ -22,9 +23,7 @@ import type {
   SeoSettings,
   ServiceItem,
   QuickServiceItem,
-  ProjectCategory,
   ProjectItem,
-  StatItem,
   PrincipleItem,
   TeamMember,
   PartnerItem,
@@ -32,10 +31,12 @@ import type {
   ContactSubmission,
 } from "@/types/cms";
 
-function getDb() {
-  const app = getFirebaseApp();
-  if (!app) return null;
-  return getFirestore(app);
+function normalizeProjects(projects: ProjectItem[]): ProjectItem[] {
+  return projects.flatMap((project) => {
+    const categorySlug = canonicalProjectSlug(project.categorySlug);
+    const category = canonicalProjectCategory(categorySlug);
+    return category ? [{ ...project, categorySlug, categoryLabel: category.name }] : [];
+  });
 }
 
 async function getDbAsync() {
@@ -77,7 +78,12 @@ async function safeGetCollection<T extends { id: string }>(
 
 export async function fetchSiteData(): Promise<SiteData> {
   if (!isFirebaseConfigured()) {
-    return defaultSiteData;
+    return {
+      ...defaultSiteData,
+      projectCategories: PROJECT_CATEGORIES,
+      projects: normalizeProjects(defaultSiteData.projects),
+      stats: [],
+    };
   }
 
   const [
@@ -88,9 +94,7 @@ export async function fetchSiteData(): Promise<SiteData> {
     seo,
     services,
     quickServices,
-    projectCategories,
     projects,
-    stats,
     principles,
     team,
     partners,
@@ -103,9 +107,7 @@ export async function fetchSiteData(): Promise<SiteData> {
     safeGetDoc<SeoSettings>("siteContent", "seo", defaultSiteData.seo),
     safeGetCollection<ServiceItem>("services", defaultSiteData.services, "order"),
     safeGetCollection<QuickServiceItem>("quickServices", defaultSiteData.quickServices, "order"),
-    safeGetCollection<ProjectCategory>("projectCategories", defaultSiteData.projectCategories, "id"),
     safeGetCollection<ProjectItem>("projects", defaultSiteData.projects, "order"),
-    safeGetCollection<StatItem>("stats", defaultSiteData.stats, "order"),
     safeGetCollection<PrincipleItem>("principles", defaultSiteData.principles, "order"),
     safeGetCollection<TeamMember>("team", defaultSiteData.team, "order"),
     safeGetCollection<PartnerItem>("partners", defaultSiteData.partners, "order"),
@@ -120,9 +122,9 @@ export async function fetchSiteData(): Promise<SiteData> {
     seo,
     services,
     quickServices,
-    projectCategories,
-    projects,
-    stats,
+    projectCategories: PROJECT_CATEGORIES,
+    projects: normalizeProjects(projects),
+    stats: [],
     principles,
     team,
     partners,

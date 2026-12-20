@@ -12,6 +12,7 @@ import { ModalDrawer } from "@/components/ui/ModalDrawer";
 import { LightboxGallery } from "@/components/ui/LightboxGallery";
 import { BoxIcon } from "@/components/ui/BoxIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { PROJECT_CATEGORIES, canonicalProjectCategory, canonicalProjectSlug } from "@/lib/data/projectCategories";
 
 interface ProjectsPageViewProps {
   locale: Locale;
@@ -27,29 +28,14 @@ export function ProjectsPageView({
   const ui = getUi(locale);
   const router = useRouter();
   const visibleProjects = useMemo(
-    () => data.projects.filter((project) => project.visible !== false),
+    () => data.projects.filter((project) => project.visible !== false && canonicalProjectCategory(project.categorySlug)),
     [data.projects]
   );
-  const categories = useMemo(() => {
-    const options = [...data.projectCategories];
-    const knownSlugs = new Set(options.map((category) => category.slug));
-
-    for (const project of visibleProjects) {
-      if (!knownSlugs.has(project.categorySlug)) {
-        options.push({
-          id: `derived-${project.categorySlug}`,
-          slug: project.categorySlug,
-          name: project.categoryLabel,
-        });
-        knownSlugs.add(project.categorySlug);
-      }
-    }
-
-    return options;
-  }, [data.projectCategories, visibleProjects]);
+  const categories = useMemo(() => PROJECT_CATEGORIES, []);
+  const normalizedInitialCategory = initialCategory ? canonicalProjectSlug(initialCategory) : "";
   const validInitialCategory =
-    initialCategory && categories.some((category) => category.slug === initialCategory)
-      ? initialCategory
+    normalizedInitialCategory && categories.some((category) => category.slug === normalizedInitialCategory)
+      ? normalizedInitialCategory
       : "";
   const [selectedCategory, setSelectedCategory] = useState(validInitialCategory);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -72,7 +58,7 @@ export function ProjectsPageView({
             {selectedProject.title[locale]}
           </h2>
           <span className="font-mono text-xs text-muted" dir="ltr">
-            {selectedProject.year}
+            {selectedProject.year && selectedProject.year !== "00" ? selectedProject.year : null}
           </span>
         </div>
         <p className="project-meta mt-2 font-mono text-olive">
@@ -84,7 +70,7 @@ export function ProjectsPageView({
       </div>
 
       <div className="grid gap-6 border-y border-hairline py-6 sm:grid-cols-2">
-        {selectedProject.clientLabel && (
+        {selectedProject.clientLabel?.[locale]?.trim() && (
           <div>
             <h3 className="project-field-label font-mono text-olive">
               {ui.projects.clientLabel}
@@ -94,7 +80,7 @@ export function ProjectsPageView({
             </p>
           </div>
         )}
-        {selectedProject.area && (
+        {selectedProject.area?.[locale]?.trim() && (
           <div>
             <h3 className="project-field-label font-mono text-olive">
               {ui.projects.areaLabel}
@@ -104,22 +90,22 @@ export function ProjectsPageView({
             </p>
           </div>
         )}
-        <div>
+        {selectedProject.challenge[locale]?.trim() && <div>
           <h3 className="project-field-label font-mono text-olive">
             {ui.projects.challengeLabel}
           </h3>
           <p className="project-copy mt-2 text-ink-body">
             {selectedProject.challenge[locale]}
           </p>
-        </div>
-        <div>
+        </div>}
+        {selectedProject.solution[locale]?.trim() && <div>
           <h3 className="project-field-label font-mono text-olive">
             {ui.projects.solutionLabel}
           </h3>
           <p className="project-copy mt-2 text-ink-body">
             {selectedProject.solution[locale]}
           </p>
-        </div>
+        </div>}
       </div>
 
       {selectedProject.disciplines.length > 0 && (
@@ -157,7 +143,7 @@ export function ProjectsPageView({
               {ui.nav.projects}
             </p>
             <h1 className="mt-5 t-section font-medium tracking-[-0.025em] text-bronze">
-              {locale === "ar" ? "مشاريع المدار" : "MADAREC Projects"}
+              {locale === "ar" ? "مشاريع المدار" : "AL MADAR Engineering Consultancy Projects"}
             </h1>
             <p className="t-subtitle mt-5 max-w-2xl text-ink-body">
               {data.sectionCopy.projectsDescription[locale]}
@@ -210,7 +196,7 @@ export function ProjectsPageView({
         </nav>
 
         <div className="mt-12 space-y-16">
-          {displayedCategories.map((category) => {
+          {displayedCategories.filter((category) => visibleProjects.some((project) => project.categorySlug === category.slug)).map((category) => {
             const categoryProjects = visibleProjects.filter(
               (project) => project.categorySlug === category.slug
             );
@@ -229,16 +215,9 @@ export function ProjectsPageView({
                   >
                     {category.name[locale]}
                   </h2>
-                  <span className="font-mono text-xs text-muted" dir="ltr">
-                    {String(categoryProjects.length).padStart(2, "0")}
-                  </span>
                 </div>
 
-                {categoryProjects.length === 0 ? (
-                  <p className="mt-6 border border-dashed border-hairline p-6 text-sm leading-relaxed text-muted">
-                    {ui.projects.emptyFilter}
-                  </p>
-                ) : (
+                {categoryProjects.length > 0 && (
                   <div className="mt-6 grid gap-6 sm:gap-8 lg:grid-cols-12">
                     {categoryProjects.map((project, index) => {
                       const colClass =

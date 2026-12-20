@@ -66,8 +66,8 @@ export const engineeringCategoryGroups: ServiceCategoryGroup[] = [
           en: "Subdivision and Re-Subdivision of Real Estate Units",
         },
         summary: {
-          ar: "إعداد المخططات المساحية والهندسية لفرز وإعادة فرز الوحدات والأراضي وفق الاشتراطات التنظيمية المعتمدة.",
-          en: "Surveying and engineering plans for subdividing and re-subdividing real estate units and land parcels per approved regulations.",
+          ar: "إعداد المخططات الهندسية لفرز وإعادة فرز الوحدات العقارية وفق الاشتراطات التنظيمية المعتمدة.",
+          en: "Engineering plans for subdividing and re-subdividing real estate units in line with approved regulations.",
         },
       },
       {

@@ -194,7 +194,7 @@ export const adminCopy = {
     },
   },
   en: {
-    brandTitle: "MADAREC Admin",
+    brandTitle: "AL MADAR Engineering Consultancy Admin",
     brandSub: "Content & Analytics Suite",
     collapseSidebar: "Collapse Sidebar",
     expandSidebar: "Expand Sidebar",

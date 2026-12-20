@@ -6,7 +6,6 @@ import type { ContactInfo, Locale, SectionCopy, ServiceItem, QuickServiceItem } 
 import { getUi } from "@/lib/i18n/ui";
 import { trackEvent, getAttributionForSubmission } from "@/lib/analytics";
 import { CONTACT_SERVICE_OPTIONS, contactSubmissionSchema } from "@/lib/validation";
-import { investmentAdvisoryItems } from "@/lib/data/serviceCatalog";
 import { submitContactInquiry } from "@/lib/firebase/firestore";
 import { Container } from "@/components/ui/Container";
 import { MapModal } from "@/components/ui/MapModal";
@@ -27,24 +26,13 @@ export function ContactSection({
   locale,
   copy,
   contact,
-  services = [],
   preselectedService = "",
-  quickServices = [],
 }: ContactSectionProps) {
   const ui = getUi(locale).contact;
   const cleanPhone = contact.phone.replace(/[^\d+]/g, "");
   const cleanWa = contact.whatsapp.replace(/[^\d]/g, "");
 
-  const baseOptions =
-    services.length > 0
-      ? services.map((s) => s.title[locale])
-      : CONTACT_SERVICE_OPTIONS.map((opt) => opt[locale]);
-  const quickOptions = quickServices
-    .filter((quick) => quick.active)
-    .map((quick) => quick.title[locale]);
-  const serviceOptions = Array.from(
-    new Set([...baseOptions, ...quickOptions, ...investmentAdvisoryItems.map((i) => i.title[locale])])
-  );
+  const serviceOptions = CONTACT_SERVICE_OPTIONS.map((option) => option[locale]);
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");

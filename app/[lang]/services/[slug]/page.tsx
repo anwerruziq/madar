@@ -116,7 +116,7 @@ export async function generateMetadata({
   const page = getAllServicePages().find((p) => p.slug === slug);
   if (!page) return {};
 
-  const brand = locale === "ar" ? "المدار للاستشارات الهندسية" : "Al Madar Engineering Consultancy";
+  const brand = locale === "ar" ? "المدار للاستشارات الهندسية" : "AL MADAR Engineering Consultancy";
   const title = `${page.title[locale]} — ${brand}`;
   const pageUrl = `${SITE_URL}/${locale}/services/${slug}`;
   const ogImageUrl = `${SITE_URL}/images/madar-og.png`;

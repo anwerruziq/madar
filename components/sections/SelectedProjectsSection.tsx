@@ -42,7 +42,7 @@ export function SelectedProjectsSection({
           <div className="max-w-2xl">
             <ScrollReveal type="line">
               <h2 className="t-section font-medium tracking-[-0.025em] text-bronze">
-                {locale === "ar" ? "مشاريع المدار" : "MADAREC Projects"}
+                {locale === "ar" ? "مشاريع المدار" : "AL MADAR Engineering Consultancy Projects"}
               </h2>
             </ScrollReveal>
           </div>

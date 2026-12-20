@@ -56,10 +56,10 @@ function buildEmailContent(params: {
 }) {
   const formattedTime = formatRiyadhTimestamp(params.submittedAt);
   const adminUrl = "https://admin.madarec.com";
-  const subject = `طلب خدمة جديد – MADAREC (${params.service})`;
+  const subject = `طلب خدمة جديد – المدار للاستشارات الهندسية (${params.service})`;
 
   const text = [
-    "طلب خدمة جديد – MADAREC",
+    "طلب خدمة جديد – المدار للاستشارات الهندسية",
     "==========================================",
     `اسم العميل: ${params.fullName}`,
     `رقم الهاتف: ${params.phone}`,
@@ -78,7 +78,7 @@ function buildEmailContent(params: {
   const html = `
     <div dir="rtl" style="font-family: Tahoma, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #1f2421; border: 1px solid #e2e0da; padding: 24px; background: #faf9f6;">
       <div style="border-bottom: 2px solid #a68b68; padding-bottom: 12px; margin-bottom: 16px;">
-        <h2 style="margin: 0; font-size: 18px; color: #1f2421;">طلب خدمة جديد – MADAREC</h2>
+        <h2 style="margin: 0; font-size: 18px; color: #1f2421;">طلب خدمة جديد – المدار للاستشارات الهندسية</h2>
         <p style="margin: 4px 0 0; font-size: 12px; color: #6b6862;">المدار للاستشارات الهندسية</p>
       </div>
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -209,7 +209,7 @@ export async function POST(request: Request) {
 
     if (resendApiKey) {
       const fromEmail =
-        process.env.RESEND_FROM_EMAIL?.trim() || "MADAREC <onboarding@resend.dev>";
+        process.env.RESEND_FROM_EMAIL?.trim() || "AL MADAR Engineering Consultancy <onboarding@resend.dev>";
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {

@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const locale: Locale = lang === "en" ? "en" : "ar";
-  const title = locale === "en" ? "MADAREC Projects" : "مشاريع المدار | MADAREC";
+  const title = locale === "en" ? "Projects | AL MADAR Engineering Consultancy" : "مشاريع المدار | المدار للاستشارات الهندسية";
   const pageUrl = `${SITE_URL}/${locale}/projects`;
 
   return {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GOOGLE_FONTS_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "لوحة التحكم | MADAREC",
+  title: "لوحة التحكم | المدار للاستشارات الهندسية",
   robots: { index: false, follow: false },
   icons: {
     icon: "/icon.png",

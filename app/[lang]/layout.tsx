@@ -30,7 +30,7 @@ export async function generateMetadata({
   const title =
     locale === "ar"
       ? "المدار للاستشارات الهندسية"
-      : "Al Madar Engineering Consultancy";
+      : "AL MADAR Engineering Consultancy";
 
   return {
     title,

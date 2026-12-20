@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   LayoutDashboard,
   FileText,
@@ -33,7 +32,6 @@ import type {
   ArticleItem,
   ContactSubmission,
   PartnerItem,
-  ProjectCategory,
   ProjectItem,
   QuickServiceItem,
   ServiceItem,
@@ -192,15 +190,6 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
       active: true,
     };
     setData((d) => ({ ...d, quickServices: [...d.quickServices, item] }));
-  };
-
-  const addNewCategory = () => {
-    const cat: ProjectCategory = {
-      id: `cat-${Date.now()}`,
-      slug: `category-${Date.now()}`,
-      name: { ar: "تصنيف جديد", en: "New Category" },
-    };
-    setData((d) => ({ ...d, projectCategories: [...d.projectCategories, cat] }));
   };
 
   const addNewProject = () => {
@@ -646,7 +635,7 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                       onChange={(v) => setData((d) => ({ ...d, hero: { ...d.hero, secondaryCta: v } }))}
                     />
 
-                    <h3 className="pt-4 font-mono text-xs text-sage">قسم من نحن (About MADAREC)</h3>
+                    <h3 className="pt-4 font-mono text-xs text-sage">قسم من نحن (About AL MADAR Engineering Consultancy)</h3>
                     <BilingualField
                       label="عنوان قسم من نحن"
                       value={data.about.title}
@@ -1081,105 +1070,17 @@ export function AdminDashboard({ userEmail, onLogout }: AdminDashboardProps) {
                 <section className="space-y-4 border border-hairline bg-surface-soft p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-lg font-medium">{t.nav.categories}</h2>
-                    <button
-                      type="button"
-                      onClick={addNewCategory}
-                      className="inline-flex items-center gap-1.5 border border-ink px-3 py-1.5 text-xs text-ink hover:bg-ink hover:text-bg"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      <span>تصنيف جديد</span>
-                    </button>
+                    <p className="text-xs text-muted">التصنيفات المعتمدة موحدة وثابتة لتفادي تعارض المشاريع</p>
                   </div>
                   <div className="space-y-3">
                     {data.projectCategories.map((cat) => (
                       <div
                         key={cat.id}
-                        className="grid gap-3 border border-hairline bg-bg p-3 sm:grid-cols-[1fr_1fr_1fr_auto]"
+                        className="grid gap-3 border border-hairline bg-bg p-3 sm:grid-cols-[1fr_1fr_1fr]"
                       >
-                        <input
-                          type="text"
-                          dir="ltr"
-                          value={cat.slug}
-                          placeholder="slug"
-                          onChange={(e) =>
-                            setData((d) => ({
-                              ...d,
-                              projectCategories: d.projectCategories.map((c) =>
-                                c.id === cat.id ? { ...c, slug: e.target.value } : c
-                              ),
-                            }))
-                          }
-                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
-                        />
-                        <input
-                          type="text"
-                          dir="rtl"
-                          value={cat.name.ar}
-                          placeholder="الاسم بالعربية"
-                          onChange={(e) =>
-                            setData((d) => ({
-                              ...d,
-                              projectCategories: d.projectCategories.map((c) =>
-                                c.id === cat.id
-                                  ? { ...c, name: { ...c.name, ar: e.target.value } }
-                                  : c
-                              ),
-                            }))
-                          }
-                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
-                        />
-                        <input
-                          type="text"
-                          dir="ltr"
-                          value={cat.name.en}
-                          placeholder="English Name"
-                          onChange={(e) =>
-                            setData((d) => ({
-                              ...d,
-                              projectCategories: d.projectCategories.map((c) =>
-                                c.id === cat.id
-                                  ? { ...c, name: { ...c.name, en: e.target.value } }
-                                  : c
-                              ),
-                            }))
-                          }
-                          className="border border-hairline bg-surface-soft px-3 py-1.5 text-xs"
-                        />
-                        <div className="flex gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              runAction(
-                                () => upsertCollectionItem("projectCategories", cat),
-                                "تم حفظ التصنيف."
-                              )
-                            }
-                            className="bg-ink px-3 py-1.5 text-xs text-bg hover:bg-olive"
-                          >
-                            حفظ
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setConfirmDelete({
-                                title: `حذف التصنيف "${cat.name.ar}"؟`,
-                                onConfirm: async () => {
-                                  await deleteCollectionItem("projectCategories", cat.id);
-                                  setData((d) => ({
-                                    ...d,
-                                    projectCategories: d.projectCategories.filter(
-                                      (x) => x.id !== cat.id
-                                    ),
-                                  }));
-                                  notify("ok", "تم حذف التصنيف.");
-                                },
-                              })
-                            }
-                            className="border border-red-700/40 px-2.5 py-1.5 text-xs text-red-800"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+                        <span dir="ltr" className="text-xs text-muted">{cat.slug}</span>
+                        <span dir="rtl" className="text-sm">{cat.name.ar}</span>
+                        <span dir="ltr" className="text-sm">{cat.name.en}</span>
                       </div>
                     ))}
                   </div>

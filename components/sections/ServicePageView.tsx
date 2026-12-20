@@ -43,8 +43,8 @@ export function ServicePageView({ locale, page, contact }: ServicePageViewProps)
       "@type": "Organization",
       name:
         locale === "ar"
-          ? "المدار للاستشارات الهندسية (MADAREC)"
-          : "Al Madar Engineering Consultancy (MADAREC)",
+          ? "المدار للاستشارات الهندسية"
+          : "AL MADAR Engineering Consultancy",
       url: SITE_URL,
     },
     areaServed: "SA",

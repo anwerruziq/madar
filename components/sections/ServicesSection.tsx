@@ -69,29 +69,6 @@ const UNIFIED_SERVICES: UnifiedServiceGroup[] = [
     ],
   },
   {
-    id: "grp-surveying",
-    code: "03",
-    icon: "map",
-    title: {
-      ar: "الأعمال المساحية وفرز الوحدات",
-      en: "Surveying & Unit Subdivision",
-    },
-    subServices: [
-      {
-        ar: "الرفع المساحي",
-        en: "Land and topographic surveying",
-      },
-      {
-        ar: "فرز الوحدات والأراضي",
-        en: "Unit and land subdivision",
-      },
-      {
-        ar: "التسجيل العيني",
-        en: "Real estate registration",
-      },
-    ],
-  },
-  {
     id: "grp-studies",
     code: "04",
     icon: "compass",

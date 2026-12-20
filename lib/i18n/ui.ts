@@ -2,7 +2,7 @@ import type { Locale } from "@/types/cms";
 
 export const uiCopy = {
   ar: {
-    brandName: "MADAREC",
+    brandName: "المدار للاستشارات الهندسية",
     brandArabic: "المدار للاستشارات الهندسية",
     brandSub: "استشارات هندسية",
     nav: {
@@ -130,8 +130,8 @@ export const uiCopy = {
     },
   },
   en: {
-    brandName: "MADAREC",
-    brandArabic: "MADAREC Engineering Consultancy",
+    brandName: "AL MADAR Engineering Consultancy",
+    brandArabic: "AL MADAR Engineering Consultancy",
     brandSub: "Engineering Consultancy",
     nav: {
       home: "Home",
@@ -228,7 +228,7 @@ export const uiCopy = {
         submit: "Send Consultation Request",
         submitting: "Submitting Request...",
         successTitle: "Inquiry Received",
-        successBody: "Thank you for contacting MADAREC Engineering Consultancy. Our team will review your project brief and respond shortly.",
+        successBody: "Thank you for contacting AL MADAR Engineering Consultancy. Our team will review your project brief and respond shortly.",
         sendAnother: "Submit Another Inquiry",
         errorGeneric: "Unable to submit your inquiry right now. Please try again or reach us directly via phone or WhatsApp.",
         validation: {
