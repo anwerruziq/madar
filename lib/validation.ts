@@ -6,6 +6,7 @@ export const CONTACT_SERVICE_OPTIONS: ReadonlyArray<LocalizedText> = [
   { ar: "الخدمات الاستشارية", en: "Consultancy Services" },
   { ar: "الدراسات والتخطيط", en: "Studies & Planning" },
   { ar: "التراخيص والاعتمادات", en: "Licensing & Approvals" },
+  { ar: "الخدمات المساحية", en: "Surveying Services" },
   { ar: "إدارة المشاريع والتنفيذ", en: "Project & Construction Management" },
 ];
 

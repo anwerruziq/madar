@@ -283,6 +283,28 @@ export const defaultSiteData: SiteData = {
       active: true,
     },
     {
+      id: "srv-5",
+      slug: "surveying-services",
+      order: 5,
+      title: { ar: "الخدمات المساحية", en: "Surveying Services" },
+      shortDescription: {
+        ar: "الرفع المساحي وفرز وتقسيم الأراضي وإعداد التقارير المساحية.",
+        en: "Land surveying, land subdivision plans, and certified survey reports.",
+      },
+      fullDescription: {
+        ar: "تنفيذ أعمال الرفع المساحي وإعداد المخططات المساحية باستخدام الأجهزة الحديثة، وإعداد مخططات تقسيم وفرز الأراضي والتقارير المعتمدة.",
+        en: "Conducting land surveys using modern equipment, preparing subdivision plans per regulations, and issuing certified survey reports.",
+      },
+      deliverables: [
+        { ar: "الرفع المساحي: تنفيذ الرفع المساحي وإعداد المخططات باستخدام الأجهزة الحديثة", en: "Land Surveying: Land surveys and survey maps using modern equipment" },
+        { ar: "تقسيم وفرز الأراضي: إعداد مخططات تقسيم وفرز الأراضي وفق الأنظمة المعتمدة", en: "Land Subdivision: Land subdivision plans in accordance with regulatory requirements" },
+        { ar: "إعداد التقارير المساحية: إعداد التقارير المساحية المعتمدة للمشاريع المختلفة", en: "Survey Reports: Preparation of certified survey reports" },
+      ],
+      imageUrl: "/image/67.webp",
+      iconName: "Ruler",
+      active: true,
+    },
+    {
       id: "srv-6",
       slug: "project-construction-management",
       order: 6,

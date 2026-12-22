@@ -160,10 +160,8 @@ export async function fetchSiteData(): Promise<SiteData> {
     },
     contact,
     seo: { ...seo, homeTitle: defaultSiteData.seo.homeTitle },
-    services: services.filter((service) => service.slug !== "surveying-services"),
-    quickServices: quickServices.filter(
-      (service) => service.id !== "qs-2" && !/surveying|مساح/i.test(`${service.title.ar} ${service.title.en}`)
-    ),
+    services,
+    quickServices,
     projectCategories: PROJECT_CATEGORIES,
     projects: normalizeProjects(projects),
     stats: [],

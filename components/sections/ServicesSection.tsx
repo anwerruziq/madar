@@ -92,6 +92,29 @@ const UNIFIED_SERVICES: UnifiedServiceGroup[] = [
     ],
   },
   {
+    id: "grp-surveying",
+    code: "03",
+    icon: "ruler",
+    title: {
+      ar: "الخدمات المساحية",
+      en: "Surveying Services",
+    },
+    subServices: [
+      {
+        ar: "الرفع المساحي وإعداد المخططات باستخدام الأجهزة الحديثة",
+        en: "Land surveys and survey maps using modern equipment",
+      },
+      {
+        ar: "إعداد مخططات تقسيم وفرز الأراضي وفق الأنظمة المعتمدة",
+        en: "Land subdivision plans in accordance with regulatory requirements",
+      },
+      {
+        ar: "إعداد التقارير المساحية المعتمدة للمشاريع المختلفة",
+        en: "Preparation of certified survey reports",
+      },
+    ],
+  },
+  {
     id: "grp-supervision",
     code: "05",
     icon: "briefcase",
